@@ -1,0 +1,123 @@
+import type { Lesson } from '@/types/curriculum';
+import { BLANK, choice, learn, lesson, pm, r, written } from '../../helpers';
+
+const G = [[2, 1], [1, 1]];
+
+/** Milestone 2 (#30, #31, #32): métrica não ortogonal e como g muda com a base. */
+export const lesson06b: Lesson = lesson('ta-metric-2', 'Métrica não ortogonal', 'Base não ortogonal, comprimentos e a regra g̃ = FᵀgF.', [
+  learn(
+    'ta-metric-2-l1',
+    'Quando a base não é ortogonal',
+    r`Os elementos $g_{ij} = g(\vec e_i,\vec e_j)$ medem comprimentos e ângulos **entre os vetores da base**. Se $g_{12} \neq 0$, a base **não é ortogonal**. O comprimento ao quadrado de $\vec v$ continua sendo $g_{ij}v^iv^j$, com termos cruzados:`,
+    { math: [r`g = ${pm(G)}:\quad \|\vec v\|^2 = 2(v^1)^2 + 2v^1v^2 + (v^2)^2`] },
+  ),
+  learn(
+    'ta-metric-2-l2',
+    'Como g muda com a base',
+    r`Ao trocar de base, $\tilde g_{ij} = g(\tilde{\vec e}_i,\tilde{\vec e}_j) = F^k{}_i\,F^l{}_j\,g_{kl}$, ou seja, $\tilde g = F^TgF$. Os índices $i,j$ são livres; $k,l$ são mudos. Os números $g_{ij}$ mudam, mas o comprimento $\|\vec v\|$ não.`,
+    { math: [r`\tilde g = F^T g\,F`] },
+  ),
+  written('mental', {
+    id: 'ta-metric-ex12',
+    d: 4,
+    concepts: ['metric-tensor', 'arc-length'],
+    prompt: r`Com $g = ${pm(G)}$, calcule $\|\vec v\|^2 = g_{ij}v^iv^j$ para $\vec v = (1,-1)$.`,
+    answer: { kind: 'number', value: 1 },
+    placeholder: 'Ex.: 1',
+    explanation: r`$g\vec v = (2-1,\,1-1) = (1,0)$ e $\vec v\cdot g\vec v = 1\cdot1 + (-1)\cdot 0 = 1$. Mesmo com componentes grandes, o comprimento pode ser pequeno.`,
+  }),
+  written('written', {
+    id: 'ta-metric-ex13',
+    d: 5,
+    concepts: ['metric-tensor', 'change-of-basis'],
+    prompt: r`A base antiga é ortonormal ($g = I$) e $F = ${pm([[1, 1], [0, 1]])}$. Calcule $\tilde g = F^TgF$.`,
+    answer: { kind: 'matrix', value: [[1, 1], [1, 2]] },
+    placeholder: 'Ex.: 1 1; 1 2',
+    explanation: r`$\tilde g = F^TF = ${pm([[1, 0], [1, 1]])}${pm([[1, 1], [0, 1]])} = ${pm([[1, 1], [1, 2]])}$. Os vetores novos têm $\|\tilde{\vec e}_1\|^2 = 1$, $\|\tilde{\vec e}_2\|^2 = 2$ e produto interno $1$: formam 45°.`,
+  }),
+  choice('geometric', {
+    id: 'ta-metric-ex14',
+    d: 5,
+    concepts: ['metric-tensor'],
+    prompt: r`Com $g = ${pm(G)}$, o que se pode dizer da base $\{\vec e_1,\vec e_2\}$?`,
+    visual: { name: 'MetricCompare', props: { g: G, v: [1, 1], interactive: false } },
+    choices: [
+      r`Não é ortogonal, pois $g_{12} = 1 \neq 0$.`,
+      r`É ortogonal, pois $g$ é simétrica.`,
+      r`É ortonormal, pois $\det g = 1$.`,
+      r`Não é uma base, pois $g \neq I$.`,
+    ],
+    correct: 0,
+    explanation: r`$\vec e_1\cdot\vec e_2 = g_{12} = 1 \neq 0$. Simetria de $g$ é sempre esperada; ortogonalidade pede $g_{12} = 0$.`,
+  }),
+  choice('error', {
+    id: 'ta-metric-ex15',
+    d: 5,
+    concepts: ['metric-tensor'],
+    prompt: 'Qual afirmação contém um erro?',
+    choices: [
+      r`Se $g$ é diagonal, a base é ortonormal.`,
+      r`Se $g = I$, a base é ortonormal.`,
+      r`$g_{12} = 0$ significa que $\vec e_1$ e $\vec e_2$ são ortogonais.`,
+      r`$g$ é simétrica: $g_{ij} = g_{ji}$.`,
+    ],
+    correct: 0,
+    explanation: r`Diagonal só garante **ortogonalidade**. Ortonormal também exige $g_{ii} = 1$: com $g = \operatorname{diag}(3,1)$ a base é ortogonal mas $\|\vec e_1\|^2 = 3$.`,
+  }),
+  written('mental', {
+    id: 'ta-metric-ex16',
+    d: 4,
+    concepts: ['metric-tensor', 'change-of-basis'],
+    prompt: r`Base antiga ortonormal e $F = \operatorname{diag}(2,1)$. Quanto vale $\tilde g_{11} = \|\tilde{\vec e}_1\|^2$?`,
+    answer: { kind: 'number', value: 4 },
+    placeholder: 'Ex.: 4',
+    explanation: r`$\tilde{\vec e}_1 = 2\vec e_1$, de comprimento 2, logo $\tilde g_{11} = 4$. Formalmente: $\tilde g = F^TF = \operatorname{diag}(4,1)$.`,
+  }),
+  choice('notation', {
+    id: 'ta-metric-ex17',
+    d: 5,
+    concepts: ['index-notation', 'metric-tensor'],
+    prompt: r`Expanda $g(\vec v,\vec w) = g_{ij}\,v^iw^j$ em 2D.`,
+    choices: [
+      r`$g_{11}v^1w^1 + g_{12}v^1w^2 + g_{21}v^2w^1 + g_{22}v^2w^2$`,
+      r`$g_{11}v^1w^1 + g_{22}v^2w^2$`,
+      r`$g_{11}v^1w^2 + g_{12}v^1w^1 + g_{21}v^2w^2 + g_{22}v^2w^1$`,
+      r`$g_{12}v^1w^1 + g_{21}v^2w^2$`,
+    ],
+    correct: 0,
+    explanation: r`Os índices $i$ e $j$ são ambos **mudos**: somam-se os quatro pares. Não há índice livre: o resultado é um número. Em matrizes, $\vec v^T g\,\vec w$.`,
+  }),
+  choice('notation', {
+    id: 'ta-metric-ex18',
+    d: 5,
+    concepts: ['index-notation', 'metric-tensor'],
+    prompt: r`Quantos índices livres tem $g_{ij}\,v^iv^j$, e o que a expressão representa?`,
+    choices: [
+      r`Nenhum: o escalar $\|\vec v\|^2$.`,
+      r`Dois: uma matriz.`,
+      r`Um: um covetor.`,
+      r`Um: um vetor.`,
+    ],
+    correct: 0,
+    explanation: r`$i$ e $j$ aparecem cada um duas vezes (um embaixo em $g_{ij}$, outro em cima em $v$): ambos mudos. O resultado é invariante.`,
+  }),
+  choice('complete', {
+    id: 'ta-metric-ex19',
+    d: 4,
+    concepts: ['metric-tensor', 'change-of-basis'],
+    prompt: 'Complete a regra de transformação da métrica.',
+    math: r`\tilde g = ${BLANK}\,g\,F`,
+    choices: [r`F^T`, r`F^{-1}`, r`F`, r`I`],
+    correct: 0,
+    explanation: r`$\tilde g = F^TgF$: cada índice de $g$ é covariante e usa uma cópia de $F$.`,
+  }),
+  choice('naming', {
+    id: 'ta-metric-ex20',
+    d: 2,
+    concepts: ['metric-tensor'],
+    prompt: r`Uma base com $g_{ij} = \delta_{ij}$ é chamada de:`,
+    choices: ['Ortonormal', 'Dual', 'Não ortogonal', 'Contravariante'],
+    correct: 0,
+    explanation: r`$g_{ij} = \delta_{ij}$ significa vetores de comprimento 1 e mutuamente ortogonais.`,
+  }),
+]);

@@ -1,0 +1,137 @@
+import type { Lesson } from '@/types/curriculum';
+import { BLANK, choice, learn, lesson, match, ordering, pm, r, written } from '../../helpers';
+
+const A = [[2, 1], [0, 3]];
+
+/** Milestone 2 (#28, #31, #32): autovetores, determinante e composição de mapas lineares. */
+export const lesson05b: Lesson = lesson('ta-linear-maps-2', 'Autovetores, determinante e composição', 'Direções preservadas, razão de áreas e composição de mapas.', [
+  learn(
+    'ta-linear-maps-2-l1',
+    'Três leituras de um mapa linear',
+    r`**Autovetor:** direção que o mapa só estica, $L\vec u = \lambda\vec u$. **Determinante:** razão entre a área da imagem e a área original (negativo = orientação invertida). **Composição:** aplicar $B$ e depois $A$ tem matriz $AB$ (ordem de leitura da direita para a esquerda), com $\det(AB) = \det A\,\det B$. Em índices: $(AB)^i{}_j = A^i{}_k\,B^k{}_j$.`,
+    {
+      math: [r`L\vec u = \lambda\vec u,\qquad \det L = L^1{}_1L^2{}_2 - L^1{}_2L^2{}_1`],
+      visual: { name: 'LinearMapLab', props: { A, interactive: true }, caption: 'Retas tracejadas: direções de autovetores. Verde: imagem do quadrado unitário. Ligue a composição para ver A∘B.' },
+    },
+  ),
+  choice('geometric', {
+    id: 'ta-lm-ex11',
+    d: 4,
+    concepts: ['linear-map', 'eigenvector'],
+    prompt: r`Na figura, o mapa é $L = ${pm(A)}$. O que representam as retas tracejadas roxas?`,
+    visual: { name: 'LinearMapLab', props: { A, interactive: false } },
+    choices: [
+      'Direções que o mapa apenas estica (autovetores).',
+      'As colunas da matriz.',
+      'Os eixos da base antiga.',
+      'Direções que o mapa gira em 90°.',
+    ],
+    correct: 0,
+    explanation: r`Em cada reta tracejada, um vetor $\vec u$ é levado a $\lambda\vec u$, na mesma reta: são os autovetores, com autovalores $\lambda = 3$ e $\lambda = 2$ neste exemplo.`,
+  }),
+  written('mental', {
+    id: 'ta-lm-ex12',
+    d: 4,
+    concepts: ['determinant', 'linear-map-matrix'],
+    prompt: r`Para $L = ${pm(A)}$, por qual fator a área do quadrado unitário é multiplicada? (isto é, calcule $\det L$)`,
+    answer: { kind: 'number', value: 6 },
+    placeholder: 'Ex.: 6',
+    explanation: r`$\det L = 2\cdot3 - 1\cdot0 = 6$. O quadrado unitário vira um paralelogramo de área 6.`,
+  }),
+  written('written', {
+    id: 'ta-lm-ex13',
+    d: 5,
+    concepts: ['eigenvector', 'linear-map'],
+    prompt: r`$L = ${pm(A)}$ tem autovalor $\lambda = 3$. Dê um autovetor com primeiro componente igual a 1.`,
+    answer: { kind: 'vector', value: [1, 1] },
+    placeholder: 'Ex.: (1, 1)',
+    explanation: r`$L(1,1) = (2\cdot1 + 1\cdot1,\; 3\cdot1) = (3,3) = 3\,(1,1)$.`,
+  }),
+  written('mental', {
+    id: 'ta-lm-ex14',
+    d: 5,
+    concepts: ['composition', 'determinant'],
+    prompt: r`$A = ${pm([[2, 0], [0, 1]])}$ e $B = ${pm([[1, 1], [0, 1]])}$. Quanto vale $\det(A\circ B)$?`,
+    answer: { kind: 'number', value: 2 },
+    placeholder: 'Ex.: 2',
+    explanation: r`$\det A = 2$, $\det B = 1$, então $\det(AB) = 2$. Direto: $AB = ${pm([[2, 2], [0, 1]])}$ tem determinante $2\cdot1 - 2\cdot0 = 2$.`,
+  }),
+  choice('error', {
+    id: 'ta-lm-ex15',
+    d: 5,
+    concepts: ['eigenvector', 'linear-map'],
+    prompt: 'Qual afirmação contém um erro?',
+    choices: [
+      r`Todo mapa linear de $\mathbb{R}^2$ tem autovetores reais.`,
+      r`Uma rotação de 90° não tem autovetor real.`,
+      r`$\det L = 0$ significa que o plano é esmagado numa reta ou num ponto.`,
+      r`Em geral $AB \neq BA$.`,
+    ],
+    correct: 0,
+    explanation: r`A rotação de 90°, $${pm([[0, -1], [1, 0]])}$, gira toda direção: não deixa nenhuma reta invariante, portanto não tem autovetor real.`,
+  }),
+  match({
+    id: 'ta-lm-ex16',
+    d: 4,
+    concepts: ['determinant', 'linear-map-matrix'],
+    prompt: 'Associe cada mapa ao seu determinante.',
+    pairs: [
+      [r`$${pm([[1, 0], [0, 1]])}$ (identidade)`, r`$\det = 1$`],
+      [r`$${pm([[2, 0], [0, 1]])}$ (escala em $\vec e_1$)`, r`$\det = 2$`],
+      [r`$${pm([[1, 0], [0, 0]])}$ (projeção)`, r`$\det = 0$`],
+      [r`$${pm([[0, 1], [1, 0]])}$ (simetria)`, r`$\det = -1$`],
+    ],
+    explanation: r`Escala dobra a área; projeção a anula (posto 1); a simetria troca os eixos e inverte a orientação (sinal negativo) sem alterar a área.`,
+  }),
+  choice('notation', {
+    id: 'ta-lm-ex17',
+    d: 5,
+    concepts: ['composition', 'index-notation'],
+    prompt: r`Escreva a composição $A\circ B$ (aplicar $B$ e depois $A$) em notação de índices.`,
+    choices: [
+      r`$(AB)^i{}_j = A^i{}_k\,B^k{}_j$`,
+      r`$(AB)^i{}_j = B^i{}_k\,A^k{}_j$`,
+      r`$(AB)^i{}_j = A^i{}_j\,B^i{}_j$`,
+      r`$(AB)^i{}_j = A^k{}_i\,B^j{}_k$`,
+    ],
+    correct: 0,
+    explanation: r`$k$ é mudo (soma); $i$ (linha) e $j$ (coluna) são livres. Ler $A^i{}_kB^k{}_j$ é multiplicar linha $i$ de $A$ por coluna $j$ de $B$.`,
+  }),
+  choice('notation', {
+    id: 'ta-lm-ex18',
+    d: 6,
+    concepts: ['index-notation', 'linear-map-matrix'],
+    prompt: r`Um sistema evolui no tempo com $\dot x^i = A^i{}_j\,x^j$, onde o ponto de Newton $\dot{}$ indica derivada em relação ao tempo. Qual é a forma matricial?`,
+    choices: [
+      r`$\dot{\vec x} = A\,\vec x$`,
+      r`$\dot{\vec x} = \vec x\,A$`,
+      r`$\dot{\vec x} = A^T\vec x$`,
+      r`$\dot{\vec x} = A + \vec x$`,
+    ],
+    correct: 0,
+    explanation: r`O índice $j$ é mudo e soma; $i$ é livre e dá o componente de $\dot{\vec x}$. O ponto apenas indica $d/dt$ de cada componente: $\dot x^i = dx^i/dt$.`,
+  }),
+  choice('complete', {
+    id: 'ta-lm-ex19',
+    d: 4,
+    concepts: ['determinant', 'composition'],
+    prompt: 'Complete a regra do determinante de uma composição.',
+    math: r`\det(AB) = \det A\,${BLANK}`,
+    choices: [r`\det B`, r`\det(B^{-1})`, r`\operatorname{tr}B`, r`B`],
+    correct: 0,
+    explanation: r`O determinante mede o fator de área; compor dois mapas multiplica os fatores.`,
+  }),
+  ordering({
+    id: 'ta-lm-ex20',
+    d: 6,
+    concepts: ['eigenvector', 'linear-map'],
+    prompt: r`Organize os passos para achar os autovetores de uma matriz $2\times2$.`,
+    items: [
+      r`Escrever $\det(L - \lambda I) = 0$`,
+      r`Resolver $\lambda^2 - (\operatorname{tr}L)\lambda + \det L = 0$`,
+      r`Para cada $\lambda$ real, resolver $(L - \lambda I)\vec u = \vec 0$`,
+      r`Conferir: $L\vec u = \lambda\vec u$`,
+    ],
+    explanation: r`Os autovalores são as raízes do polinômio característico. Se não há raízes reais, não há autovetores reais.`,
+  }),
+]);

@@ -16,7 +16,7 @@ import type {
 export const r = String.raw;
 
 /** Matriz → TeX (pmatrix). */
-export const pm = (m: (number | string)[][]): string => String.raw`\begin{pmatrix}${m.map((row) => row.join(' & ')).join(String.raw` \ `)}\end{pmatrix}`;
+export const pm = (m: (number | string)[][]): string => String.raw`\begin{pmatrix}${m.map((row) => row.join(' & ')).join(String.raw` \\ `)}\end{pmatrix}`;
 /** Vetor coluna → TeX. */
 export const pv = (v: (number | string)[]): string => pm(v.map((x) => [x]));
 /** Envolve em $...$ (matemática inline). */

@@ -1,0 +1,146 @@
+import type { Lesson } from '@/types/curriculum';
+import { BLANK, choice, learn, lesson, match, ordering, pm, r, written } from '../../helpers';
+
+const F1 = [[2, 0], [0, 1]];
+const F2 = [[1, 1], [0, 1]];
+
+/** Milestone 2 (#26, #31, #32): composição de duas trocas, base não ortogonal e 3D de cabeça. */
+export const lesson01b: Lesson = lesson('ta-forward-2', 'Compondo trocas de base', 'Duas trocas seguidas, bases não ortogonais e o caso 3D.', [
+  learn(
+    'ta-forward-2-l1',
+    'Duas trocas seguidas',
+    r`Faça duas trocas: $B \to B'$ com $F_1$ e depois $B' \to B''$ com $F_2$ (aqui usamos linha $'$ e $''$ só para encadear duas trocas). Cada novo vetor é escrito na base anterior: $\vec e''_j = (F_2)^k{}_j\,\vec e'_k$ e $\vec e'_k = (F_1)^i{}_k\,\vec e_i$. Substituindo, o índice $k$ é **mudo** (soma) e $i, j$ são **livres**:`,
+    {
+      math: [r`\vec e''_j = (F_1)^i{}_k\,(F_2)^k{}_j\,\vec e_i \;\Longrightarrow\; F = F_1F_2`, r`F_1 = ${pm(F1)},\; F_2 = ${pm(F2)} \;\Rightarrow\; F_1F_2 = ${pm([[2, 2], [0, 1]])} \neq F_2F_1 = ${pm([[2, 1], [0, 1]])}`],
+    },
+  ),
+  learn(
+    'ta-forward-2-l2',
+    'Bases não ortogonais e 3D',
+    r`Uma base não precisa ser ortogonal: basta ter $\det F \neq 0$. Em $\tilde{\vec e}_1 = \vec e_1$, $\tilde{\vec e}_2 = \vec e_1 + \vec e_2$ os vetores formam 45° e ainda assim cobrem o plano. Em 3D nada muda: $F$ é $3\times3$ e a coluna $j$ ainda guarda os componentes de $\tilde{\vec e}_j$. Para contas de cabeça, use $F$ com muitos zeros.`,
+    { visual: { name: 'BasisChange', props: { F: F2, v: [3, 2], interactive: false }, caption: 'Base não ortogonal: ẽ₁ = e₁ e ẽ₂ = e₁ + e₂.' } },
+  ),
+  choice('complete', {
+    id: 'ta-forward-ex11',
+    d: 3,
+    concepts: ['forward-matrix', 'composition', 'index-notation'],
+    prompt: 'Duas trocas seguidas, primeiro $F_1$ e depois $F_2$. Complete a matriz forward total.',
+    math: r`F = F_1\,${BLANK}`,
+    choices: [r`F_2`, r`F_2^{-1}`, r`F_1`, r`F_2^{T}`],
+    correct: 0,
+    explanation: r`$\vec e''_j = (F_1)^i{}_k (F_2)^k{}_j\,\vec e_i$, isto é, $F = F_1F_2$: a primeira troca fica à esquerda.`,
+  }),
+  written('mental', {
+    id: 'ta-forward-ex12',
+    d: 4,
+    concepts: ['forward-matrix', 'composition', 'index-notation'],
+    prompt: r`Com $F_1 = ${pm(F1)}$ e $F_2 = ${pm(F2)}$, calcule a matriz forward total $F = F_1F_2$.`,
+    answer: { kind: 'matrix', value: [[2, 2], [0, 1]] },
+    placeholder: 'Ex.: 1 2; 3 4',
+    explanation: r`Colunas de $F_2$ passam por $F_1$: $F_1(1,0)=(2,0)$ e $F_1(1,1)=(2,1)$. Logo $F = ${pm([[2, 2], [0, 1]])}$.`,
+  }),
+  written('written', {
+    id: 'ta-forward-ex13',
+    d: 4,
+    concepts: ['forward-matrix', 'composition'],
+    prompt: r`Agora na ordem inversa: calcule $F_2F_1$ com os mesmos $F_1 = ${pm(F1)}$ e $F_2 = ${pm(F2)}$.`,
+    answer: { kind: 'matrix', value: [[2, 1], [0, 1]] },
+    placeholder: 'Ex.: 1 2; 3 4',
+    explanation: r`$F_2F_1 = ${pm([[2, 1], [0, 1]])}$, diferente de $F_1F_2$. A ordem das trocas importa.`,
+  }),
+  choice('error', {
+    id: 'ta-forward-ex14',
+    d: 4,
+    concepts: ['composition'],
+    prompt: 'Qual afirmação contém um erro?',
+    choices: [
+      r`Trocar de base duas vezes sempre dá $F_1F_2 = F_2F_1$.`,
+      r`Se $F_2 = F_1^{-1}$, a composição $F_1F_2$ é a identidade.`,
+      r`A composição de duas trocas de base é uma troca de base.`,
+      r`$\det(F_1F_2) = \det F_1\cdot\det F_2$.`,
+    ],
+    correct: 0,
+    explanation: r`Matrizes em geral **não** comutam: acima, $F_1F_2 \neq F_2F_1$. As outras três afirmações são verdadeiras.`,
+  }),
+  choice('geometric', {
+    id: 'ta-forward-ex15',
+    d: 5,
+    concepts: ['forward-matrix', 'non-orthogonal-basis'],
+    prompt: r`Na figura, $\tilde{\vec e}_1 = \vec e_1$ e $\tilde{\vec e}_2 = \vec e_1 + \vec e_2$. O que se pode dizer da nova base?`,
+    visual: { name: 'BasisChange', props: { F: F2, v: [3, 2], interactive: false } },
+    choices: [
+      r`Não é ortogonal, mas ainda é uma base, pois $\det F = 1 \neq 0$.`,
+      r`Não é uma base, pois os vetores não são perpendiculares.`,
+      r`É uma base ortonormal.`,
+      r`Não é uma base, pois $F$ não é diagonal.`,
+    ],
+    correct: 0,
+    explanation: r`Uma base exige apenas vetores linearmente independentes ($\det F\neq0$). Perpendicularidade é outra propriedade, que só passa a ter sentido com uma métrica.`,
+  }),
+  written('mental', {
+    id: 'ta-forward-ex16',
+    d: 5,
+    concepts: ['forward-matrix', 'dimension-3'],
+    prompt: r`Em 3D, $F = ${pm([[1, 0, 0], [0, 2, 0], [1, 0, 1]])}$ e os componentes novos de $\vec v$ são $\tilde{\vec v} = (1,1,1)$. Calcule os componentes antigos $\vec v = F\tilde{\vec v}$.`,
+    answer: { kind: 'vector', value: [1, 2, 2] },
+    placeholder: 'Ex.: (1, 2, 3)',
+    explanation: r`$\vec v = \tilde{\vec e}_1 + \tilde{\vec e}_2 + \tilde{\vec e}_3 = (1,0,1) + (0,2,0) + (0,0,1) = (1,2,2)$.`,
+  }),
+  written('written', {
+    id: 'ta-forward-ex17',
+    d: 6,
+    concepts: ['forward-matrix', 'dimension-3', 'vector-components'],
+    prompt: r`Em 3D, $F = \operatorname{diag}(2,1,4)$ e $\vec v = (2,3,8)$ na base antiga. Quais os componentes na base nova, $\tilde{\vec v} = F^{-1}\vec v$?`,
+    answer: { kind: 'vector', value: [1, 3, 2] },
+    placeholder: 'Ex.: (1, 3, 2)',
+    explanation: r`$F$ é diagonal, então $F^{-1} = \operatorname{diag}(1/2, 1, 1/4)$ e $\tilde{\vec v} = (1, 3, 2)$.`,
+  }),
+  choice('notation', {
+    id: 'ta-forward-ex18',
+    d: 5,
+    concepts: ['composition', 'index-notation'],
+    prompt: r`Escreva $F = F_1F_2$ em notação de índices.`,
+    choices: [
+      r`$F^i{}_j = (F_1)^i{}_k\,(F_2)^k{}_j$`,
+      r`$F^i{}_j = (F_1)^i{}_k\,(F_2)^j{}_k$`,
+      r`$F^i{}_j = (F_2)^i{}_k\,(F_1)^k{}_j$`,
+      r`$F^i{}_j = (F_1)^k{}_i\,(F_2)^j{}_k$`,
+    ],
+    correct: 0,
+    explanation: r`O índice $k$ aparece uma vez em cima e uma embaixo: é **mudo** e soma. $i$ e $j$ aparecem uma vez: são **livres** e dão a posição na matriz $F$. A ordem dos fatores segue a das matrizes.`,
+  }),
+  choice('notation', {
+    id: 'ta-forward-ex19',
+    d: 5,
+    concepts: ['index-notation'],
+    prompt: r`Na equação $v^i = F^i{}_j\,\tilde v^j$, qual é o índice livre e qual é o mudo?`,
+    choices: [r`$i$ livre, $j$ mudo`, r`$j$ livre, $i$ mudo`, r`ambos livres`, r`ambos mudos`],
+    correct: 0,
+    explanation: r`$j$ se repete (um em cima, outro embaixo) e é somado: **mudo**. $i$ aparece nos dois lados da igualdade, uma vez em cada: **livre**, e a equação vale para cada $i$.`,
+  }),
+  ordering({
+    id: 'ta-forward-ex20',
+    d: 6,
+    concepts: ['composition', 'forward-matrix'],
+    prompt: r`Organize os passos para obter $\tilde{\vec v}$ em $B''$ (duas trocas) a partir de $\vec v$ em $B$.`,
+    items: [
+      r`Obter $F_1$ e $F_2$ (colunas = novas bases na base anterior)`,
+      r`Compor: $F = F_1F_2$`,
+      r`Inverter: $F^{-1} = F_2^{-1}F_1^{-1}$`,
+      r`Aplicar: $\tilde{\vec v} = F^{-1}\vec v$`,
+    ],
+    explanation: r`A inversa de um produto inverte a ordem: desfaz-se primeiro a última troca.`,
+  }),
+  match({
+    id: 'ta-forward-ex21',
+    d: 5,
+    concepts: ['forward-matrix', 'composition', 'index-notation'],
+    prompt: 'Associe cada situação à sua matriz forward total.',
+    pairs: [
+      [r`Primeiro dobrar $\vec e_1$, depois cisalhar ($F_1 = \operatorname{diag}(2,1)$, $F_2$ de cisalhamento)`, r`$${pm([[2, 2], [0, 1]])}$`],
+      [r`Primeiro cisalhar, depois dobrar $\vec e_1$`, r`$${pm([[2, 1], [0, 1]])}$`],
+      [r`Duas trocas, a segunda desfaz a primeira`, r`$${pm([[1, 0], [0, 1]])}$`],
+    ],
+    explanation: r`$F_1F_2$ e $F_2F_1$ diferem; se $F_2 = F_1^{-1}$ o produto é a identidade.`,
+  }),
+]);

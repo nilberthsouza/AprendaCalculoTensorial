@@ -27,3 +27,25 @@
 - Pages habilitado (`build_type=workflow`); push de `main`; workflow de deploy verde (test → build com base path → deploy).
 - Verificado em https://nilberthsouza.github.io/AprendaCalculoTensorial/ : mapa carrega (20 trilhas), lição abre por URL direta, KaTeX sem `katex-error`, exercício respondido com feedback “Correto!”, XP gravado em localStorage, mapa mostra “Continuar de onde parou” após recarregar, zero requisições a hosts externos.
 - Não verificado nesta etapa: auditoria matemática independente, auditoria de acessibilidade com leitor de tela, arraste por toque (permanecem abertos).
+
+## 2026-12-06 — Milestone 2 (Expansão da Álgebra Tensorial)
+**Entregue**
+- 4 visualizações novas (`DualBasis`, `LinearMapLab`, `TensorSpaceDiagram`, `MetricCompare`) com a matemática em `src/math/viz-math.ts` (autovalores/autovetores 2×2, composição, base dual, soma de produtos tensoriais e pureza por posto, ♭/♯ com g não ortogonal), testada sem UI.
+- Segunda lição em cada unidade da Trilha 1 (13 lições, 128 exercícios, 9–11 por lição, ≥ 5 formatos, ≥ 2 exercícios J, níveis 3–7), em `src/curriculum/tensor-algebra/extension/`. Composição `F = F₁F₂` e inversa `F₂⁻¹F₁⁻¹`, 3D de cabeça, base não ortogonal, índices livres × mudos, notação de Newton (`ẋ^i = A^i_j x^j`) em Linear maps.
+- Novos conceitos: composição, base não ortogonal, 3D, autovetor, determinante. As lições novas são sequenciais: a unidade só conclui com as duas e a seguinte só libera então (testes de progressão atualizados).
+
+**Decisões**
+- `LinearMapLab` é componente novo em vez de estender `LinearMap` (mantém a figura simples do MVP intacta).
+- Ids das lições novas seguem o prefixo da lição 1 de cada unidade (`ta-pairs-2`, `ta-flat-2`, …).
+- Encadeamento de duas trocas usa `B′` e `B″` apenas dentro da lição, explicitado no texto; a notação oficial (`\tilde`) permanece para uma troca.
+
+**Problemas encontrados e correções (com teste de regressão)**
+1. **Bug herdado do MVP:** o helper `pm()` separava linhas com `\ ` (barra + espaço) em vez de `\\`, então toda matriz TeX do currículo era mostrada como uma única fileira de números (ex.: “(1 1 0 1)”). Corrigido; teste conta as linhas `<mtr>` da matriz renderizada.
+2. Uma string comum com `\vec` virou tabulação vertical + “ec” (barra perdida). Novo teste impede caracteres de controle em qualquer texto do currículo.
+3. `index-notation` ficava impossível de dominar na unidade 1 (só havia um formato lá, e a regra conta formatos globais). Marcados exercícios de outros formatos com o conceito.
+4. Uma unidade de 2 lições quebrou testes que assumiam 1 lição por unidade; atualizados para o novo fluxo.
+5. `next build` e `next dev` compartilham `.next`: após build, o dev server serviu 404 nas lições; apagar `.next` e reiniciar.
+
+**Pendências**
+- Auditoria matemática independente (#21) e de acessibilidade (#17) seguem abertas.
+- Publicação do M2 e verificação na URL.

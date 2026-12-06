@@ -52,3 +52,93 @@ describe('currículo', () => {
     expect(json).toContain('\\\\tilde{\\\\vec{e}}');
   });
 });
+
+/* ---------- Milestone 2 (#26, #27–#30, #31, #32) ---------- */
+import { VISUALIZATIONS } from '@/components/visualizations/registry';
+import type { Exercise } from '@/types/curriculum';
+
+const exercisesOfLesson = (l: { steps: { kind: string }[] }) => l.steps.filter((s) => s.kind === 'exercise').map((s) => (s as unknown as { exercise: Exercise }).exercise);
+
+describe('Milestone 2 — segunda lição por unidade da Trilha 1', () => {
+  const units = tracks[0]!.units;
+
+  it('cada uma das 13 unidades tem 2 lições, com ids estáveis <prefixo>-1 e <prefixo>-2 (mesmo prefixo da lição do MVP)', () => {
+    for (const u of units) {
+      const prefix = u.lessons[0]!.id.replace(/-1$/, '');
+      expect(u.lessons.map((l) => l.id), u.id).toEqual([prefix + '-1', prefix + '-2']);
+    }
+  });
+
+  it('cada nova lição tem ≥ 8 exercícios em ≥ 5 formatos e ids <unidade-curta>-ex<n> sem repetição', () => {
+    for (const u of units) {
+      const l2 = u.lessons[1]!;
+      const exs = exercisesOfLesson(l2);
+      expect(exs.length, l2.id).toBeGreaterThanOrEqual(8);
+      expect(new Set(exs.map((e) => e.type)).size, l2.id).toBeGreaterThanOrEqual(5);
+      for (const e of exs) expect(e.id, e.id).toMatch(/^ta-[a-z]+-ex\d+$/);
+      for (const s of l2.steps.filter((x) => x.kind === 'learn')) expect((s as { id: string }).id).toMatch(new RegExp(`^${l2.id}-l\\d+$`));
+    }
+  });
+
+  it('cada lição nova revisa conceitos de unidades anteriores ou integra conceitos distintos (≥ 2 conceitos diferentes)', () => {
+    for (const u of units) {
+      const concepts = new Set(exercisesOfLesson(u.lessons[1]!).flatMap((e) => e.concepts));
+      expect(concepts.size, u.id).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('níveis 5–7 aparecem em toda lição nova (extensão e integração)', () => {
+    for (const u of units) expect(exercisesOfLesson(u.lessons[1]!).some((e) => e.difficulty >= 5), u.id).toBe(true);
+  });
+});
+
+describe('Milestone 2 — notação (#31)', () => {
+  const units = tracks[0]!.units;
+  it('≥ 2 exercícios de conversão de notação (J) novos por unidade', () => {
+    for (const u of units) {
+      const n = exercisesOfLesson(u.lessons[1]!).filter((e) => e.type === 'notation').length;
+      expect(n, u.id).toBeGreaterThanOrEqual(2);
+    }
+  });
+  it('a diferença entre índice livre e mudo é explicitada em ≥ 4 unidades', () => {
+    let units4 = 0;
+    for (const u of units) {
+      const text = JSON.stringify(u.lessons[1]);
+      if (/livre/.test(text) && /mudo/.test(text)) units4++;
+    }
+    expect(units4).toBeGreaterThanOrEqual(4);
+  });
+  it('a notação de Newton aparece onde é aplicável (derivada temporal em componentes)', () => {
+    expect(JSON.stringify(tracks[0])).toContain('\\\\dot x^i');
+  });
+});
+
+describe('Milestone 2 — visualizações novas (#27–#30)', () => {
+  const used = new Set<string>();
+  for (const u of tracks[0]!.units)
+    for (const l of u.lessons)
+      for (const s of l.steps) {
+        if (s.kind === 'learn' && s.visual) used.add(s.visual.name);
+        if (s.kind === 'exercise' && s.exercise.visual) used.add(s.exercise.visual.name);
+      }
+  it.each(['DualBasis', 'LinearMapLab', 'TensorSpaceDiagram', 'MetricCompare'])('%s está registrada e é usada em lições', (name) => {
+    expect(VISUALIZATIONS[name]).toBeDefined();
+    expect(used.has(name)).toBe(true);
+  });
+  it('toda visualização referenciada no currículo existe no registro', () => {
+    for (const name of used) expect(VISUALIZATIONS[name], name).toBeDefined();
+  });
+});
+
+describe('Milestone 2 — higiene dos textos', () => {
+  it('nenhum texto do currículo contém caracteres de controle (barra invertida perdida em strings comuns)', () => {
+    // Regressão: escrever TeX em string comum faz a sequência barra+v virar tabulação vertical (e barra+f, barra+t etc.).
+    // Todo TeX deve usar String.raw (helper r).
+    const bad: string[] = [];
+    JSON.stringify(tracks, (_k, v) => {
+      if (typeof v === 'string' && /[\x00-\x09\x0b-\x1f]/.test(v)) bad.push(v.slice(0, 60));
+      return v;
+    });
+    expect(bad).toEqual([]);
+  });
+});

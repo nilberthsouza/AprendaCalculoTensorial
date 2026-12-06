@@ -270,6 +270,8 @@ a { color: var(--blue); }
 .visual-wrap { margin: 0.8rem 0 1rem; }
 .viz { margin: 0; display: grid; justify-items: center; gap: 0.6rem; }
 .viz-plane { width: 100%; max-width: 380px; height: auto; border-radius: 16px; }
+.viz-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.6rem; width: 100%; }
+.viz-sub { margin: 0 0 0.3rem; font-weight: 800; font-size: 0.82rem; text-align: center; color: var(--muted, inherit); }
 .viz-presets { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
 .viz-readout { display: grid; gap: 0.2rem; justify-items: center; text-align: center; font-size: 0.9rem; color: var(--muted); }
 .viz-readout .katex { color: var(--text); }

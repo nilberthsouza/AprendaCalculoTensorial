@@ -14,6 +14,7 @@ import { VISUALIZATIONS } from '@/components/visualizations/registry';
 import { applySettings } from '@/hooks/useSettingsEffect';
 import { curriculum } from '@/curriculum';
 import { conceptLabel } from '@/curriculum/concepts';
+import { pm, pv } from '@/curriculum/helpers';
 import { describeCorrect } from '@/engine/exercise-engine/evaluate';
 import { progressStore } from '@/storage/progress-store';
 import { STORAGE_KEY } from '@/storage/progress-repository';
@@ -280,7 +281,8 @@ describe('fluxo completo de uma lição (usuário real)', () => {
     expect(st.xp).toBeGreaterThan(100);
     expect(st.streak.current).toBe(1);
     expect(screen.getByText(/Acertos de primeira/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Próxima lição' })).toHaveAttribute('href', '/lesson/ta-backward-1');
+    // a unidade tem uma 2ª lição (Milestone 2): ela é a próxima, a unidade seguinte segue bloqueada
+    expect(screen.getByRole('link', { name: 'Próxima lição' })).toHaveAttribute('href', '/lesson/ta-forward-2');
   });
 
   it('lição bloqueada não pode ser iniciada', () => {
@@ -316,8 +318,8 @@ describe('mapa de aprendizagem e navegação', () => {
     expect(screen.getByRole('link', { name: /A matriz que constrói a nova base/ })).toHaveAttribute('href', '/lesson/ta-forward-1');
   });
   it('após concluir a lição 1, a unidade 2 fica disponível e o botão muda', () => {
-    const l = curriculum.lessonsById.get('ta-forward-1')!;
-    progressStore.update((s) => ({ ...s, xp: 150, lessons: { [l.id]: { completedAt: new Date().toISOString(), timesCompleted: 1, bestAccuracy: 1 } } }));
+    const done = { completedAt: new Date().toISOString(), timesCompleted: 1, bestAccuracy: 1 };
+    progressStore.update((s) => ({ ...s, xp: 150, lessons: { 'ta-forward-1': done, 'ta-forward-2': done } }));
     render(<LearningMap />);
     expect(screen.getByRole('link', { name: 'Próxima lição' })).toHaveAttribute('href', '/lesson/ta-backward-1');
     expect(screen.getByRole('button', { name: /Matriz forward\. Estado: Concluída/ })).toBeInTheDocument();
@@ -377,5 +379,70 @@ describe('revisão, progresso e ajustes', () => {
     act(() => {});
     expect(progressStore.getState().xp).toBe(0);
     expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
+  });
+});
+
+describe('visualizações do Milestone 2', () => {
+  it('LinearMapLab: autovalores 3 e 2 e determinante 6 para [[2,1],[0,3]]', () => {
+    const C = VISUALIZATIONS.LinearMapLab!;
+    const { container } = render(<C A={[[2, 1], [0, 3]]} />);
+    const label = container.querySelector('svg')!.getAttribute('aria-label')!;
+    expect(label).toContain('autovalores 3 e 2');
+    expect(label).toContain('determinante 6');
+  });
+  it('LinearMapLab: ligar a composição mostra det A · det B', () => {
+    const C = VISUALIZATIONS.LinearMapLab!;
+    const { container } = render(<C A={[[2, 0], [0, 1]]} />);
+    fireEvent.click(screen.getByRole('button', { name: /Compor com B/ }));
+    expect(container.querySelector('svg')!.getAttribute('aria-label')).toContain('composto');
+    expect(container.querySelector('.viz-readout')!.textContent).toContain('det');
+  });
+  it('LinearMapLab: rotação não tem autovetores reais', () => {
+    const C = VISUALIZATIONS.LinearMapLab!;
+    const { container } = render(<C A={[[0, -1], [1, 0]]} />);
+    expect(container.querySelector('svg')!.getAttribute('aria-label')).toContain('sem autovetores reais');
+  });
+  it('DualBasis: F=[[1,1],[0,1]], v=(3,2), α=(1,1) → vⁱ=(1,2), αᵢ=(1,2), α(v)=5', () => {
+    const C = VISUALIZATIONS.DualBasis!;
+    const { container } = render(<C F={[[1, 1], [0, 1]]} v={[3, 2]} alpha={[1, 1]} />);
+    const labels = [...container.querySelectorAll('svg')].map((s) => s.getAttribute('aria-label'));
+    expect(labels[0]).toContain('(1, 2)');
+    expect(labels[1]).toContain('(1, 2)');
+    expect(labels[1]).toContain('vale 5');
+  });
+  it('DualBasis: trocar a base por preset atualiza as componentes', () => {
+    const C = VISUALIZATIONS.DualBasis!;
+    const { container } = render(<C F={[[1, 0], [0, 1]]} v={[4, 2]} alpha={[1, 0]} />);
+    fireEvent.click(screen.getByRole('button', { name: 'F = diag(2, 1)' }));
+    expect([...container.querySelectorAll('svg')][0]!.getAttribute('aria-label')).toContain('(2, 2)');
+  });
+  it('TensorSpaceDiagram: v⊗w é puro; e1⊗f1+e2⊗f2 não é; sliders alteram o posto', () => {
+    const C = VISUALIZATIONS.TensorSpaceDiagram!;
+    const { container } = render(<C T={[[3, 1], [6, 2]]} />);
+    expect(container.querySelector('svg')!.getAttribute('aria-label')).toContain('tensor puro');
+    fireEvent.click(screen.getByRole('button', { name: 'e₁⊗f₁ + e₂⊗f₂ (não puro)' }));
+    expect(container.querySelector('svg')!.getAttribute('aria-label')).toContain('tensor não puro');
+    expect(container.querySelector('.viz-readout')!.textContent).toContain('Posto 2');
+  });
+  it('MetricCompare: g=[[2,1],[1,1]], v=(1,1) → v♭=(3,2) e g(v,v)=5', () => {
+    const C = VISUALIZATIONS.MetricCompare!;
+    const { container } = render(<C g={[[2, 1], [1, 1]]} v={[1, 1]} />);
+    const labels = [...container.querySelectorAll('svg')].map((s) => s.getAttribute('aria-label'));
+    expect(labels[1]).toContain('3,2');
+    expect(container.querySelector('.viz-readout')!.textContent).toContain('5');
+    expect(container.querySelector('.viz-readout')!.textContent).toContain('não diagonal');
+  });
+});
+
+describe('matrizes em TeX (pm)', () => {
+  it('regressão: pm() separa as linhas (\\) — uma matriz 2×2 tem 2 linhas, não uma fileira de 4 números', () => {
+    const tex = pm([[1, 2], [3, 4]]);
+    expect(tex).toContain('\\\\');
+    const html = renderToStaticMarkup(<Tex tex={tex} />);
+    expect(html.match(/<mtr>/g)).toHaveLength(2);
+    expect(html).not.toContain('katex-error');
+  });
+  it('vetores coluna têm uma linha por componente', () => {
+    expect(renderToStaticMarkup(<Tex tex={pv([1, 2, 3])} />).match(/<mtr>/g)).toHaveLength(3);
   });
 });

@@ -7,6 +7,10 @@ import { LinearMap } from './LinearMap';
 import { MetricLength } from './MetricLength';
 import { RaiseLower } from './RaiseLower';
 import { TensorGrid } from './TensorGrid';
+import { DualBasis } from './DualBasis';
+import { LinearMapLab } from './LinearMapLab';
+import { MetricCompare } from './MetricCompare';
+import { TensorSpaceDiagram } from './TensorSpaceDiagram';
 
 /** Registro das visualizações disponíveis para o conteúdo declarativo (VisualSpec.name). */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -18,6 +22,10 @@ export const VISUALIZATIONS: Record<string, ComponentType<any>> = {
   KroneckerBlocks,
   MetricLength,
   RaiseLower,
+  DualBasis,
+  LinearMapLab,
+  MetricCompare,
+  TensorSpaceDiagram,
 };
 
 export function Visual({ spec }: { spec: VisualSpec }) {

@@ -57,7 +57,7 @@ Os 10 formatos (A–J) são obrigatórios e distribuídos ao longo das lições 
 ## 7. Desbloqueio e estados
 Estados de unidade: **Bloqueada, Disponível, Em andamento, Concluída, Dominada**.
 - A primeira unidade com conteúdo está disponível. As demais liberam quando a **unidade anterior (ordem oficial) está concluída**. Dentro da unidade, as lições são sequenciais.
-- **Concluída** = todas as lições concluídas.
+- **Concluída** = todas as lições concluídas (a partir do Milestone 2, cada unidade da Trilha 1 tem 2 lições, a 2ª só libera após a 1ª).
 - **Dominada** = concluída **e** todos os conceitos da unidade dominados.
 - O mapa completo (incluindo trilhas futuras) é sempre visível; bloqueadas ficam visíveis mas não jogáveis.
 - **Concluir uma lição não é dominar o conteúdo.**

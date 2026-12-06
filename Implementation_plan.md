@@ -53,7 +53,7 @@ Cada etapa só termina com os testes indicados passando (`npm test`) e, quando a
 | 8 | Biblioteca de visualizações | 7 componentes SVG | `tests/components.test.tsx` (visualizações) |
 | 9 | UI de exercícios + player | `ExerciseView`, `LessonPlayer`, `ReviewSession` | fluxo completo em `components.test.tsx` |
 | 10 | Mapa, progresso, ajustes | `LearningMap`, `ProgressDashboard`, `SettingsPanel` | testes de navegação/estados |
-| 11 | Conteúdo da Trilha 1 | 13 unidades, 13 lições | `tests/curriculum.test.ts` + auditoria matemática |
+| 11 | Conteúdo da Trilha 1 | 13 unidades, 13 lições (M1) + 13 lições de extensão (M2, `tensor-algebra/extension/`) | `tests/curriculum.test.ts` + auditoria matemática |
 | 12 | Exportação e deploy | Pages | `check-export.mjs`, verificação da URL publicada |
 
 ## 3. Dependências entre milestones

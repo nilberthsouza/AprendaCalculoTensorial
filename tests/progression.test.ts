@@ -14,6 +14,7 @@ import type { ProgressState } from '@/types/progress';
 const NOW = new Date(2026, 0, 10, 12, 0, 0);
 const day = (n: number) => new Date(NOW.getTime() + n * 86_400_000);
 const lesson1 = curriculum.lessonsById.get('ta-forward-1')!;
+const lesson1b = curriculum.lessonsById.get('ta-forward-2')!;
 const exercisesOf = (l: Lesson) => l.steps.filter((s) => s.kind === 'exercise').map((s) => (s as { exercise: Exercise }).exercise);
 
 /** Joga a lição inteira acertando tudo na primeira tentativa. */
@@ -144,7 +145,14 @@ describe('estados de unidade e desbloqueio', () => {
     let s = startSession(emptyState(), lesson1, NOW);
     expect(unitStatus(s, u1!, curriculum)).toBe('in-progress');
     expect(nextLesson(s, curriculum)!.lessonId).toBe('ta-forward-1');
+    // Milestone 2: a unidade tem duas lições; concluir só a 1ª mantém a unidade em andamento e a 2ª recomendada
     s = playPerfect(emptyState(), lesson1, NOW);
+    expect(unitStatus(s, u1!, curriculum)).toBe('in-progress');
+    expect(unitStatus(s, u2!, curriculum)).toBe('locked');
+    expect(unitProgress(s, u1!)).toBe(0.5);
+    expect(lessonStatus(s, u1!, 'ta-forward-2', curriculum)).toBe('available');
+    expect(nextLesson(s, curriculum)!.lessonId).toBe('ta-forward-2');
+    s = playPerfect(s, lesson1b, NOW);
     expect(unitStatus(s, u1!, curriculum)).not.toBe('available');
     expect(['completed', 'mastered']).toContain(unitStatus(s, u1!, curriculum));
     expect(unitStatus(s, u2!, curriculum)).toBe('available');
@@ -155,7 +163,7 @@ describe('estados de unidade e desbloqueio', () => {
 
 describe('domínio ≠ conclusão', () => {
   it('concluir a lição uma vez NÃO domina todos os conceitos', () => {
-    const s = playPerfect(emptyState(), lesson1, NOW);
+    const s = playPerfect(playPerfect(emptyState(), lesson1, NOW), lesson1b, NOW);
     const u1 = curriculum.units[0]!;
     expect(unitStatus(s, u1, curriculum)).toBe('completed');
     // um conceito praticado em apenas uma resposta não está dominado
@@ -177,10 +185,10 @@ describe('domínio ≠ conclusão', () => {
     expect(isConceptMastered(s, 'forward-matrix', curriculum)).toBe(false);
   });
   it('unidade dominada só quando concluída E todos os conceitos dominados', () => {
-    let s = playPerfect(emptyState(), lesson1, NOW);
+    let s = playPerfect(playPerfect(emptyState(), lesson1, NOW), lesson1b, NOW);
     const u1 = curriculum.units[0]!;
     for (let round = 0; round < 3; round++)
-      for (const e of exercisesOf(lesson1)) s = recordAnswer(s, e, { correct: true, firstTry: true, review: true, now: day(round + 1) }).state;
+      for (const e of [...exercisesOf(lesson1), ...exercisesOf(lesson1b)]) s = recordAnswer(s, e, { correct: true, firstTry: true, review: true, now: day(round + 1) }).state;
     expect(unitStatus(s, u1, curriculum)).toBe('mastered');
   });
 });

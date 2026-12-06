@@ -54,6 +54,12 @@ Todas SVG, em reticulado cartesiano, com leitura numérica em KaTeX (`aria-live=
 | `KroneckerBlocks` | Kronecker em blocos | estática |
 | `MetricLength` | métrica e comprimento (elipse unitária) | arrastar vetor; presets de g |
 | `RaiseLower` | descer/subir índices, ♭ e ♯ | arrastar vetor; presets de g |
+| `DualBasis` (M2) | vetor (seta) e covetor (pilha) lado a lado; base dual | arrastar vetor; presets de F |
+| `LinearMapLab` (M2) | autovetores reais, determinante (área) e composição A∘B | presets de A; liga/desliga B |
+| `TensorSpaceDiagram` (M2) | V⊗W: coeficientes Tⁱʲ, soma de pares, pureza por posto | presets e sliders de Tⁱʲ |
+| `MetricCompare` (M2) | v♭ com g = I × g não ortogonal, e ♯♭ = id | arrastar vetor; presets de g |
+
+Figuras com dois planos (`DualBasis`, `MetricCompare`) usam `.viz-pair`: lado a lado em telas largas, empilhadas em < 520 px.
 
 Novas visualizações: criar o componente, registrá-lo em `registry.tsx` e referenciá-lo por `VisualSpec.name`. Não usar ilustrações decorativas.
 

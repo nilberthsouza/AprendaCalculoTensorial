@@ -71,5 +71,15 @@ Legenda: **[A]** automatizado (arquivo de teste) · **[M]** manual/pós-deploy. 
 ### AC-14 Critério final de sucesso (manual, na URL publicada)
 1. Acessar sem conta. 2. Iniciar a Trilha 1. 3. Ver uma explicação visual. 4. Resolver exercícios de formatos diferentes. 5. Receber feedback imediato. 6. Ver o progresso. 7. Acumular XP. 8. Fechar o navegador. 9. Voltar. 10. Continuar exatamente de onde parou.
 
-## Milestones 2–9
+## Milestone 2 — Expansão da Álgebra Tensorial
+- **AC-M2-01** [A] Cada uma das 13 unidades tem 2 lições; a nova tem ≥ 8 exercícios em ≥ 5 formatos, ids estáveis, nível ≥ 5 presente (`tests/curriculum.test.ts`).
+- **AC-M2-02** [A] ≥ 2 exercícios J novos por unidade; livre × mudo explicitado em ≥ 4 unidades; notação de Newton presente.
+- **AC-M2-03** [A] Todas as respostas numéricas dos exercícios novos conferem com o cálculo independente (`tests/linalg.test.ts`, `tests/viz-math.test.ts`).
+- **AC-M2-04** [A] As 4 visualizações novas estão registradas, são usadas em lições, renderizam (interativas e estáticas), têm `aria-label` com os valores e leitura em KaTeX; a matemática tem teste unitário.
+- **AC-M2-05** [A] Nenhum caractere de controle em textos do currículo; `pm()` gera uma linha por linha da matriz.
+- **AC-M2-06** [A] Unidade só conclui com as duas lições; a seguinte libera depois (`tests/progression.test.ts`).
+- **AC-M2-07** [M] Em 375 px as figuras cabem sem rolagem horizontal da página; arrastar/escolher preset atualiza figura e leitura.
+- **AC-M2-08** [M] Publicado e verificado na URL do Pages.
+
+## Milestones 3–9
 Critérios detalhados em cada issue do GitHub (seção “Critérios de aceitação”) e acrescentados a este arquivo quando o milestone for iniciado.

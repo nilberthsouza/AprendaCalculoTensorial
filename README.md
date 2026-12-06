@@ -4,7 +4,7 @@
 
 Gratuito, sem anúncios, sem assinatura, sem conta, sem servidor. Tudo roda no seu navegador e o progresso fica no seu `localStorage`.
 
-> **Estado:** Milestone 1 (MVP) — Trilha 1 (Álgebra Tensorial, 13 unidades) completa e jogável. As demais trilhas aparecem no mapa como “Em breve” e serão entregues nos próximos milestones (veja o [Roadmap](#roadmap)).
+> **Estado:** Milestones 1–2 — Trilha 1 (Álgebra Tensorial, 13 unidades, 2 lições cada, 11 visualizações) completa e jogável. As demais trilhas aparecem no mapa como “Em breve” e serão entregues nos próximos milestones (veja o [Roadmap](#roadmap)).
 
 ## Objetivos pedagógicos
 O aluno não decora definições; aprende a **identificar estruturas, reconhecer padrões, interpretar notações, relacionar fórmulas com geometria, executar operações simples e entender o significado de cada operação**.

@@ -28,6 +28,11 @@ export const CONCEPT_LABELS: Record<string, string> = {
   'lowering-index': 'Descer índices',
   'raising-index': 'Subir índices',
   'flat-operator': 'Operadores ♭ e ♯',
+  composition: 'Composição de trocas e mapas',
+  'non-orthogonal-basis': 'Bases não ortogonais',
+  'dimension-3': 'Bases e mapas em 3D',
+  eigenvector: 'Autovetores e autovalores',
+  determinant: 'Determinante e razão de áreas',
 };
 
 export const conceptLabel = (id: string): string => CONCEPT_LABELS[id] ?? id.replace(/-/g, ' ');
