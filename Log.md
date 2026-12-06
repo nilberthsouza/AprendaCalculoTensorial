@@ -21,3 +21,9 @@
 **Pendências conhecidas**
 - Auditoria matemática independente da Trilha 1 e auditoria de acessibilidade com leitor de tela (Milestone 9).
 - Verificação da aplicação publicada (ver entrada de deploy abaixo, quando concluída).
+
+## 2026-12-06 — Publicação do Milestone 1
+- Criados no GitHub: 16 labels, 9 milestones, Project público “Tensor Academy — Development Roadmap” (campo “Type” é reservado pelo GitHub; usado “Work type”) e 87 issues (M1: 25) com contexto, critérios, dependências, testes e milestone; dependências nativas (blocked by) quando a API aceitou.
+- Pages habilitado (`build_type=workflow`); push de `main`; workflow de deploy verde (test → build com base path → deploy).
+- Verificado em https://nilberthsouza.github.io/AprendaCalculoTensorial/ : mapa carrega (20 trilhas), lição abre por URL direta, KaTeX sem `katex-error`, exercício respondido com feedback “Correto!”, XP gravado em localStorage, mapa mostra “Continuar de onde parou” após recarregar, zero requisições a hosts externos.
+- Não verificado nesta etapa: auditoria matemática independente, auditoria de acessibilidade com leitor de tela, arraste por toque (permanecem abertos).

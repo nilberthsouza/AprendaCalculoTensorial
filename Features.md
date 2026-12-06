@@ -7,7 +7,7 @@ Estados: **Planned** · **In Progress** · **Implemented** (código pronto) · *
 | Funcionalidade | Estado | Evidência |
 |---|---|---|
 | Next.js com exportação estática (`output: 'export'`, `basePath`, `trailingSlash`) | Validated | `npm run build` + `scripts/check-export.mjs` (inclui build com base path de Pages) |
-| Deploy no GitHub Pages (GitHub Actions) | In Progress | workflows criados; validação após a 1ª publicação (AC-01 [M]) |
+| Deploy no GitHub Pages (GitHub Actions) | Validated | Workflow `deploy.yml` verde; URL publicada verificada (AC-01 [M], AC-14 parcial: mapa, deep link, KaTeX sem erros, resposta de exercício, XP e retomada após recarregar, nenhuma requisição externa) |
 | Interface principal (shell, navegação responsiva) | Implemented | verificação manual desktop/mobile; AC-13 [M] pendente |
 | Mapa de aprendizagem com 20 trilhas e 5 estados de unidade | Validated | `tests/components.test.tsx` (mapa), `tests/progression.test.ts` |
 | Trilhas, unidades e lições (modelo declarativo + validação) | Validated | `tests/curriculum.test.ts` |
