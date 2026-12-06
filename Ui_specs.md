@@ -62,6 +62,13 @@ Todas SVG, em reticulado cartesiano, com leitura numérica em KaTeX (`aria-live=
 | `CoordinateSystems` (M3) | grades cartesiana e polar, base coordenada, vetor fixo nos dois sistemas | arrastar ponto; escolher base mostrada |
 | `JacobianGrid` (M3) | grade transformada, colunas de J, razão de áreas | presets de mapa; sliders u, v |
 | `CovectorField` (M4) | campo de covetores (níveis se exato, pilhas locais se não) e integral de linha | presets de forma e curva; slider t |
+| `SphereMetric` (M5) | esfera em projeção ortográfica, base coordenada, métrica induzida e comprimento de curva | sliders θ, φ; presets de curva |
+| `GradientVsD` (M5) | curvas de nível de df (fixas) e seta ∇f (muda com a métrica) | arrastar v; presets de df e de g |
+| `Geodesics` (M6) | geodésicas integradas pela equação: plano em polares e esfera | arrastar início (plano); sliders de direção e θ; presets de superfície |
+| `ParallelTransport` (M6) | transporte paralelo no triângulo geodésico polo–equador–polo | sliders de percurso e de abertura |
+
+Na esfera, a face oculta aparece tracejada. As geodésicas param antes dos pontos singulares das coordenadas (origem em polares, polos).
+Fórmulas longas das explicações são divididas em linhas para caber em 375 px.
 
 **Figuras estáticas em exercícios** (`interactive: false`, M3 em diante) não mostram nem descrevem no `aria-label` o valor que o exercício pergunta (gradiente, base polar, det J, integral).
 

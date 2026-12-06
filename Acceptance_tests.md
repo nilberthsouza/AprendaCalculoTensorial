@@ -96,5 +96,19 @@ Legenda: **[A]** automatizado (arquivo de teste) · **[M]** manual/pós-deploy. 
 - **AC-M4-03** [A] `CovectorField`: formas exatas são o diferencial do potencial desenhado; a integral acompanha o slider; estática não mostra o valor.
 - **AC-M4-04** [M] Publicado e verificado na URL do Pages.
 
-## Milestones 5–9
+## Milestone 5 — Métricas e geometria
+- **AC-M5-01** [A] Mesmos requisitos de estrutura e conferência de AC-M3-01/02 para as Trilhas 10–12.
+- **AC-M5-02** [A] Os ds² da associação, a condição dα = 0 e a comparação de caminhos na esfera conferem numericamente.
+- **AC-M5-03** [A] `SphereMetric` e `GradientVsD`: renderizam (interativas e estáticas) sem entregar a resposta no modo estático; a matemática tem teste unitário (`tests/geometry.test.ts`).
+- **AC-M5-04** [M] Em 375 px nenhuma lição rola a página na horizontal; interação em desktop e toque.
+- **AC-M5-05** [M] Publicado e verificado na URL do Pages.
+
+## Milestone 6 — Geodésicas e derivadas covariantes
+- **AC-M6-01** [A] Mesmos requisitos de estrutura e conferência de AC-M3-01/02 para as Trilhas 13–17.
+- **AC-M6-02** [A] Os Γ do plano polar e da esfera, a projeção tangente, as geodésicas (retas, círculos máximos) e o transporte paralelo conferem numericamente.
+- **AC-M6-03** [A] `Geodesics` e `ParallelTransport`: mesmos requisitos de AC-M5-03.
+- **AC-M6-04** [M] Em 375 px nenhuma lição rola a página na horizontal; interação em desktop e toque.
+- **AC-M6-05** [M] Publicado e verificado na URL do Pages.
+
+## Milestones 7–9
 Critérios detalhados em cada issue do GitHub (seção “Critérios de aceitação”) e acrescentados a este arquivo quando o milestone for iniciado.

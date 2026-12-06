@@ -16,6 +16,10 @@ import { LevelCurves } from './LevelCurves';
 import { CoordinateSystems } from './CoordinateSystems';
 import { JacobianGrid } from './JacobianGrid';
 import { CovectorField } from './CovectorField';
+import { SphereMetric } from './SphereMetric';
+import { GradientVsD } from './GradientVsD';
+import { Geodesics } from './Geodesics';
+import { ParallelTransport } from './ParallelTransport';
 
 /** Registro das visualizações disponíveis para o conteúdo declarativo (VisualSpec.name). */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -35,6 +39,10 @@ export const VISUALIZATIONS: Record<string, ComponentType<any>> = {
   CoordinateSystems,
   JacobianGrid,
   CovectorField,
+  SphereMetric,
+  GradientVsD,
+  Geodesics,
+  ParallelTransport,
 };
 
 export function Visual({ spec }: { spec: VisualSpec }) {

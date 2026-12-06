@@ -1,7 +1,7 @@
 # Features.md — Estado das funcionalidades
 
 Estados: **Planned** · **In Progress** · **Implemented** (código pronto) · **Validated** (testes passando, critérios de `Acceptance_tests.md` cumpridos).
-Última atualização: 2026-12-06 (M3 e M4 publicados).
+Última atualização: 2026-12-06 (M5 e M6 implementados, ainda não publicados).
 
 ## Milestone 1 — MVP
 | Funcionalidade | Estado | Evidência |
@@ -69,11 +69,35 @@ Publicado e verificado em 2026-12-06 (commit 19715dc; issues #26–#32 fechadas)
 
 Publicado e verificado em 2026-12-06 (commit 9e9453f; issues #33–#47 fechadas). Itens de M3 e M4 só passam a *Validated* após a **revisão matemática independente** e o teste de toque em aparelho real (AC-M3-06).
 
-## Milestones 5–9
+## Milestone 5 — Métricas e geometria
+| Funcionalidade | Issue | Estado | Evidência |
+|---|---|---|---|
+| Trilha 10 — métrica e comprimento no plano (14 exercícios) | #48 | Implemented | `tests/later-tracks.test.ts` |
+| Trilha 11 — métrica em superfícies (13) | #49 | Implemented | idem |
+| Trilha 12 (1/2) — gradiente × operador d (13) | #50 | Implemented | idem |
+| Trilha 12 (2/2) — gradiente, exemplos (14) | #51 | Implemented | idem |
+| Visualização `SphereMetric` | #52 | Implemented | `tests/viz-geometry.test.tsx`, `tests/geometry.test.ts`; vista em 375 px; toque não testado |
+| Visualização `GradientVsD` | #53 | Implemented | idem; arraste com mouse conferido |
+| Integração na ordem oficial e desbloqueio | #54 | Implemented | `tests/later-tracks.test.ts` |
+
+## Milestone 6 — Geodésicas e derivadas covariantes
+| Funcionalidade | Issue | Estado | Evidência |
+|---|---|---|---|
+| Trilha 13 (1/2) — Christoffel e geodésicas, visão extrínseca (14 exercícios) | #55 | Implemented | `tests/later-tracks.test.ts` |
+| Trilha 13 (2/2) — plano e esfera (13) | #56 | Implemented | idem |
+| Trilha 14 — derivada covariante no plano (14) | #57 | Implemented | idem |
+| Trilha 15 — derivada covariante em componentes (13) | #58 | Implemented | idem |
+| Trilha 16 (1/2) — transporte paralelo (14) | #59 | Implemented | idem |
+| Trilha 16 (2/2) — geodésicas como autoparalelas (13) | #60 | Implemented | idem |
+| Trilha 17 — conexão de Levi-Civita (13) | #61 | Implemented | idem |
+| Visualização `Geodesics` (plano em polares e esfera) | #62 | Implemented | `tests/viz-geometry.test.tsx`, `tests/geometry.test.ts`; arraste com mouse conferido; toque não testado |
+| Visualização `ParallelTransport` | #63 | Implemented | idem; vista em 375 px |
+
+Itens de M5 e M6 só passam a *Validated* após publicação verificada e **revisão matemática independente**.
+
+## Milestones 7–9
 | Milestone | Estado |
 |---|---|
-| M5 Métricas e geometria (Trilhas 10–12) | Planned |
-| M6 Geodésicas e derivadas covariantes (Trilhas 13–17) | Planned |
 | M7 Curvatura e geometria avançada (Trilhas 18–20) | Planned |
 | M8 Aprendizagem adaptativa | Planned |
 | M9 Polimento e consolidação | Planned |

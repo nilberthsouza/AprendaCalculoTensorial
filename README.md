@@ -15,7 +15,7 @@ Gratuito, sem anúncios, sem assinatura, sem conta, sem servidor. Tudo roda no s
   <img src="docs/img/jacobiano.png" alt="Figura interativa do jacobiano: grade polar, célula destacada e determinante" width="240">
 </p>
 
-> **Estado:** Milestones 1–4 — Trilhas 1 a 9 jogáveis (36 lições, 15 visualizações): álgebra tensorial, cálculo e coordenadas, formas diferenciais e integração. As Trilhas 10–20 aparecem no mapa como “Em breve” (veja o [Roadmap](#roadmap)).
+> **Estado:** Milestones 1–6 — Trilhas 1 a 17 jogáveis (47 lições, 19 visualizações): álgebra tensorial, cálculo e coordenadas, formas diferenciais, métrica, geodésicas e derivada covariante. As Trilhas 18–20 aparecem no mapa como “Em breve” (veja o [Roadmap](#roadmap)).
 
 ## Objetivos pedagógicos
 O aluno não decora definições; aprende a **identificar estruturas, reconhecer padrões, interpretar notações, relacionar fórmulas com geometria, executar operações simples e entender o significado de cada operação**.

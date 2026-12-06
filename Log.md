@@ -99,3 +99,23 @@ Leitura de enunciados, alternativas, respostas, explicações e textos das 13 un
 - Os erros de `setPointerCapture` vistos no console vieram dos eventos simulados (sem ponteiro ativo); o arraste real não gera erro.
 - Issues #33–#47 fechadas e marcadas como *Done* no Project #3.
 - **Continuam pendentes:** revisão matemática independente de M3/M4 (e a da Trilha 1, #21); toque em aparelho real; leitor de tela.
+
+## 2026-12-06 — Milestones 5 e 6 (Trilhas 10–17)
+**Entregue**
+- 11 unidades novas, uma lição cada (148 exercícios), em `curriculum/metric/` e `curriculum/covariant/`.
+- 4 visualizações: `SphereMetric`, `GradientVsD`, `Geodesics`, `ParallelTransport`; matemática pura em `math/geometry.ts`.
+
+**Convenções declaradas no conteúdo**
+- θ é a colatitude; base coordenada não normalizada.
+- ∂ₖeⱼ = Γⁱⱼₖ eᵢ + L n, com normal para fora na esfera; ∇ⱼvⁱ = ∂ⱼvⁱ + Γⁱⱼₖvᵏ; ∇ⱼαᵢ = ∂ⱼαᵢ − Γᵏᵢⱼαₖ.
+- dx∧dy = dx⊗dy − dy⊗dx. Torção e colchete de Lie só são citados (Trilha 18).
+
+**Problemas encontrados e correções**
+- Um conceito de domínio da primeira unidade (`non-orthogonal-basis`) ganhou um formato novo em outra trilha e passou a ser impossível dominar a unidade só com os exercícios dela; o rótulo foi retirado do exercício novo. A regra de domínio continua sensível a conceitos compartilhados entre trilhas.
+- Fórmulas das explicações mais largas que 375 px divididas em linhas (sobra uma com 7 px de rolagem no próprio bloco, em `levi-civita-1`).
+
+**Verificação:** `tsc` sem erros; testes, build e `test:export` (47 lições). No navegador local em 375 px: 181 telas das 11 lições sem `katex-error`, `NaN` ou rolagem horizontal da página; arraste com mouse em `GradientVsD` e `Geodesics`. Não testados: toque em aparelho real, leitor de tela.
+
+**Pendências**
+- Revisão matemática independente (os testes conferem as respostas numéricas e algumas afirmações, não todo o texto).
+- Publicação e verificação na URL.

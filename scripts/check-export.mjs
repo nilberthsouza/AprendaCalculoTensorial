@@ -14,7 +14,7 @@ if (existsSync(out)) {
 
   const lessonDir = join(out, 'lesson');
   const lessons = existsSync(lessonDir) ? readdirSync(lessonDir).filter((d) => existsSync(join(lessonDir, d, 'index.html'))) : [];
-  must(lessons.length >= 36, `esperadas ≥ 36 páginas de lição, encontradas ${lessons.length}`);
+  must(lessons.length >= 47, `esperadas ≥ 47 páginas de lição, encontradas ${lessons.length}`);
 
   const html = existsSync(join(out, 'index.html')) ? readFileSync(join(out, 'index.html'), 'utf8') : '';
   must(html.includes('Tensor Academy'), 'index.html sem o título do projeto');

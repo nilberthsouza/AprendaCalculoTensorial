@@ -34,7 +34,7 @@ export const CONCEPT_LABELS: Record<string, string> = {
   eigenvector: 'Autovetores e autovalores',
   determinant: 'Determinante e razão de áreas',
   'partial-derivative': 'Derivadas parciais',
-  gradient: 'Gradiente (cartesiano)',
+  gradient: 'Gradiente',
   'level-curve': 'Curvas de nível',
   'chain-rule': 'Regra da cadeia',
   'linear-approximation': 'Aproximação linear',
@@ -50,6 +50,18 @@ export const CONCEPT_LABELS: Record<string, string> = {
   'line-integral': 'Integral de linha',
   'parametrization-invariance': 'Independência de parametrização',
   'exact-form': 'Formas exatas',
+  'line-element': 'Elemento de linha ds²',
+  'induced-metric': 'Métrica induzida',
+  'intrinsic-geometry': 'Geometria intrínseca',
+  'extrinsic-geometry': 'Geometria extrínseca',
+  'exterior-derivative': 'Operador d',
+  christoffel: 'Símbolos de Christoffel',
+  geodesic: 'Geodésicas',
+  'covariant-derivative': 'Derivada covariante',
+  'parallel-transport': 'Transporte paralelo',
+  connection: 'Conexão',
+  'metric-compatibility': 'Compatibilidade com a métrica',
+  'torsion-free': 'Ausência de torção',
 };
 
 export const conceptLabel = (id: string): string => CONCEPT_LABELS[id] ?? id.replace(/-/g, ' ');

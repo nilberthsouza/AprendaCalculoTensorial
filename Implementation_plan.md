@@ -16,6 +16,7 @@ src/
     helpers.ts            construtores tipados (choice, written, match, ordering, learn, lesson)
     tensor-algebra/       Trilha 1 (13 unidades)   planned.ts  ordem das Trilhas 2–20
     calculus/             Trilhas 2–6 (M3)         forms/      Trilhas 7–9 (M4)
+    metric/               Trilhas 10–12 (M5)       covariant/  Trilhas 13–17 (M6)
   engine/
     exercise-engine/      parse, evaluate, shuffle, validate
     progression/          xp, streak, mastery, status, reducers, curriculum-index
