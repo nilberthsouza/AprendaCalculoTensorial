@@ -119,3 +119,9 @@ Leitura de enunciados, alternativas, respostas, explicações e textos das 13 un
 **Pendências**
 - Revisão matemática independente (os testes conferem as respostas numéricas e algumas afirmações, não todo o texto).
 - Publicação e verificação na URL.
+
+## 2026-12-06 — Publicação de M5 e M6
+- Commit 6aa82bf; workflow de deploy verde (run 47714602924).
+- No site publicado: as 11 URLs de lição respondem 200; em 375 px, 181 telas sem `katex-error`, `NaN`, rolagem horizontal da página ou requisição externa. Sliders e presets das figuras novas atualizam a leitura; arraste com mouse conferido em `GradientVsD`.
+- Issues #48–#63 fechadas e marcadas como *Done* no Project #3.
+- **Continuam pendentes:** revisão matemática independente (Trilhas 1–17; #21 para a Trilha 1); toque em aparelho real; leitor de tela.

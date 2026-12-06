@@ -1,7 +1,7 @@
 # Features.md — Estado das funcionalidades
 
 Estados: **Planned** · **In Progress** · **Implemented** (código pronto) · **Validated** (testes passando, critérios de `Acceptance_tests.md` cumpridos).
-Última atualização: 2026-12-06 (M5 e M6 implementados, ainda não publicados).
+Última atualização: 2026-12-06 (M5 e M6 publicados).
 
 ## Milestone 1 — MVP
 | Funcionalidade | Estado | Evidência |
@@ -93,7 +93,7 @@ Publicado e verificado em 2026-12-06 (commit 9e9453f; issues #33–#47 fechadas)
 | Visualização `Geodesics` (plano em polares e esfera) | #62 | Implemented | `tests/viz-geometry.test.tsx`, `tests/geometry.test.ts`; arraste com mouse conferido; toque não testado |
 | Visualização `ParallelTransport` | #63 | Implemented | idem; vista em 375 px |
 
-Itens de M5 e M6 só passam a *Validated* após publicação verificada e **revisão matemática independente**.
+Publicado e verificado em 2026-12-06 (commit 6aa82bf; issues #48–#63 fechadas). Itens de M5 e M6 só passam a *Validated* após a **revisão matemática independente** e o teste de toque em aparelho real.
 
 ## Milestones 7–9
 | Milestone | Estado |
