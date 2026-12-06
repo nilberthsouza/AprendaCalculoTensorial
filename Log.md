@@ -92,3 +92,10 @@ Leitura de enunciados, alternativas, respostas, explicações e textos das 13 un
 **Pendências**
 - Revisão matemática independente (o conteúdo foi escrito e conferido pelo mesmo autor; os testes conferem as respostas numéricas, não as afirmações conceituais).
 - Publicação e verificação na URL.
+
+## 2026-12-06 — Publicação de M3 e M4
+- Commit 9e9453f; workflow de deploy verde (run 47710295895).
+- No site publicado: as 10 URLs de lição respondem 200; em 375 px, 155 telas sem `katex-error`, `NaN`, rolagem horizontal ou requisição externa. Arraste com mouse conferido em `CoordinateSystems`; toque apenas com eventos simulados; sliders e presets de `JacobianGrid` e `CovectorField` atualizam a leitura.
+- Os erros de `setPointerCapture` vistos no console vieram dos eventos simulados (sem ponteiro ativo); o arraste real não gera erro.
+- Issues #33–#47 fechadas e marcadas como *Done* no Project #3.
+- **Continuam pendentes:** revisão matemática independente de M3/M4 (e a da Trilha 1, #21); toque em aparelho real; leitor de tela.

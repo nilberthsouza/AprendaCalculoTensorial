@@ -1,7 +1,7 @@
 # Features.md — Estado das funcionalidades
 
 Estados: **Planned** · **In Progress** · **Implemented** (código pronto) · **Validated** (testes passando, critérios de `Acceptance_tests.md` cumpridos).
-Última atualização: 2026-12-06 (M3 e M4 implementados, ainda não publicados).
+Última atualização: 2026-12-06 (M3 e M4 publicados).
 
 ## Milestone 1 — MVP
 | Funcionalidade | Estado | Evidência |
@@ -51,7 +51,7 @@ Publicado e verificado em 2026-12-06 (commit 19715dc; issues #26–#32 fechadas)
 | Trilha 4 — jacobiano (13) | #35 | Implemented | idem |
 | Trilha 5 — derivadas como vetores (13) | #36 | Implemented | idem |
 | Trilha 6 — transformação de derivadas, contravariância (13) | #37 | Implemented | idem |
-| Visualização `CoordinateSystems` | #38 | Implemented | `tests/calculus.test.ts`, `tests/viz-later.test.tsx`; vista em 375 px; arraste por toque não testado |
+| Visualização `CoordinateSystems` | #38 | Implemented | `tests/calculus.test.ts`, `tests/viz-later.test.tsx`; no site: arraste com mouse e com toque simulado; aparelho real não testado |
 | Visualização `JacobianGrid` | #39 | Implemented | idem |
 | Visualização `LevelCurves` (Trilhas 2 e 5) | #33 | Implemented | idem |
 | Integração na ordem oficial e desbloqueio | #40 | Implemented | `tests/later-tracks.test.ts`, `tests/curriculum.test.ts` |
@@ -67,7 +67,7 @@ Publicado e verificado em 2026-12-06 (commit 19715dc; issues #26–#32 fechadas)
 | Visualização `CovectorField` | #46 | Implemented | `tests/viz-later.test.tsx`; vista em 375 px |
 | ≥ 10 exercícios por unidade, os 10 formatos | #47 | Implemented | `tests/later-tracks.test.ts` |
 
-Itens de M3 e M4 só passam a *Validated* após publicação verificada e **revisão matemática independente**.
+Publicado e verificado em 2026-12-06 (commit 9e9453f; issues #33–#47 fechadas). Itens de M3 e M4 só passam a *Validated* após a **revisão matemática independente** e o teste de toque em aparelho real (AC-M3-06).
 
 ## Milestones 5–9
 | Milestone | Estado |
