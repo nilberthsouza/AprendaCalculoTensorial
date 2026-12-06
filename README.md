@@ -4,6 +4,17 @@
 
 Gratuito, sem anúncios, sem assinatura, sem conta, sem servidor. Tudo roda no seu navegador e o progresso fica no seu `localStorage`.
 
+### [▶ Abrir o Tensor Academy](https://nilberthsouza.github.io/AprendaCalculoTensorial/)
+
+<p align="center">
+  <a href="https://nilberthsouza.github.io/AprendaCalculoTensorial/"><img src="docs/img/mapa.png" alt="Mapa de aprendizagem do Tensor Academy, com a Trilha 1 de Álgebra Tensorial" width="720"></a>
+</p>
+<p align="center">
+  <img src="docs/img/exercicio.png" alt="Exercício de múltipla escolha sobre a matriz forward, no celular" width="240">
+  <img src="docs/img/coordenadas.png" alt="Figura interativa com as bases cartesiana e polar num mesmo ponto" width="240">
+  <img src="docs/img/jacobiano.png" alt="Figura interativa do jacobiano: grade polar, célula destacada e determinante" width="240">
+</p>
+
 > **Estado:** Milestones 1–4 — Trilhas 1 a 9 jogáveis (36 lições, 15 visualizações): álgebra tensorial, cálculo e coordenadas, formas diferenciais e integração. As Trilhas 10–20 aparecem no mapa como “Em breve” (veja o [Roadmap](#roadmap)).
 
 ## Objetivos pedagógicos
