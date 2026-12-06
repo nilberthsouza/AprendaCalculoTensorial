@@ -1,0 +1,76 @@
+# Ui_specs.md — Identidade visual, componentes e comportamento
+
+## 1. Identidade
+Inspiração de **experiência** (não de marca): progressão e feedback imediato (Duolingo), raciocínio visual (Brilliant), experimentação (Arduino), organização didática (Khan Academy). Identidade própria: marca “Tᵢʲ” (tensor com índices) em verde, botões “chunky” com sombra inferior, cantos arredondados (16 px), paleta de cores por trilha.
+
+- **Tom:** claro, lúdico, minimalista; nunca um livro convertido em HTML. Textos curtos, matemática sempre renderizada (KaTeX), nunca imagem.
+- **Cores (tokens em `globals.css`):** verde `--green` (ação/acerto), azul `--blue` (seleção), laranja `--orange` (em andamento/sequência), roxo `--purple` (covetores/tipo), vermelho `--red` (erro), dourado `--gold` (XP/domínio). Modo escuro automático via `prefers-color-scheme`.
+- **Tipografia:** pilha do sistema (Nunito se instalada, senão Segoe UI/system-ui). Matemática: KaTeX (fontes empacotadas localmente, sem CDN).
+- **Sem** vidas, paywalls, contadores de tempo, popups promocionais ou anúncios.
+
+## 2. Navegação
+| Rota | Conteúdo |
+|---|---|
+| `/` | Mapa de aprendizagem: CTA “Começar / Continuar de onde parou / Próxima lição”, 20 trilhas, unidades como nós numa trilha em ziguezague, painel expansível por unidade |
+| `/lesson/<id>/` | Player de lição em tela cheia (sem menu): barra de progresso, XP da lição, sair (✕) sem perda |
+| `/review/` | Revisão espaçada + conceitos com dificuldade |
+| `/progress/` | XP, nível, sequência, taxa de acerto, XP dos últimos 14 dias, estado por unidade, domínio por conceito |
+| `/settings/` | Acessibilidade, backup/importação, apagar progresso |
+
+Mobile (< 900 px): barra de navegação inferior fixa. Desktop: navegação lateral à esquerda. Barra superior sempre mostra 🔥 sequência, ⚡ XP, 🏅 nível.
+
+## 3. Mapa
+- Cada unidade é um **nó circular** (78 px) com ícone de estado: 🔒 Bloqueada · ★ Disponível (pulsa) · ▶ Em andamento (laranja) · ✓ Concluída (verde) · 👑 Dominada (dourado). Trilhas futuras: nós cinza e cabeçalho tracejado “Em breve · Milestone N”.
+- Clicar no nó abre o painel: resumo, barra de progresso, objetivos, lista de lições com Começar/Continuar/Refazer.
+- A unidade recomendada abre expandida por padrão.
+- Cor da trilha vem de `Track.color`.
+
+## 4. Lição
+Passos `learn` (“Conceito”): título, texto curto, fórmulas em destaque, visualização, botão “Entendi, continuar”.
+Passos `exercise`: rótulo do formato + nível, enunciado, fórmula opcional, visualização opcional, área de resposta, dica opcional, **Verificar**.
+
+### Componentes de resposta
+- **Escolha** (A, D, E, G, H, J): botões grandes `role="radio"` numerados; seleção azul; após verificar, correta em verde e errada em vermelho.
+- **Escrita** (B, I): campo monoespaçado, Enter envia, placeholder com exemplo de formato, ajuda sob o campo.
+- **Associação** (C): duas colunas; toque no item da esquerda e depois no da direita; pares coloridos; tocar de novo desfaz.
+- **Ordenação** (F): banco de itens + sequência numerada; tocar coloca; tocar no colocado devolve.
+
+### Feedback (painel inferior fixo)
+- ✓ **Correto!** (verde) + explicação. ✗ **Resposta incorreta** (vermelho) + “Resposta correta: …” + explicação + “Vamos praticar este conceito de novo mais adiante.” Botão Continuar/Concluir. O foco vai para o painel e ele é `role="status"`.
+- Toast “+N XP” flutuante após acerto.
+
+### Conclusão de lição
+Troféu, XP (respostas + bônus), % de acertos de primeira, sequência, barra de nível, aviso “concluir ≠ dominar”, botões Próxima lição / Voltar ao mapa.
+
+## 5. Visualizações (`src/components/visualizations`)
+Todas SVG, em reticulado cartesiano, com leitura numérica em KaTeX (`aria-live="polite"`) e `aria-label` descritivo.
+
+| Nome | Conceito | Interação |
+|---|---|---|
+| `BasisChange` | troca de base, componentes contravariantes | arrastar vetor (encaixe 0,5); presets de matriz F |
+| `CovectorStack` | covetor como pilha de linhas, α(v) | arrastar vetor; presets de α |
+| `LinearMap` | mapas lineares, determinante, posto | presets de matriz |
+| `TensorGrid` | produto tensorial (modelo de área) | sliders de componentes |
+| `KroneckerBlocks` | Kronecker em blocos | estática |
+| `MetricLength` | métrica e comprimento (elipse unitária) | arrastar vetor; presets de g |
+| `RaiseLower` | descer/subir índices, ♭ e ♯ | arrastar vetor; presets de g |
+
+Novas visualizações: criar o componente, registrá-lo em `registry.tsx` e referenciá-lo por `VisualSpec.name`. Não usar ilustrações decorativas.
+
+## 6. Estados e tratamento de bordas
+- Antes da hidratação, o mapa mostra o estado “novo usuário”; assim que o localStorage é lido, atualiza. O player mostra “Carregando seu progresso…”.
+- Lição bloqueada: mensagem + link para o mapa. Lição inexistente: mensagem.
+- Revisão vazia: orientação para fazer a primeira lição; sem pendências: mensagem positiva.
+
+## 7. Responsividade
+- Layout fluido, coluna única de até 760 px; grids de estatísticas com `auto-fit`.
+- Associação passa a uma coluna em < 520 px. Fórmulas largas rolam horizontalmente dentro do bloco (nunca quebram o layout).
+- Alvos de toque ≥ 46 px. Barra de ação fixa com `safe-area-inset-bottom`.
+
+## 8. Acessibilidade
+- Link “Pular para o conteúdo”, landmarks (`header`, `nav`, `main`), `lang="pt-BR"`.
+- Foco visível em todos os controles; navegação por teclado completa (Tab/Enter/Espaço).
+- Cor nunca é a única pista (ícones e texto nos estados; ✓/✗ no feedback).
+- Barras de progresso com `role="progressbar"` e `aria-valuenow`. Visualizações com `aria-label`.
+- Ajustes persistentes: **reduzir movimento**, **alto contraste**, **texto grande** (atributos `data-*` no `<html>`); também respeita `prefers-reduced-motion`.
+- Fórmulas KaTeX emitem MathML além do HTML.

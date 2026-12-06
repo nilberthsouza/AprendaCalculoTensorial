@@ -1,0 +1,33 @@
+/** Rótulos legíveis dos conceitos usados em `Exercise.concepts`. */
+export const CONCEPT_LABELS: Record<string, string> = {
+  basis: 'Base e componentes',
+  'vector-components': 'Componentes de um vetor',
+  'index-notation': 'Notação de índices',
+  'forward-matrix': 'Matriz forward',
+  'backward-matrix': 'Matriz backward',
+  'inverse-relation': 'Relação F · F⁻¹ = I',
+  'component-transform': 'Transformação de componentes',
+  'change-of-basis': 'Troca de base',
+  contravariance: 'Contravariância',
+  'vector-invariance': 'Invariância do vetor',
+  covector: 'Covetores',
+  'covector-components': 'Componentes de covetor',
+  'dual-basis': 'Base dual',
+  covariance: 'Covariância',
+  'linear-map': 'Mapas lineares',
+  'linear-map-matrix': 'Matriz de um mapa linear',
+  'metric-tensor': 'Tensor métrico',
+  'arc-length': 'Comprimento via métrica',
+  'bilinear-form': 'Formas bilineares',
+  'vector-covector-pair': 'Pares vetor-covetor',
+  rank: 'Posto e pureza',
+  'tensor-product': 'Produto tensorial',
+  kronecker: 'Produto de Kronecker',
+  'tensor-space': 'Espaços de produto tensorial',
+  'tensor-type': 'Tipo (r, s) de um tensor',
+  'lowering-index': 'Descer índices',
+  'raising-index': 'Subir índices',
+  'flat-operator': 'Operadores ♭ e ♯',
+};
+
+export const conceptLabel = (id: string): string => CONCEPT_LABELS[id] ?? id.replace(/-/g, ' ');

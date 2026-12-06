@@ -1,0 +1,75 @@
+# Acceptance_tests.md — Critérios de aceitação
+
+Legenda: **[A]** automatizado (arquivo de teste) · **[M]** manual/pós-deploy. Uma funcionalidade só vai a *Validated* em `Features.md` quando todos os seus critérios passam.
+
+## Milestone 1 — MVP
+
+### AC-01 Exportação estática e Pages
+- [A] `npm run build` termina sem erro e gera `out/` com `index.html`, `review/`, `progress/`, `settings/`, `404.html`, `.nojekyll`, ≥ 13 páginas `lesson/*` (`scripts/check-export.mjs`).
+- [A] Com `NEXT_PUBLIC_BASE_PATH=/<repo>`, os assets do `index.html` usam o prefixo `/<repo>/_next/`.
+- [A] Nenhum `<script>`/`<link>`/`url()` aponta para host externo (sem CDN, sem fontes externas).
+- [A] Fontes KaTeX presentes em `out/`.
+- [M] A URL publicada abre o mapa, uma lição abre diretamente por URL, KaTeX renderiza, um exercício pode ser respondido.
+
+### AC-02 Currículo (`tests/curriculum.test.ts`)
+- [A] `validateCurriculum` sem erros.
+- [A] Ordem oficial: 20 trilhas em sequência; Trilha 1 com os 13 tópicos nos títulos e ordem especificados; última unidade `ricci-properties`.
+- [A] Todos os 10 tipos de exercício aparecem na Trilha 1; cada unidade usa ≥ 5 formatos.
+- [A] Notação: `\vec{v}` e `\tilde{\vec{e}}` presentes; nunca `\mathbf{v}` para vetores.
+
+### AC-03 Motor de exercícios (`tests/engine.test.ts`)
+- [A] Interpreta números, frações, vetores e matrizes em múltiplos formatos; rejeita lixo.
+- [A] Avalia os 10 tipos corretamente (certo, errado, formato inválido).
+- [A] Embaralhamento determinístico e diferente da ordem original.
+- [A] Validador detecta exercícios malformados.
+
+### AC-04 Matemática (`tests/linalg.test.ts`)
+- [A] F·F⁻¹ = I; ṽ = F⁻¹v; v = Fṽ; α̃ = Fᵀα; g̃ = FᵀgF; L̃ = F⁻¹LF.
+- [A] Invariantes: o vetor reconstruído é o mesmo; α(v) e ‖v‖ não mudam com a base.
+- [A] Produto tensorial, par vetor-covetor (posto), Kronecker (inclusive produto misto), subir/descer índices; descer comuta com troca de base.
+
+### AC-05 Feedback e fluxo (`tests/components.test.tsx`)
+- [A] Erro: mostra “Resposta incorreta”, “Resposta correta: …”, explicação e nova oportunidade; **nada é revelado antes de verificar**.
+- [A] Acerto: “Correto!” + explicação + Continuar.
+- [A] Resposta escrita inválida não é contada.
+- [A] Cada tipo (match, ordering, written, mental, geometric, error, notation, naming) aceita sua resposta correta pela UI.
+
+### AC-06 Progressão, XP e domínio (`tests/progression.test.ts`)
+- [A] XP: 10 / 5 / 8; bônus 20 (+10 perfeita); níveis `40(n−1)²`.
+- [A] Sessão: erro re-enfileira; fila vazia conclui; retomar não reinicia.
+- [A] Desbloqueio sequencial; unidades planejadas bloqueadas.
+- [A] Estados Bloqueada/Disponível/Em andamento/Concluída/Dominada.
+- [A] Concluir ≠ dominar (um único dia nunca domina; exige ≥ 3 formatos, ≥ 80%, ≥ 2 dias).
+
+### AC-07 Sequência (`tests/progression.test.ts`)
+- [A] Mesmo dia mantém; dia seguinte soma; lacuna reinicia; virada de mês/ano; `liveStreak`.
+
+### AC-08 Repetição espaçada (`tests/progression.test.ts`)
+- [A] Caixas e intervalos 1/3/7/14/30; erro volta à caixa 0 e fica devido; ordenação por prioridade; ignora exercícios removidos; conceitos fracos.
+- [A] Sessão de revisão: errar devolve ao fim; concluir atualiza caixas.
+
+### AC-09 Persistência (`tests/storage.test.ts`)
+- [A] Round-trip; ausência/JSON quebrado/tipos errados/campos inválidos toleráveis; migração de versão antiga/futura; fallback de memória; backup export/import; **apagar** limpa tudo.
+- [A] Fluxo real: responder, “fechar”, reler do localStorage e continuar do mesmo ponto (`components.test.tsx`).
+
+### AC-10 Navegação e estados do mapa (`tests/components.test.tsx`)
+- [A] Mapa lista 20 trilhas; CTA “Começar”; futuras “Em breve”; bloqueadas rotuladas; após concluir a lição 1, “Próxima lição” aponta para a lição 2.
+- [A] Lição bloqueada/inexistente mostram mensagem; revisão vazia orienta o usuário.
+
+### AC-11 Renderização matemática
+- [A] Todo TeX do currículo renderiza sem `katex-error`; nenhum comando TeX vaza fora de `$…$`.
+- [A] `\tilde{\vec{e}}` gera til sobre seta sobre `e`.
+
+### AC-12 Visualizações
+- [A] As 7 visualizações renderizam (interativas e estáticas) com leitura em KaTeX; `BasisChange` e `CovectorStack` calculam valores corretos; presets atualizam a leitura.
+- [M] Arrastar o vetor atualiza a figura em desktop e toque.
+
+### AC-13 Acessibilidade e responsividade
+- [A] Ajustes persistem e aplicam `data-*` ao `<html>`.
+- [M] Navegação por teclado completa; foco visível; leitor de tela anuncia feedback; layout funcional em 375 px e 1280 px.
+
+### AC-14 Critério final de sucesso (manual, na URL publicada)
+1. Acessar sem conta. 2. Iniciar a Trilha 1. 3. Ver uma explicação visual. 4. Resolver exercícios de formatos diferentes. 5. Receber feedback imediato. 6. Ver o progresso. 7. Acumular XP. 8. Fechar o navegador. 9. Voltar. 10. Continuar exatamente de onde parou.
+
+## Milestones 2–9
+Critérios detalhados em cada issue do GitHub (seção “Critérios de aceitação”) e acrescentados a este arquivo quando o milestone for iniciado.

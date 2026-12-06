@@ -1,0 +1,32 @@
+import type { ComponentType } from 'react';
+import type { VisualSpec } from '@/types/curriculum';
+import { BasisChange } from './BasisChange';
+import { CovectorStack } from './CovectorStack';
+import { KroneckerBlocks } from './KroneckerBlocks';
+import { LinearMap } from './LinearMap';
+import { MetricLength } from './MetricLength';
+import { RaiseLower } from './RaiseLower';
+import { TensorGrid } from './TensorGrid';
+
+/** Registro das visualizações disponíveis para o conteúdo declarativo (VisualSpec.name). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const VISUALIZATIONS: Record<string, ComponentType<any>> = {
+  BasisChange,
+  CovectorStack,
+  LinearMap,
+  TensorGrid,
+  KroneckerBlocks,
+  MetricLength,
+  RaiseLower,
+};
+
+export function Visual({ spec }: { spec: VisualSpec }) {
+  const C = VISUALIZATIONS[spec.name];
+  if (!C) return <p className="warn">Visualização desconhecida: {spec.name}</p>;
+  return (
+    <div className="visual-wrap">
+      <C {...(spec.props ?? {})} />
+      {spec.caption && <p className="viz-caption">{spec.caption}</p>}
+    </div>
+  );
+}
