@@ -1,7 +1,8 @@
 import type { Track, Unit } from '@/types/curriculum';
 
 /**
- * Trilhas 2–20 da ordem oficial do currículo. Ainda SEM lições (conteúdo entregue nos milestones indicados).
+ * Trilhas 2–20 da ordem oficial do currículo. Uma unidade com conteúdo é passada em `content` e ocupa, pelo id,
+ * o lugar da entrada planejada; as demais continuam sem lições até o milestone indicado.
  * A ordem não pode ser alterada; ver Features.md e os milestones do GitHub.
  */
 function planned(id: string, title: string, milestone: number, prevId: string, summary: string): Unit {
@@ -32,15 +33,20 @@ const SPECS: Spec[] = [
   { number: 20, id: 'ricci', title: 'Tensor de Ricci', color: '#58cc02', milestone: 7, units: [['ricci-meaning', 'Ricci Tensor Geometric Meaning (Sectional Curvature)'], ['ricci-volume', 'Meaning of Ricci Tensor / Scalar (Volume Form)'], ['ricci-properties', 'Ricci Tensor / Scalar Properties']] },
 ];
 
-export function buildPlannedTracks(lastRealUnitId: string): Track[] {
-  let prev = lastRealUnitId;
+export function buildLaterTracks(previousUnitId: string, content: Unit[] = []): Track[] {
+  let prev = previousUnitId;
+  const byId = new Map(content.map((u) => [u.id, u]));
+  const known = new Set(SPECS.flatMap((s) => s.units.map(([id]) => id)));
+  const stray = content.find((u) => !known.has(u.id));
+  if (stray) throw new Error(`Unidade fora da ordem oficial: ${stray.id}`);
   return SPECS.map((s) => ({
     id: s.id,
     number: s.number,
     title: s.title,
     color: s.color,
     units: s.units.map(([id, title]) => {
-      const u = planned(id, title, s.milestone, prev, `Em breve — Milestone ${s.milestone}.`);
+      const real = byId.get(id);
+      const u = real ? { ...real, prerequisites: [prev] } : planned(id, title, s.milestone, prev, `Em breve — Milestone ${s.milestone}.`);
       prev = id;
       return u;
     }),

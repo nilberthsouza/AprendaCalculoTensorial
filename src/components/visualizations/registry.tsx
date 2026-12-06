@@ -12,6 +12,11 @@ import { LinearMapLab } from './LinearMapLab';
 import { MetricCompare } from './MetricCompare';
 import { TensorSpaceDiagram } from './TensorSpaceDiagram';
 
+import { LevelCurves } from './LevelCurves';
+import { CoordinateSystems } from './CoordinateSystems';
+import { JacobianGrid } from './JacobianGrid';
+import { CovectorField } from './CovectorField';
+
 /** Registro das visualizações disponíveis para o conteúdo declarativo (VisualSpec.name). */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const VISUALIZATIONS: Record<string, ComponentType<any>> = {
@@ -26,6 +31,10 @@ export const VISUALIZATIONS: Record<string, ComponentType<any>> = {
   LinearMapLab,
   MetricCompare,
   TensorSpaceDiagram,
+  LevelCurves,
+  CoordinateSystems,
+  JacobianGrid,
+  CovectorField,
 };
 
 export function Visual({ spec }: { spec: VisualSpec }) {

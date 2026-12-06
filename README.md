@@ -4,7 +4,7 @@
 
 Gratuito, sem anúncios, sem assinatura, sem conta, sem servidor. Tudo roda no seu navegador e o progresso fica no seu `localStorage`.
 
-> **Estado:** Milestones 1–2 — Trilha 1 (Álgebra Tensorial, 13 unidades, 2 lições cada, 11 visualizações) completa e jogável. As demais trilhas aparecem no mapa como “Em breve” e serão entregues nos próximos milestones (veja o [Roadmap](#roadmap)).
+> **Estado:** Milestones 1–4 — Trilhas 1 a 9 jogáveis (36 lições, 15 visualizações): álgebra tensorial, cálculo e coordenadas, formas diferenciais e integração. As Trilhas 10–20 aparecem no mapa como “Em breve” (veja o [Roadmap](#roadmap)).
 
 ## Objetivos pedagógicos
 O aluno não decora definições; aprende a **identificar estruturas, reconhecer padrões, interpretar notações, relacionar fórmulas com geometria, executar operações simples e entender o significado de cada operação**.
@@ -72,7 +72,7 @@ Lições ficam em `src/curriculum/<trilha>/uNN-<slug>.ts`, como dados tipados.
      choice('naming', { id: 'ta-metric-ex12', d: 2, concepts: ['metric-tensor'], prompt: '…', choices: ['A', 'B'], correct: 0, explanation: '…' }),
    ])
    ```
-2. Novas unidades: exporte uma `Unit` e troque a entrada planejada correspondente em `src/curriculum/planned.ts` (mesmo `id`, para preservar ordem e pré-requisitos), registrando-a na trilha.
+2. Novas unidades: exporte uma `Unit` com o mesmo `id` da entrada em `src/curriculum/planned.ts` e inclua-a na lista passada a `buildLaterTracks` em `src/curriculum/index.ts`.
 3. Rode `npm test`: ele valida estrutura, ids, KaTeX e vazamento de TeX. A página de lição é gerada automaticamente (`generateStaticParams`).
 
 ## Como adicionar novos exercícios

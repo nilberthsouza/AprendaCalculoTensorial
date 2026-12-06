@@ -71,3 +71,24 @@ Leitura de enunciados, alternativas, respostas, explicações e textos das 13 un
 **Testes de regressão** (`tests/curriculum.test.ts`): rótulos de associação distintos; enunciados sem “acima”; grafia única da base dual. Falharam antes das correções e passam depois. A permutabilidade de passos em ordenações não é detectável por teste e depende de revisão humana.
 
 **Verificação:** `tsc` sem erros; 159 testes; build e `test:export` OK (26 lições); `ta-backward-ex8` visto em 375 px no servidor local, sem corte nem rolagem horizontal.
+
+## 2026-12-06 — Milestones 3 e 4 (Trilhas 2–9)
+**Entregue**
+- 10 unidades novas, uma lição cada (125 exercícios), em `curriculum/calculus/` e `curriculum/forms/`.
+- 4 visualizações: `LevelCurves`, `CoordinateSystems`, `JacobianGrid`, `CovectorField`; matemática pura em `math/calculus.ts` e presets em `math/fields.ts`.
+
+**Decisões**
+- `planned.ts` continua sendo a única fonte da ordem; o conteúdo entra pelo `id` (`buildLaterTracks`).
+- Convenções declaradas no conteúdo: base coordenada não normalizada (‖e_θ‖ = r); `J = ∂x/∂x̃` no papel de F; gradiente apresentado só em cartesianas até a Trilha 12.
+- Figuras estáticas não mostram o valor perguntado.
+- Uma lição por unidade (o M2 deu duas à Trilha 1); uma segunda lição não faz parte das issues de M3/M4.
+
+**Problemas encontrados e correções**
+- **Layout (já existia antes do M3):** fórmulas longas alargavam a coluna da lição e a página rolava na horizontal em 375 px (até 266 px). `.lesson-shell` passou a usar `minmax(0, 1fr)`; teste em `tests/layout.test.ts`.
+- Antes de publicar: vetor nulo escrito na figura de `coord-ex5`; pilhas de uma só linha em `cfc-ex7`; jacobiano estático sem indicar u = r.
+
+**Verificação:** `tsc` sem erros; 244 testes; build e `test:export` (36 lições). No navegador local em 375 px: as 10 lições novas percorridas sem `katex-error`, `NaN` ou rolagem horizontal; as 4 figuras novas vistas. Não testados: arraste por toque, leitor de tela.
+
+**Pendências**
+- Revisão matemática independente (o conteúdo foi escrito e conferido pelo mesmo autor; os testes conferem as respostas numéricas, não as afirmações conceituais).
+- Publicação e verificação na URL.

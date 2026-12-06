@@ -137,7 +137,7 @@ describe('estados de unidade e desbloqueio', () => {
     expect(lessonStatus(s, u2!, u2!.lessons[0]!.id, curriculum)).toBe('locked');
   });
   it('unidades planejadas (sem lições) ficam bloqueadas', () => {
-    const planned = curriculum.units.find((u) => u.id === 'mv-review')!;
+    const planned = curriculum.units.find((u) => u.id === 'metric-flat-arclength')!;
     expect(planned.lessons).toHaveLength(0);
     expect(unitStatus(emptyState(), planned, curriculum)).toBe('locked');
   });

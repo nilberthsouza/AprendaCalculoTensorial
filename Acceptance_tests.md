@@ -81,5 +81,20 @@ Legenda: **[A]** automatizado (arquivo de teste) · **[M]** manual/pós-deploy. 
 - **AC-M2-07** [M] Em 375 px as figuras cabem sem rolagem horizontal da página; arrastar/escolher preset atualiza figura e leitura.
 - **AC-M2-08** [M] Publicado e verificado na URL do Pages.
 
-## Milestones 3–9
+## Milestone 3 — Cálculo multivariável e coordenadas
+- **AC-M3-01** [A] Cada unidade das Trilhas 2–6 começa por uma explicação, tem ≥ 10 exercícios em ≥ 5 formatos, nível ≥ 6 e ≥ 1 exercício de notação; os 10 formatos aparecem no milestone (`tests/later-tracks.test.ts`).
+- **AC-M3-02** [A] Toda resposta escrita é conferida por um cálculo independente; um exercício novo sem conferência falha o teste.
+- **AC-M3-03** [A] Ordem das 20 trilhas inalterada; cada unidade desbloqueia após a anterior.
+- **AC-M3-04** [A] `LevelCurves`, `CoordinateSystems` e `JacobianGrid` renderizam (interativas e estáticas), com `aria-label`, KaTeX e sem entregar a resposta no modo estático (`tests/viz-later.test.tsx`, `tests/calculus.test.ts`).
+- **AC-M3-05** [A+M] Em 375 px nenhuma lição rola a página na horizontal (`tests/layout.test.ts` fixa a causa; medir no navegador).
+- **AC-M3-06** [M] Arrastar ponto atualiza figura e leitura em desktop e toque.
+- **AC-M3-07** [M] Publicado e verificado na URL do Pages.
+
+## Milestone 4 — Formas diferenciais e integração
+- **AC-M4-01** [A] Mesmos requisitos de estrutura e conferência de AC-M3-01/02 para as Trilhas 7–9, com ≥ 10 exercícios por unidade.
+- **AC-M4-02** [A] As integrais citadas nas alternativas (voltas no círculo unitário) e a condição de exatidão conferem numericamente.
+- **AC-M4-03** [A] `CovectorField`: formas exatas são o diferencial do potencial desenhado; a integral acompanha o slider; estática não mostra o valor.
+- **AC-M4-04** [M] Publicado e verificado na URL do Pages.
+
+## Milestones 5–9
 Critérios detalhados em cada issue do GitHub (seção “Critérios de aceitação”) e acrescentados a este arquivo quando o milestone for iniciado.

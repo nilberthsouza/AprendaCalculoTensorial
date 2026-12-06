@@ -58,6 +58,12 @@ Todas SVG, em reticulado cartesiano, com leitura numérica em KaTeX (`aria-live=
 | `LinearMapLab` (M2) | autovetores reais, determinante (área) e composição A∘B | presets de A; liga/desliga B |
 | `TensorSpaceDiagram` (M2) | V⊗W: coeficientes Tⁱʲ, soma de pares, pureza por posto | presets e sliders de Tⁱʲ |
 | `MetricCompare` (M2) | v♭ com g = I × g não ortogonal, e ♯♭ = id | arrastar vetor; presets de g |
+| `LevelCurves` (M3) | curvas de nível, gradiente cartesiano, derivada direcional | arrastar ponto; presets de f e de v |
+| `CoordinateSystems` (M3) | grades cartesiana e polar, base coordenada, vetor fixo nos dois sistemas | arrastar ponto; escolher base mostrada |
+| `JacobianGrid` (M3) | grade transformada, colunas de J, razão de áreas | presets de mapa; sliders u, v |
+| `CovectorField` (M4) | campo de covetores (níveis se exato, pilhas locais se não) e integral de linha | presets de forma e curva; slider t |
+
+**Figuras estáticas em exercícios** (`interactive: false`, M3 em diante) não mostram nem descrevem no `aria-label` o valor que o exercício pergunta (gradiente, base polar, det J, integral).
 
 Figuras com dois planos (`DualBasis`, `MetricCompare`) usam `.viz-pair`: lado a lado em telas largas, empilhadas em < 520 px.
 
@@ -69,6 +75,7 @@ Novas visualizações: criar o componente, registrá-lo em `registry.tsx` e refe
 - Revisão vazia: orientação para fazer a primeira lição; sem pendências: mensagem positiva.
 
 ## 7. Responsividade
+- A coluna da lição usa `minmax(0, 1fr)`: uma fórmula longa rola no próprio bloco, sem alargar a página.
 - Layout fluido, coluna única de até 760 px; grids de estatísticas com `auto-fit`.
 - Associação passa a uma coluna em < 520 px. Fórmulas largas rolam horizontalmente dentro do bloco (nunca quebram o layout).
 - Alvos de toque ≥ 46 px. Barra de ação fixa com `safe-area-inset-bottom`.

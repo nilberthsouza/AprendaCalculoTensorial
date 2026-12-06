@@ -33,6 +33,23 @@ export const CONCEPT_LABELS: Record<string, string> = {
   'dimension-3': 'Bases e mapas em 3D',
   eigenvector: 'Autovetores e autovalores',
   determinant: 'Determinante e razão de áreas',
+  'partial-derivative': 'Derivadas parciais',
+  gradient: 'Gradiente (cartesiano)',
+  'level-curve': 'Curvas de nível',
+  'chain-rule': 'Regra da cadeia',
+  'linear-approximation': 'Aproximação linear',
+  'polar-coordinates': 'Coordenadas polares',
+  'coordinate-basis': 'Base coordenada',
+  jacobian: 'Matriz jacobiana',
+  'jacobian-determinant': 'Determinante jacobiano',
+  'tangent-vector': 'Vetor tangente',
+  'directional-derivative': 'Derivada direcional',
+  differential: 'Diferencial df',
+  'one-form': '1-formas',
+  'covector-field': 'Campos de covetores',
+  'line-integral': 'Integral de linha',
+  'parametrization-invariance': 'Independência de parametrização',
+  'exact-form': 'Formas exatas',
 };
 
 export const conceptLabel = (id: string): string => CONCEPT_LABELS[id] ?? id.replace(/-/g, ' ');

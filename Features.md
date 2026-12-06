@@ -1,7 +1,7 @@
 # Features.md — Estado das funcionalidades
 
 Estados: **Planned** · **In Progress** · **Implemented** (código pronto) · **Validated** (testes passando, critérios de `Acceptance_tests.md` cumpridos).
-Última atualização: 2026-12-06 (M2 implementado).
+Última atualização: 2026-12-06 (M3 e M4 implementados, ainda não publicados).
 
 ## Milestone 1 — MVP
 | Funcionalidade | Estado | Evidência |
@@ -43,12 +43,35 @@ Estados: **Planned** · **In Progress** · **Implemented** (código pronto) · *
 
 Publicado e verificado em 2026-12-06 (commit 19715dc; issues #26–#32 fechadas). Itens do M2 só passam a *Validated* após a auditoria matemática (#21) e a verificação manual AC-M2-07 completa.
 
-## Milestones 3–9
+## Milestone 3 — Cálculo multivariável e coordenadas
+| Funcionalidade | Issue | Estado | Evidência |
+|---|---|---|---|
+| Trilha 2 — revisão de cálculo multivariável (12 exercícios) | #33 | Implemented | `tests/later-tracks.test.ts` |
+| Trilha 3 — coordenadas cartesianas e polares (12) | #34 | Implemented | idem |
+| Trilha 4 — jacobiano (13) | #35 | Implemented | idem |
+| Trilha 5 — derivadas como vetores (13) | #36 | Implemented | idem |
+| Trilha 6 — transformação de derivadas, contravariância (13) | #37 | Implemented | idem |
+| Visualização `CoordinateSystems` | #38 | Implemented | `tests/calculus.test.ts`, `tests/viz-later.test.tsx`; vista em 375 px; arraste por toque não testado |
+| Visualização `JacobianGrid` | #39 | Implemented | idem |
+| Visualização `LevelCurves` (Trilhas 2 e 5) | #33 | Implemented | idem |
+| Integração na ordem oficial e desbloqueio | #40 | Implemented | `tests/later-tracks.test.ts`, `tests/curriculum.test.ts` |
+
+## Milestone 4 — Formas diferenciais e integração
+| Funcionalidade | Issue | Estado | Evidência |
+|---|---|---|---|
+| Trilha 7 — formas diferenciais como covetores (12 exercícios) | #41 | Implemented | `tests/later-tracks.test.ts` |
+| Trilha 8 (1/2) — componentes de campos de covetores (12) | #42 | Implemented | idem |
+| Trilha 8 (2/2) — covariância (12) | #43 | Implemented | idem |
+| Trilha 9 (1/2) — integração de 1-formas (13) | #44 | Implemented | idem |
+| Trilha 9 (2/2) — exemplos (13) | #45 | Implemented | idem |
+| Visualização `CovectorField` | #46 | Implemented | `tests/viz-later.test.tsx`; vista em 375 px |
+| ≥ 10 exercícios por unidade, os 10 formatos | #47 | Implemented | `tests/later-tracks.test.ts` |
+
+Itens de M3 e M4 só passam a *Validated* após publicação verificada e **revisão matemática independente**.
+
+## Milestones 5–9
 | Milestone | Estado |
 |---|---|
-| M2 Expansão da Álgebra Tensorial | Implemented (publicado; tabela acima) |
-| M3 Cálculo multivariável e coordenadas (Trilhas 2–6) | Planned |
-| M4 Formas diferenciais e integração (Trilhas 7–9) | Planned |
 | M5 Métricas e geometria (Trilhas 10–12) | Planned |
 | M6 Geodésicas e derivadas covariantes (Trilhas 13–17) | Planned |
 | M7 Curvatura e geometria avançada (Trilhas 18–20) | Planned |

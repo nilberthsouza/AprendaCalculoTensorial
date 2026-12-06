@@ -144,7 +144,7 @@ describe('Milestone 2 — higiene dos textos', () => {
 });
 
 describe('Revisão matemática (#21) — regressões', () => {
-  const all = tracks[0]!.units.flatMap((u) => u.lessons.flatMap(exercisesOfLesson));
+  const all = tracks.flatMap((t) => t.units.flatMap((u) => u.lessons.flatMap(exercisesOfLesson)));
 
   it('em exercícios de associação, os rótulos da direita são distintos mesmo sem os parênteses', () => {
     // A correção é por par: "F (forward)" e "F" são o mesmo objeto e o acerto podia ser marcado como erro.

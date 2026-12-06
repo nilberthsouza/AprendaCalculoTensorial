@@ -308,12 +308,13 @@ describe('mapa de aprendizagem e navegação', () => {
     expect(screen.getByRole('link', { name: 'Começar' })).toHaveAttribute('href', '/lesson/ta-forward-1');
     expect(screen.getByRole('heading', { name: /Trilha 20/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Matriz backward. Estado: Bloqueada/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Multi-variable calculus review. Estado: em breve/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Multi-variable calculus review. Estado: Bloqueada/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Tensor Metric and Arc Length .*Estado: em breve/ })).toBeInTheDocument();
   });
   it('abre o painel de uma unidade e lista lições; unidades futuras explicam o milestone', () => {
     render(<LearningMap />);
-    fireEvent.click(screen.getByRole('button', { name: /Multi-variable calculus review/ }));
-    expect(screen.getByText(/Milestone 3/, { selector: '.panel-note' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Tensor Metric and Arc Length/ }));
+    expect(screen.getByText(/Milestone 5/, { selector: '.panel-note' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Matriz forward\. Estado/ }));
     expect(screen.getByRole('link', { name: /A matriz que constrói a nova base/ })).toHaveAttribute('href', '/lesson/ta-forward-1');
   });
