@@ -48,4 +48,26 @@
 
 **Pendências**
 - Auditoria matemática independente (#21) e de acessibilidade (#17) seguem abertas.
-- Publicação do M2 e verificação na URL.
+- ~~Publicação do M2 e verificação na URL.~~ Feita no mesmo dia (ver abaixo).
+
+## 2026-12-06 — Publicação do Milestone 2
+- Commit 19715dc em `main`; workflow de deploy verde; issues #26–#32 fechadas pelo `Closes #n` e marcadas como Done no Project, com comentário de evidência.
+- Verificado na URL publicada: `lesson/ta-forward-2/` abre por link direto, matrizes com linhas separadas, zero `katex-error`, exercício respondido com “Correto!”, nenhuma requisição externa.
+- AC-M2-07 parcial: em 375 px, verificadas sem rolagem horizontal as figuras `DualBasis`, `TensorSpaceDiagram` e `MetricCompare` (servidor local); `LinearMapLab` foi vista apenas em desktop.
+
+## 2026-12-06 — Revisão matemática da Trilha 1 (preparação para #21)
+Leitura de enunciados, alternativas, respostas, explicações e textos das 13 unidades (26 lições, 267 exercícios). É uma **autorrevisão** de quem escreveu o conteúdo; **não** substitui a auditoria independente pedida em #21, que segue aberta. O interior das visualizações não foi auditado nesta passagem.
+
+**Correções**
+- `ta-backward-ex12`: explicação errada sobre como `F` age na base. Agora parte de `ẽ₁ = e₁ + e₂`.
+- Lição “Backward em 3D”: a regra “o termo fora da diagonal troca de sinal” só vale com um único termo fora de uma diagonal de 1s.
+- `ta-backward-ex8` (associação): dois pares de rótulos matematicamente iguais (`F` e `F (forward)`), e o acerto podia ser marcado como erro. Rótulos trocados pelas quatro fórmulas.
+- `ta-metric-ex8`: base descrita como ortonormal com `g = diag(4,1)`; é ortogonal, não ortonormal.
+- Ordenação com passos permutáveis (resposta válida marcada como erro): `ta-cov-ex10`, `ta-metric-ex10`, `ta-bil-ex10`, `ta-pairs-ex11`, `ta-tp-ex10`, `ta-ts-ex10`, `ta-flat-ex10`; `ta-kr-ex20` com último passo reescrito.
+- `ta-backward-ex13` e `ta-kr-ex14` citavam matrizes de outro exercício (“acima”), o que quebra na revisão espaçada.
+- Linear maps: o índice `j` de `L^i_j` era descrito como “covetor”; é o índice covariante que contrai com o vetor de entrada.
+- Precisão e notação: “simétrica e positiva definida”; `α(v)` conta linhas com sinal; `v_♭` substituído por `(v_i) = g (v^j)`; base dual sempre `\varepsilon`; `ta-ts-ex3` declara `T ∈ V⊗V`; removida dica repetida em `ta-forward-ex7`; explicação de `ta-metric-ex12`.
+
+**Testes de regressão** (`tests/curriculum.test.ts`): rótulos de associação distintos; enunciados sem “acima”; grafia única da base dual. Falharam antes das correções e passam depois. A permutabilidade de passos em ordenações não é detectável por teste e depende de revisão humana.
+
+**Verificação:** `tsc` sem erros; 159 testes; build e `test:export` OK (26 lições); `ta-backward-ex8` visto em 375 px no servidor local, sem corte nem rolagem horizontal.

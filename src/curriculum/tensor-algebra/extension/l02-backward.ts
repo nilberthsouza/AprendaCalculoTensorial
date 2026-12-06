@@ -15,7 +15,7 @@ export const lesson02b: Lesson = lesson('ta-backward-2', 'Backward: composição
   learn(
     'ta-backward-2-l2',
     'Backward em 3D',
-    r`Em três dimensões a matriz backward continua sendo $F^{-1}$. Para uma $F$ triangular com 1 na diagonal, a inversa é fácil de achar de cabeça: o termo fora da diagonal troca de sinal.`,
+    r`Em três dimensões a matriz backward continua sendo $F^{-1}$. Quando $F$ tem 1 em toda a diagonal e **um único** termo fora dela, a inversa é fácil de achar de cabeça: basta trocar o sinal desse termo.`,
     { math: [r`F = ${pm(F3)} \;\Longrightarrow\; F^{-1} = ${pm(B3)}`] },
   ),
   choice('complete', {
@@ -35,13 +35,13 @@ export const lesson02b: Lesson = lesson('ta-backward-2', 'Backward: composição
     prompt: r`Calcule a matriz backward $F^{-1}$ de $F = ${pm(F3)}$.`,
     answer: { kind: 'matrix', value: B3 },
     placeholder: 'Ex.: 1 0 0; 0 1 0; 0 0 1',
-    explanation: r`$F$ só acrescenta $\vec e_1$ ao segundo vetor... para desfazer, subtraímos: $F^{-1} = ${pm(B3)}$. Confira: a linha 2 de $F$ vezes a coluna 1 de $F^{-1}$ dá $1\cdot1 + 1\cdot(-1) = 0$.`,
+    explanation: r`Pelas colunas de $F$, $\tilde{\vec e}_1 = \vec e_1 + \vec e_2$, $\tilde{\vec e}_2 = \vec e_2$ e $\tilde{\vec e}_3 = \vec e_3$. Logo $\vec e_1 = \tilde{\vec e}_1 - \tilde{\vec e}_2$, que dá a primeira coluna de $F^{-1} = ${pm(B3)}$. Confira: a linha 2 de $F$ vezes a coluna 1 de $F^{-1}$ dá $1\cdot1 + 1\cdot(-1) = 0$.`,
   }),
   written('written', {
     id: 'ta-backward-ex13',
     d: 5,
     concepts: ['backward-matrix', 'dimension-3', 'component-transform'],
-    prompt: r`Com a $F$ acima, um vetor tem componentes $\vec v = ${pv([2, 3, 1])}$ na base antiga. Calcule $\tilde{\vec v} = F^{-1}\vec v$.`,
+    prompt: r`Com $F = ${pm(F3)}$, um vetor tem componentes $\vec v = ${pv([2, 3, 1])}$ na base antiga. Calcule $\tilde{\vec v} = F^{-1}\vec v$.`,
     answer: { kind: 'vector', value: [2, 1, 1] },
     placeholder: 'Ex.: (2, 1, 1)',
     explanation: r`$\tilde v^1 = 2$, $\tilde v^2 = -2 + 3 = 1$, $\tilde v^3 = 1$. Conferência: $F\tilde{\vec v} = (2,\,2+1,\,1) = (2,3,1)$.`,

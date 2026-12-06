@@ -23,12 +23,12 @@ Estados: **Planned** · **In Progress** · **Implemented** (código pronto) · *
 | Domínio ≠ conclusão (≥ 3 formatos, ≥ 80%, ≥ 2 dias) | Validated | `tests/progression.test.ts` |
 | Responsividade | Implemented | verificação manual 375 px / desktop |
 | Acessibilidade básica (teclado, landmarks, ARIA, ajustes de movimento/contraste/texto) | Implemented | ajustes testados; auditoria com leitor de tela pendente (M9) |
-| Trilha 1 — Álgebra Tensorial (13 unidades; 267 exercícios após o M2) | Implemented | estrutura/KaTeX/formatos validados; **auditoria matemática completa pendente (M9)** |
+| Trilha 1 — Álgebra Tensorial (13 unidades; 267 exercícios após o M2) | Implemented | estrutura/KaTeX/formatos validados; autorrevisão matemática feita em 2026-12-06 (ver Log.md); **auditoria independente pendente (#21, M9)** |
 | Biblioteca de visualizações SVG (7 componentes interativos no MVP; 11 após o M2) | Validated | `tests/components.test.tsx` (visualizações) |
 | Testes automatizados | Validated | `npm test` |
 | Documentação de instalação/execução | Implemented | `README.md` |
 | Licença PolyForm Noncommercial 1.0.0 | Implemented | `LICENSE` (texto oficial) |
-| Milestones, issues, labels e Project no GitHub | In Progress | ver `Log.md` |
+| Milestones, issues, labels e Project no GitHub | Validated | 87 issues e 87 itens no Project, conferidos com `gh` (ver `Log.md`) |
 
 ## Milestone 2 — Expansão da Álgebra Tensorial
 | Funcionalidade | Issue | Estado | Evidência |
@@ -41,12 +41,12 @@ Estados: **Planned** · **In Progress** · **Implemented** (código pronto) · *
 | ≥ 2 exercícios de notação (J) novos por unidade; livre × mudo; notação de Newton | #31 | Implemented | `tests/curriculum.test.ts` |
 | Segunda lição em cada uma das 13 unidades (128 exercícios novos, níveis 3–7) | #32 | Implemented | `tests/curriculum.test.ts`; **auditoria matemática independente pendente (#21, M9)** |
 
-Itens do M2 só passam a *Validated* após a publicação verificada e a auditoria matemática (#21).
+Publicado e verificado em 2026-12-06 (commit 19715dc; issues #26–#32 fechadas). Itens do M2 só passam a *Validated* após a auditoria matemática (#21) e a verificação manual AC-M2-07 completa.
 
 ## Milestones 3–9
 | Milestone | Estado |
 |---|---|
-| M2 Expansão da Álgebra Tensorial | In Progress |
+| M2 Expansão da Álgebra Tensorial | Implemented (publicado; tabela acima) |
 | M3 Cálculo multivariável e coordenadas (Trilhas 2–6) | Planned |
 | M4 Formas diferenciais e integração (Trilhas 7–9) | Planned |
 | M5 Métricas e geometria (Trilhas 10–12) | Planned |

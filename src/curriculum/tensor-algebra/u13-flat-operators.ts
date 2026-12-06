@@ -120,7 +120,7 @@ export const unit13: Unit = {
         d: 6,
         concepts: ['flat-operator'],
         prompt: r`Organize as etapas para calcular $\vec v^\flat(\vec w)$.`,
-        items: [r`Obter $g_{ij}$`, r`Calcular $v_i=g_{ij}v^j$`, r`Obter $w^i$`, r`Somar $v_iw^i$ → número`],
+        items: [r`Descer o índice de $\vec v$: $v_i=g_{ij}v^j$`, r`Montar o covetor $\vec v^\flat = v_i\,\varepsilon^i$`, r`Aplicar esse covetor a $\vec w$: $v_iw^i$`, r`Ler o número obtido como $g(\vec v,\vec w)$`],
         explanation: 'Primeiro desce-se v; depois mede-se w.',
       }),
       written('mental', {

@@ -104,7 +104,7 @@ export const unit12: Unit = {
         d: 5,
         concepts: ['lowering-index', 'index-notation'],
         prompt: r`Converta $v_i = g_{ij}\,v^j$ para somatório explícito e matriz.`,
-        choices: [r`$v_i=\sum_j g_{ij}v^j \;\Longleftrightarrow\; \vec v_\flat = g\,\vec v$`, r`$v_i=\sum_i g_{ij}v^j \;\Longleftrightarrow\; \vec v_\flat=\vec v\,g$`, r`$v_i=g_{ij}+v^j$`, r`$v_i=\prod_j g_{ij}v^j$`],
+        choices: [r`$v_i=\sum_j g_{ij}v^j \;\Longleftrightarrow\; (v_i) = g\,(v^j)$`, r`$v_i=\sum_i g_{ij}v^j \;\Longleftrightarrow\; (v_i)=(v^j)\,g$`, r`$v_i=g_{ij}+v^j$`, r`$v_i=\prod_j g_{ij}v^j$`],
         correct: 0,
         explanation: 'A soma é sobre o índice mudo j; i continua livre.',
       }),

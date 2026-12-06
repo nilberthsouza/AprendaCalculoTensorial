@@ -20,7 +20,7 @@ export const unit07: Unit = {
       learn(
         'ta-bil-1-l2',
         'Métrica e transformação',
-        r`O tensor métrico é a forma bilinear **simétrica e positiva** $g(\vec u,\vec w)=\vec u\cdot\vec w$. Como é “covariante nos dois índices”, qualquer forma bilinear transforma assim:`,
+        r`O tensor métrico é a forma bilinear **simétrica e positiva definida** $g(\vec u,\vec w)=\vec u\cdot\vec w$. Como é “covariante nos dois índices”, qualquer forma bilinear transforma assim:`,
         { math: [r`\tilde B_{ij} = F^k{}_i\,F^l{}_j\,B_{kl} \qquad\Longleftrightarrow\qquad \tilde B = F^T B\,F`] },
       ),
       choice('pattern', {
@@ -120,9 +120,9 @@ export const unit07: Unit = {
         id: 'ta-bil-ex10',
         d: 6,
         concepts: ['bilinear-form'],
-        prompt: r`Organize as etapas para calcular $B(\vec u,\vec w)$ à mão.`,
-        items: [r`Calcular $B\vec w$ (matriz × coluna)`, r`Ter o vetor-linha $\vec u^T$`, r`Multiplicar linha × coluna`, r`Interpretar o resultado como um número`],
-        explanation: 'B(u,w) = uᵀ(Bw).',
+        prompt: r`Organize a dedução de $B(\vec u,\vec w) = B_{ij}u^iw^j$.`,
+        items: [r`Escrever $\vec u = u^i\vec e_i$ e $\vec w = w^j\vec e_j$ dentro de $B(\vec u,\vec w)$`, r`Usar a linearidade em cada argumento: $u^iw^j\,B(\vec e_i,\vec e_j)$`, r`Reconhecer os componentes: $B(\vec e_i,\vec e_j) = B_{ij}$`, r`Somar $B_{ij}u^iw^j$ sobre $i$ e $j$: o resultado é um número`],
+        explanation: 'Linearidade em cada argumento; em matrizes, B(u,w) = uᵀBw.',
       }),
       written('mental', {
         id: 'ta-bil-ex11',

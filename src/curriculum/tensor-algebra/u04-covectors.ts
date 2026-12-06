@@ -16,7 +16,7 @@ export const unit04: Unit = {
       learn(
         'ta-cov-1-l1',
         'O que é um covetor',
-        r`Um **covetor** $\alpha$ é uma função **linear** que recebe um vetor e devolve um **número**. Visualmente, é uma pilha de linhas paralelas igualmente espaçadas: $\alpha(\vec v)$ conta quantas linhas a seta $\vec v$ atravessa. Os covetores formam o **espaço dual** $V^*$.`,
+        r`Um **covetor** $\alpha$ é uma função **linear** que recebe um vetor e devolve um **número**. Visualmente, é uma pilha de linhas paralelas igualmente espaçadas: $\alpha(\vec v)$ conta quantas linhas a seta $\vec v$ atravessa, **com sinal** (negativo se a seta aponta no sentido em que os valores diminuem). Os covetores formam o **espaço dual** $V^*$.`,
         {
           math: [r`\alpha(a\vec u + b\vec w) = a\,\alpha(\vec u) + b\,\alpha(\vec w)`],
           visual: { name: 'CovectorStack', props: { alpha: [1, 0], v: [3, 2], interactive: true }, caption: 'α(v) = número de linhas atravessadas pela seta.' },
@@ -25,7 +25,7 @@ export const unit04: Unit = {
       learn(
         'ta-cov-1-l2',
         'Componentes e base dual',
-        r`Os componentes de $\alpha$ são os valores nos vetores da base: $\alpha_i = \alpha(\vec e_i)$ (índice **embaixo**). A **base dual** $\{\epsilon^1,\epsilon^2\}$ satisfaz $\epsilon^i(\vec e_j) = \delta^i{}_j$. Com isso:`,
+        r`Os componentes de $\alpha$ são os valores nos vetores da base: $\alpha_i = \alpha(\vec e_i)$ (índice **embaixo**). A **base dual** $\{\varepsilon^1,\varepsilon^2\}$ satisfaz $\varepsilon^i(\vec e_j) = \delta^i{}_j$. Com isso:`,
         {
           math: [r`\alpha(\vec v) = \alpha_i\,v^i = \alpha_1 v^1 + \alpha_2 v^2`, r`\tilde\alpha_j = \alpha(\tilde{\vec e}_j) = F^i{}_j\,\alpha_i`],
         },
@@ -41,7 +41,7 @@ export const unit04: Unit = {
         concepts: ['covector'],
         prompt: 'Complete: o covetor aplicado a um vetor.',
         math: r`\alpha(\vec v) = \alpha_i\,${BLANK}`,
-        choices: [r`v^i`, r`v_i`, r`\vec e_i`, r`\epsilon^i`],
+        choices: [r`v^i`, r`v_i`, r`\vec e_i`, r`\varepsilon^i`],
         correct: 0,
         explanation: r`$\alpha(\vec v) = \alpha_i v^i$: o índice repetido (um embaixo, um em cima) é somado.`,
       }),
@@ -59,7 +59,7 @@ export const unit04: Unit = {
         id: 'ta-cov-ex3',
         d: 2,
         concepts: ['dual-basis'],
-        prompt: r`A base $\{\epsilon^1, \epsilon^2\}$ tal que $\epsilon^i(\vec e_j) = \delta^i{}_j$ chama-se:`,
+        prompt: r`A base $\{\varepsilon^1, \varepsilon^2\}$ tal que $\varepsilon^i(\vec e_j) = \delta^i{}_j$ chama-se:`,
         choices: ['Base dual', 'Base ortonormal', 'Base backward', 'Base métrica'],
         correct: 0,
         explanation: 'A base dual é a base de covetores associada à base de vetores.',
@@ -95,7 +95,7 @@ export const unit04: Unit = {
         pairs: [
           [r`Vetor $v^i$`, 'Seta; contravariante'],
           [r`Covetor $\alpha_i$`, 'Pilha de linhas; covariante'],
-          [r`$\epsilon^i$`, 'Base dual'],
+          [r`$\varepsilon^i$`, 'Base dual'],
           [r`$\alpha_i v^i$`, 'Número invariante'],
         ],
         explanation: 'Vetor e covetor são objetos diferentes, com regras de transformação opostas.',
@@ -105,7 +105,7 @@ export const unit04: Unit = {
         d: 3,
         concepts: ['covector-components'],
         prompt: 'Qual expressão define o i-ésimo componente de um covetor?',
-        choices: [r`$\alpha_i = \alpha(\vec e_i)$`, r`$\alpha_i = \vec e_i(\alpha)$`, r`$\alpha_i = \alpha(\epsilon^i)$`, r`$\alpha_i = v^i$`],
+        choices: [r`$\alpha_i = \alpha(\vec e_i)$`, r`$\alpha_i = \vec e_i(\alpha)$`, r`$\alpha_i = \alpha(\varepsilon^i)$`, r`$\alpha_i = v^i$`],
         correct: 0,
         explanation: 'O componente i é o valor do covetor no i-ésimo vetor de base.',
       }),
@@ -136,8 +136,8 @@ export const unit04: Unit = {
         id: 'ta-cov-ex10',
         d: 6,
         concepts: ['covector', 'covector-components'],
-        prompt: 'Organize as etapas para obter α(v) a partir dos componentes.',
-        items: [r`Ler $\alpha_1,\alpha_2$ (valores nos vetores da base)`, r`Ler $v^1,v^2$ (componentes do vetor)`, r`Multiplicar $\alpha_i v^i$ termo a termo`, r`Somar os produtos: resultado é um número`],
+        prompt: r`Organize a dedução de $\alpha(\vec v) = \alpha_i v^i$.`,
+        items: [r`Escrever o vetor na base: $\vec v = v^i\vec e_i$`, r`Usar a linearidade: $\alpha(\vec v) = v^i\,\alpha(\vec e_i)$`, r`Reconhecer os componentes do covetor: $\alpha(\vec e_i) = \alpha_i$`, r`Somar $\alpha_i v^i$: o resultado é um número`],
         explanation: 'α(v) = α₁v¹ + α₂v².',
       }),
       written('mental', {

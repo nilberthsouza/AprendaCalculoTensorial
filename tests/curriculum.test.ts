@@ -142,3 +142,25 @@ describe('Milestone 2 — higiene dos textos', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('Revisão matemática (#21) — regressões', () => {
+  const all = tracks[0]!.units.flatMap((u) => u.lessons.flatMap(exercisesOfLesson));
+
+  it('em exercícios de associação, os rótulos da direita são distintos mesmo sem os parênteses', () => {
+    // A correção é por par: "F (forward)" e "F" são o mesmo objeto e o acerto podia ser marcado como erro.
+    for (const e of all) {
+      if (e.type !== 'match') continue;
+      const labels = e.pairs.map((p) => p.right.replace(/\([a-zç ]+\)/gi, '').trim());
+      expect(new Set(labels).size, e.id).toBe(labels.length);
+    }
+  });
+
+  it('nenhum enunciado depende de outro exercício (a revisão espaçada mostra cada um isolado)', () => {
+    const dependent = all.filter((e) => /\bacima\b/i.test(e.prompt)).map((e) => e.id);
+    expect(dependent).toEqual([]);
+  });
+
+  it('usa uma única grafia para a base dual (varepsilon)', () => {
+    expect(JSON.stringify(tracks)).not.toMatch(/\\epsilon/);
+  });
+});

@@ -33,7 +33,7 @@ export const unit05: Unit = {
       learn(
         'ta-lm-1-l3',
         'Mapa linear em outra base',
-        r`O mapa é o mesmo, mas sua matriz muda com a base: entra $F$ para traduzir a entrada, aplica-se $L$, e $F^{-1}$ traduz a saída. A matriz **não** é só um objeto de uma base — por isso $L^i{}_j$ tem um índice em cima (saída: vetor) e um embaixo (entrada: covetor).`,
+        r`O mapa é o mesmo, mas sua matriz muda com a base: entra $F$ para traduzir a entrada, aplica-se $L$, e $F^{-1}$ traduz a saída. A matriz **não** é só um objeto de uma base — por isso $L^i{}_j$ tem um índice em cima (saída: vetor) e um embaixo, covariante, que contrai com o componente $v^j$ do vetor de entrada.`,
         { math: [r`\tilde L = F^{-1}\,L\,F \qquad\Longleftrightarrow\qquad \tilde L^i{}_j = (F^{-1})^i{}_k\,L^k{}_l\,F^l{}_j`] },
       ),
       choice('pattern', {
@@ -93,7 +93,7 @@ export const unit05: Unit = {
         concepts: ['linear-map', 'linear-map-matrix'],
         prompt: r`Complete a ação de $L$ na base.`,
         math: r`L(\vec v) = v^j\,L(${BLANK})`,
-        choices: [r`\vec e_j`, r`\tilde{\vec e}_j`, r`\epsilon^j`, r`v^j`],
+        choices: [r`\vec e_j`, r`\tilde{\vec e}_j`, r`\varepsilon^j`, r`v^j`],
         correct: 0,
         explanation: 'Por linearidade, L(v) = v^j L(e_j): basta conhecer L na base.',
       }),
@@ -114,7 +114,7 @@ export const unit05: Unit = {
         pairs: [
           [r`Coluna $j$ da matriz`, r`$L(\vec e_j)$`],
           [r`$L^i{}_j$: índice $i$ (em cima)`, 'Componente da saída (vetor)'],
-          [r`$L^i{}_j$: índice $j$ (embaixo)`, 'Componente da entrada (covetor)'],
+          [r`$L^i{}_j$: índice $j$ (embaixo)`, 'Índice covariante, contraído com a entrada'],
         ],
         explanation: 'Um mapa linear V→V tem um índice contravariante e um covariante.',
       }),

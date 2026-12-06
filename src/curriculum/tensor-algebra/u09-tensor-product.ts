@@ -121,7 +121,7 @@ export const unit09: Unit = {
         d: 6,
         concepts: ['tensor-product'],
         prompt: r`Organize as etapas para calcular $\vec v\otimes\vec w$.`,
-        items: [r`Escrever $\vec v$ como coluna`, r`Escrever $\vec w$ como linha`, r`Multiplicar cada $v^i$ por cada $w^j$`, r`Arrumar os produtos numa grade $n\times n$`],
+        items: [r`Dispor os fatores na ordem pedida: $\vec v$ em coluna e, à direita, $\vec w$ em linha`, r`Multiplicar cada $v^i$ por cada $w^j$`, r`Colocar cada produto na linha $i$, coluna $j$`, r`Ler a grade pronta como $(\vec v\otimes\vec w)^{ij}$`],
         explanation: 'É o produto coluna × linha.',
       }),
       written('mental', {

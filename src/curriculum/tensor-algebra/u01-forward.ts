@@ -106,7 +106,7 @@ export const unit01: Unit = {
         id: 'ta-forward-ex7',
         d: 5,
         concepts: ['forward-matrix', 'vector-components'],
-        prompt: r`Com $F = ${pm(F1)}$, um vetor tem componentes $(1,1)$ na **nova** base (isto é, $\vec{v} = \tilde{\vec{e}}_1 + \tilde{\vec{e}}_2$). Quais são seus componentes na base **antiga**? Dica: $\vec v = \tilde{\vec e}_1 + \tilde{\vec e}_2$.`,
+        prompt: r`Com $F = ${pm(F1)}$, um vetor tem componentes $(1,1)$ na **nova** base (isto é, $\vec{v} = \tilde{\vec{e}}_1 + \tilde{\vec{e}}_2$). Quais são seus componentes na base **antiga**?`,
         answer: { kind: 'vector', value: [2, 1] },
         placeholder: 'Ex.: (2, 1)',
         explanation: r`$\vec{v} = \tilde{\vec{e}}_1 + \tilde{\vec{e}}_2 = 2\vec{e}_1 + \vec{e}_2$. Em geral $v^i = F^i{}_j\,\tilde v^j$, isto é, $\vec v$ (antigo) $= F\,\tilde{\vec v}$.`,

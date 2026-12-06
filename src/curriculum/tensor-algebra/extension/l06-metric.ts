@@ -24,7 +24,7 @@ export const lesson06b: Lesson = lesson('ta-metric-2', 'Métrica não ortogonal'
     prompt: r`Com $g = ${pm(G)}$, calcule $\|\vec v\|^2 = g_{ij}v^iv^j$ para $\vec v = (1,-1)$.`,
     answer: { kind: 'number', value: 1 },
     placeholder: 'Ex.: 1',
-    explanation: r`$g\vec v = (2-1,\,1-1) = (1,0)$ e $\vec v\cdot g\vec v = 1\cdot1 + (-1)\cdot 0 = 1$. Mesmo com componentes grandes, o comprimento pode ser pequeno.`,
+    explanation: r`$g\vec v = (2-1,\,1-1) = (1,0)$ e $\vec v\cdot g\vec v = 1\cdot1 + (-1)\cdot 0 = 1$. O termo cruzado $2g_{12}v^1v^2 = -2$ reduz o resultado: com $g = I$ os mesmos componentes dariam $2$.`,
   }),
   written('written', {
     id: 'ta-metric-ex13',
