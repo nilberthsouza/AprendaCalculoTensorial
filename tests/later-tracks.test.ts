@@ -1,10 +1,12 @@
-/** Trilhas 2–17 (M3 a M6): estrutura, ordem, desbloqueio e conferência independente de cada resposta escrita. */
+/** Trilhas 2–20 (M3 a M7): estrutura, ordem, desbloqueio e conferência independente de cada resposta escrita. */
 import { describe, expect, it } from 'vitest';
 import { curriculum, tracks } from '@/curriculum';
 import { calculusUnits } from '@/curriculum/calculus';
 import { formsUnits } from '@/curriculum/forms';
 import { metricUnits } from '@/curriculum/metric';
 import { covariantUnits } from '@/curriculum/covariant';
+import { curvatureUnits } from '@/curriculum/curvature';
+import { flow, gaussianCurvature, lieBracket, lowerRiemann, ricci, riemann, scalarCurvature, torsionComponents, volumeDensity, type Field } from '@/math/curvature';
 import {
   arcLength,
   christoffel,
@@ -29,7 +31,7 @@ import { emptyState } from '@/storage/migrations';
 import { unitStatus } from '@/engine/progression/status';
 import { EXERCISE_TYPE_LABEL, type Exercise, type Unit } from '@/types/curriculum';
 import { directionalDerivative, jacobian, partials, polarBasis, polarToCartesian, toPolarComponents, lineIntegral, pullbackComponents, type CovectorFieldFn, type Curve, type PlaneMap, type Point } from '@/math/calculus';
-import { det, inverse, matVec } from '@/math/linalg';
+import { det, inverse, matMul, matVec, transpose } from '@/math/linalg';
 
 const exercisesOf = (u: Unit): Exercise[] => u.lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'exercise' ? [s.exercise] : [])));
 const exerciseById = new Map(tracks.flatMap((t) => t.units.flatMap(exercisesOf)).map((e) => [e.id, e]));
@@ -340,5 +342,201 @@ describe('Milestones 5 e 6 — afirmações das alternativas', () => {
   it('dobrar o raio da esfera não muda os Γ (lc-ex13)', () => {
     const [a, b] = [G(sphereMetric(1), [1, 0]).flat(2), G(sphereMetric(2), [1, 0]).flat(2)];
     a.forEach((x, i) => expect(x).toBeCloseTo(b[i]!, 5));
+  });
+});
+
+// ---------- Milestone 7 (Trilhas 18–20) ----------
+
+const rotation: Field = ([x, y]) => [-y, x];
+const euler: Field = ([x, y]) => [x, y];
+/** Diferença entre seguir u e depois v, e seguir v e depois u. */
+const flowGap = (u: Field, v: Field, p: Point, s: number, t: number): Point => {
+  const a = flow(v, flow(u, p, s), t);
+  const b = flow(u, flow(v, p, t), s);
+  return [a[0] - b[0], a[1] - b[1]];
+};
+const sphereUnit = sphereMetric(1);
+const sphere2 = sphereMetric(2);
+/** Coeficiente c em A = A_plano (1 − c ε² + …), a partir de uma fórmula exata e ε pequeno. */
+const shrink = (exactOverFlat: (eps: number) => number, eps: number) => (1 - exactOverFlat(eps)) / (eps * eps);
+const connectionXY = (): number[][][] => {
+  const G = [0, 1].map(() => [0, 1].map(() => [0, 0]));
+  G[0]![0]![1] = 1;
+  G[0]![1]![0] = 0;
+  G[1]![0]![1] = 0;
+  G[1]![1]![0] = 3;
+  return G;
+};
+/** ∬ √det g dθ dφ; o integrando não depende de φ, então o laço em φ vale 2π. */
+const areaSphere = (a: number, n = 20000) => {
+  let sum = 0;
+  for (let i = 0; i < n; i++) sum += volumeDensity(sphereMetric(a), [(i + 0.5) * (Math.PI / n), 0]) * (Math.PI / n);
+  return 2 * Math.PI * sum;
+};
+
+const M7_CASES: Record<string, () => number | number[] | number[][]> = {
+  'lie-ex1': () => lieBracket(() => [1, 0], ([x]) => [0, x * x], [3, 1]),
+  'lie-ex2': () => lieBracket(([x]) => [x, 0], () => [1, 0], [1, 0])[0],
+  'lie-ex3': () => lieBracket(([, y]) => [y, 0], ([x]) => [0, x], [2, 3]),
+  'lie-ex4': () => lieBracket(() => [1, 0], ([r]) => [0, 1 / r], [2, 0])[1],
+  // [∂x, (x, 2x)] = (1, 2); o colchete invertido troca o sinal.
+  'lie-ex5': () => lieBracket(([x]) => [x, 2 * x], () => [1, 0], [0.7, 0.2]),
+  'flow-ex1': () => flow(() => [1, 0], [1, 2], 3),
+  'flow-ex2': () => flow(([x]) => [x, 0], [2, 0], Math.log(3))[0],
+  'flow-ex3': () => flow(rotation, [2, 0], Math.PI / 2),
+  'flow-ex4': () => flow(([, y]) => [y, 0], [1, 3], 2),
+  'flow-ex5': () => flowGap(() => [1, 0], ([x]) => [0, x], [1, 0], 2, 3),
+  'flow-ex13': () => flow(rotation, flow(euler, [1, 0], Math.log(2)), Math.PI / 2),
+  'tor-ex1': () => torsionComponents(connectionXYWith(3, 1))[0]![0]![1]!,
+  'tor-ex2': () => torsionComponents(connectionXYWith(3, 1))[0]![1]![0]!,
+  'tor-ex3': () => 2 * ((2 * (2 - 1)) / 2),
+  'tor-ex4': () => [0, 1].map((i) => torsionComponents(connectionXY())[i]![0]![1]!),
+  'tor-ex5': () => [4 - 1 - 0, 1 - 3 - 0],
+  'tor-ex6': () => [2 - 0 - 2, 0 - 1 - -1],
+  'tor-ex13': () => torsionComponents(G(polarMetric, [2, 0]))[1]![0]![1]!,
+  'rmean-ex1': () => gaussianCurvature(sphere2, [1, 0]),
+  'rmean-ex2': () => (gaussianCurvature(sphereMetric(3), [1, 0]) * 3 * Math.PI) / Math.PI,
+  'rmean-ex3': () => arcLength(sphereUnit, (t) => [Math.PI / 6, t], 0, 0.4),
+  'rmean-ex4': () => Math.PI / (2 * Math.sqrt(gaussianCurvature(sphere2, [1, 0]))) / Math.PI,
+  // A antissimetria em (u, v) é conferida numericamente em "afirmações das alternativas".
+  'rmean-ex5': () => [-1, -2],
+  'rcomp-ex1': () => (9 * 8) / 12,
+  'rcomp-ex2': () => (16 * 15) / 12,
+  'rcomp-ex3': () => 2 * 2 * ((2 * (2 - 1)) / 2),
+  'rcomp-ex4': () => (lowerRiemann(sphereUnit, [1, 0])[1]![0]![1]![0]! / lowerRiemann(sphereUnit, [1, 0])[0]![1]![0]![1]!) * 3,
+  'rcomp-ex5': () => lowerRiemann(sphereUnit, [Math.PI / 6, 0])[0]![1]![0]![1]!,
+  'rcomp-ex6': () => lowerRiemann(sphere2, [Math.PI / 2, 0])[0]![1]![0]![1]!,
+  'rcomp-ex13': () => riemann(polarMetric, [2, 0])[0]![1]![0]![1]!,
+  'ricm-ex1': () => ricci(sphere2, [Math.PI / 6, 0])[0]![0]!,
+  'ricm-ex2': () => ricci(sphere2, [Math.PI / 6, 0])[1]![1]!,
+  'ricm-ex3': () => scalarCurvature(sphere2, [1, 0]),
+  'ricm-ex4': () => 1 + 2 + 3,
+  'ricm-ex5': () => (3 - 1) * gaussianCurvature(sphere2, [1, 0]),
+  'ricm-ex6': () => 2 * 5,
+  'ricv-ex1': () => volumeDensity(polarMetric, [3, 0]),
+  'ricv-ex2': () => volumeDensity(sphere2, [Math.PI / 6, 0]),
+  'ricv-ex3': () => areaSphere(3) / Math.PI,
+  'ricv-ex4': () => shrink((e) => (4 * Math.PI * 4 * Math.sin(e / 4) ** 2) / (Math.PI * e * e), 1e-3),
+  'ricv-ex5': () => shrink((e) => (2 * Math.sin(e / 2)) / e, 1e-3),
+  'ricv-ex6': () => shrink((e) => (2 * Math.PI * (e - Math.sin(e) * Math.cos(e))) / ((4 / 3) * Math.PI * e ** 3), 1e-2),
+  'ricv-ex13': () => Math.sqrt(det(matMul(transpose([[2, 0], [1, 3]]), [[2, 0], [1, 3]]))),
+  'ricp-ex1': () => (4 * 5) / 2,
+  'ricp-ex2': () => ricci(halfPlane, [0, 2])[0]![0]!,
+  'ricp-ex3': () => scalarCurvature(halfPlane, [0, 2]),
+  'ricp-ex4': () => 3 * (3 - 1) * gaussianCurvature(sphereUnit, [1, 0]),
+  'ricp-ex5': () => ricci(halfPlane, [0, 2])[0]![0]! - 0.5 * scalarCurvature(halfPlane, [0, 2]) * halfPlane([0, 2])[0]![0]!,
+  'ricp-ex6': () => (1 - 4 / 2) * 3,
+  'ricp-ex13': () => matMul(transpose([[2, 0], [0, 3]]), matMul([[1, 0], [0, 1]], [[2, 0], [0, 3]])),
+};
+
+/** Γ^x_{xy} = a, Γ^x_{yx} = b (demais nulos). */
+function connectionXYWith(a: number, b: number): number[][][] {
+  const G = [0, 1].map(() => [0, 1].map(() => [0, 0]));
+  G[0]![0]![1] = a;
+  G[0]![1]![0] = b;
+  return G;
+}
+/** R(u, v)w e R(v, u)w pelo tensor de Riemann da esfera no ponto p. */
+function riemannApplied(p: Point, u: Point, v: Point, w: Point) {
+  const R = riemann(sphereUnit, p);
+  const apply = (a: Point, b: Point) => [0, 1].map((i) => [0, 1].reduce((s, j) => s + [0, 1].reduce((t, k) => t + [0, 1].reduce((q, l) => q + R[i]![j]![k]![l]! * w[j]! * a[k]! * b[l]!, 0), 0), 0));
+  return { direct: apply(u, v), swapped: apply(v, u) };
+}
+
+milestoneStructure('Milestone 7 (Trilhas 18–20)', curvatureUnits, M7_CASES, 10);
+describe('Milestone 7 — respostas conferidas', () => verify(M7_CASES));
+
+describe('Milestone 7 — afirmações das alternativas', () => {
+  const points: Point[] = [[0.9, 0.3], [1.4, 0.8]];
+  const metrics: [string, Metric][] = [['esfera', sphereUnit], ['semiplano', (p) => halfPlane([p[0], p[1] + 1])], ['x⁴', xFour]];
+
+  it('R(u,v)w é antissimétrico em u, v (rmean-ex5)', () => {
+    const { direct, swapped } = riemannApplied([0.9, 0.3], [1, 0.4], [0.2, 1], [1, -0.7]);
+    direct.forEach((x, i) => expect(swapped[i]).toBeCloseTo(-x, 4));
+  });
+
+  it('simetrias de R_ijkl e primeira identidade de Bianchi (rcomp-ex8, ex10)', () => {
+    for (const [name, m] of metrics)
+      for (const p of points) {
+        const L = lowerRiemann(m, p);
+        const R = riemann(m, p);
+        for (const i of [0, 1]) for (const j of [0, 1]) for (const k of [0, 1]) for (const l of [0, 1]) {
+          expect(L[i]![j]![k]![l]!, name).toBeCloseTo(-L[j]![i]![k]![l]!, 3);
+          expect(L[i]![j]![k]![l]!, name).toBeCloseTo(-L[i]![j]![l]![k]!, 3);
+          expect(L[i]![j]![k]![l]!, name).toBeCloseTo(L[k]![l]![i]![j]!, 3);
+          expect(R[i]![j]![k]![l]! + R[i]![k]![l]![j]! + R[i]![l]![j]![k]!, name).toBeCloseTo(0, 3);
+        }
+      }
+  });
+
+  it('em 2D, Ric = K g, R = 2K e G = 0 (ricm-ex6, ricp-ex5)', () => {
+    for (const [name, m] of metrics)
+      for (const p of points) {
+        const [K, g, Ric, R] = [gaussianCurvature(m, p), m(p), ricci(m, p), scalarCurvature(m, p)];
+        expect(R, name).toBeCloseTo(2 * K, 3);
+        for (const i of [0, 1]) for (const j of [0, 1]) {
+          expect(Ric[i]![j]!, name).toBeCloseTo(K * g[i]![j]!, 3);
+          expect(Ric[i]![j]! - 0.5 * R * g[i]![j]!, name).toBeCloseTo(0, 3);
+          expect(Ric[i]![j]!, name).toBeCloseTo(Ric[j]![i]!, 3);
+        }
+      }
+  });
+
+  it('K da esfera é 1/a², do semiplano é −1 e de dx² + x⁴dy² é −2/x² (rmean, ricp)', () => {
+    expect(gaussianCurvature(sphereMetric(3), [1, 0])).toBeCloseTo(1 / 9, 4);
+    expect(gaussianCurvature(halfPlane, [0, 2])).toBeCloseTo(-1, 3);
+    expect(gaussianCurvature(xFour, [1.5, 0])).toBeCloseTo(-2 / 1.5 ** 2, 3);
+  });
+
+  it('o plano em polares tem R = 0 mesmo com Γ ≠ 0 (rcomp-ex13)', () => {
+    expect(Math.abs(christoffel(polarMetric, [2, 0])[0]![1]![1]!)).toBeGreaterThan(1);
+    riemann(polarMetric, [2, 0]).flat(3).forEach((x) => expect(x).toBeCloseTo(0, 4));
+  });
+
+  it('dobrar o raio mantém Ric_θθ = 1 e divide R por 4 (ricm-ex13)', () => {
+    expect(ricci(sphereUnit, [1, 0])[0]![0]!).toBeCloseTo(1, 4);
+    expect(ricci(sphere2, [1, 0])[0]![0]!).toBeCloseTo(1, 4);
+    expect(scalarCurvature(sphere2, [1, 0])).toBeCloseTo(scalarCurvature(sphereUnit, [1, 0]) / 4, 4);
+  });
+
+  it('colchete não nulo: ∂r e ∂θ/r não comutam; [E, R] = 0 e os fluxos comutam (lie-ex13, flow-ex12)', () => {
+    expect(lieBracket(() => [1, 0], ([r]) => [0, 1 / r], [2, 0])[1]).toBeCloseTo(-0.25, 5);
+    lieBracket(euler, rotation, [1.3, 0.7]).forEach((x) => expect(x).toBeCloseTo(0, 5));
+    const [dx, dy] = flowGap(euler, rotation, [1.3, 0.7], 0.8, 1.1);
+    expect(Math.hypot(dx, dy)).toBeLessThan(1e-6);
+  });
+
+  it('padrão de lie-ex12: [∂x, xⁿ∂y] = n xⁿ⁻¹ ∂y', () => {
+    for (const n of [1, 2, 3, 4]) expect(lieBracket(() => [1, 0], ([x]) => [0, x ** n], [2, 0])[1]).toBeCloseTo(n * 2 ** (n - 1), 3);
+  });
+
+  it('a diferença dos fluxos é st[u,v] em primeira ordem (flow-ex10)', () => {
+    const [dx, dy] = flowGap(() => [1, 0], ([x]) => [0, x * x], [1, 1], 1e-3, 1e-3);
+    expect(dx / 1e-6).toBeCloseTo(0, 1);
+    expect(dy / 1e-6).toBeCloseTo(2, 1);
+  });
+
+  it('o fluxo de x²∂x explode em t = 1/x0 (flow-ex9)', () => {
+    expect(flow(([x]) => [x * x, 0], [1, 0], 0.9, 2000)[0]).toBeCloseTo(10, 1);
+  });
+
+  it('√det g transforma com |det F| (ricv-ex12)', () => {
+    const F = [[2, 1], [0.5, 3]];
+    const g = [[2, 1], [1, 3]];
+    const gTilde = matMul(transpose(F), matMul(g, F));
+    expect(Math.sqrt(det(gTilde))).toBeCloseTo(Math.abs(det(F)) * Math.sqrt(det(g)), 8);
+  });
+
+  it('R é invariante: tr(g̃⁻¹ Ric~) = tr(g⁻¹ Ric) (ricp-ex13)', () => {
+    const F = [[2, 0], [0, 3]];
+    const [g, Ric] = [[[1, 0], [0, 1]], [[1, 0], [0, 1]]];
+    const [gT, RT] = [matMul(transpose(F), matMul(g, F)), matMul(transpose(F), matMul(Ric, F))];
+    const trace = (m: number[][]) => m[0]![0]! + m[1]![1]!;
+    expect(trace(matMul(inverse(gT), RT))).toBeCloseTo(trace(matMul(inverse(g), Ric)), 8);
+  });
+
+  it('desvio geodésico na esfera: separação ξ0 cos(s) entre meridianos (rmean-ex3, ex13)', () => {
+    const sep = (s: number) => arcLength(sphereUnit, (t) => [Math.PI / 2 - s, t], 0, 0.4);
+    for (const s of [0.3, 1, 1.4]) expect(sep(s)).toBeCloseTo(0.4 * Math.cos(s), 5);
   });
 });

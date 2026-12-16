@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { curriculum } from '@/curriculum';
+import { buildLaterTracks } from '@/curriculum/planned';
+import { buildIndex } from '@/engine/progression/curriculum-index';
 import { emptyState } from '@/storage/migrations';
 import { levelFromXp, levelProgress, lessonBonus, xpForCorrect, xpForLevel } from '@/engine/progression/xp';
 import { liveStreak, registerStudyDay } from '@/engine/progression/streak';
@@ -137,9 +139,12 @@ describe('estados de unidade e desbloqueio', () => {
     expect(lessonStatus(s, u2!, u2!.lessons[0]!.id, curriculum)).toBe('locked');
   });
   it('unidades planejadas (sem lições) ficam bloqueadas', () => {
-    const planned = curriculum.units.find((u) => u.id === 'lie-bracket')!;
+    // Desde o M7 todas as unidades têm conteúdo; o mecanismo de unidade planejada continua válido e é testado sem conteúdo.
+    const index = buildIndex(buildLaterTracks(curriculum.units[12]!.id));
+    const planned = index.units.find((u) => u.id === 'lie-bracket')!;
     expect(planned.lessons).toHaveLength(0);
-    expect(unitStatus(emptyState(), planned, curriculum)).toBe('locked');
+    expect(planned.plannedMilestone).toBe(7);
+    expect(unitStatus(emptyState(), planned, index)).toBe('locked');
   });
   it('em andamento → concluída → desbloqueia a próxima', () => {
     let s = startSession(emptyState(), lesson1, NOW);

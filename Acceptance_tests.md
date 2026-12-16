@@ -110,5 +110,13 @@ Legenda: **[A]** automatizado (arquivo de teste) · **[M]** manual/pós-deploy. 
 - **AC-M6-04** [M] Em 375 px nenhuma lição rola a página na horizontal; interação em desktop e toque.
 - **AC-M6-05** [M] Publicado e verificado na URL do Pages.
 
-## Milestones 7–9
+## Milestone 7 — Curvatura e geometria avançada
+- **AC-M7-01** [A] Mesmos requisitos de estrutura e conferência de AC-M3-01/02 para as Trilhas 18–20 (≥ 10 exercícios por unidade, ≥ 5 formatos, os 10 formatos no milestone, cada resposta escrita com conferência independente).
+- **AC-M7-02** [A] O colchete, o fluxo, a torção a partir de Γ, R^i_{jkl}, Ric, R, K e √det g conferem numericamente (`src/math/curvature.ts`); as simetrias de R_{ijkl}, a primeira identidade de Bianchi e Ric = K g em 2D valem em três métricas.
+- **AC-M7-03** [A] Os coeficientes de bolas geodésicas (K/12, K/6, R/(6(n+2))) conferem com fórmulas exatas da esfera.
+- **AC-M7-04** [A] Visualizações novas de holonomia/desvio e curvatura/volume (#72, #73): **pendentes**.
+- **AC-M7-05** [M] Em 375 px nenhuma lição rola a página na horizontal; interação em desktop e toque.
+- **AC-M7-06** [M] Publicado e verificado na URL do Pages.
+
+## Milestones 8–9
 Critérios detalhados em cada issue do GitHub (seção “Critérios de aceitação”) e acrescentados a este arquivo quando o milestone for iniciado.

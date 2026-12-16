@@ -95,9 +95,25 @@ Publicado e verificado em 2026-12-06 (commit 9e9453f; issues #33–#47 fechadas)
 
 Publicado e verificado em 2026-12-06 (commit 6aa82bf; issues #48–#63 fechadas). Itens de M5 e M6 só passam a *Validated* após a **revisão matemática independente** e o teste de toque em aparelho real.
 
-## Milestones 7–9
+## Milestone 7 — Curvatura e geometria avançada
+| Funcionalidade | Issue | Estado | Evidência |
+|---|---|---|---|
+| Trilha 18 (1/3) — colchete de Lie (13 exercícios) | #64 | Implemented | `tests/later-tracks.test.ts` |
+| Trilha 18 (2/3) — fluxo (13) | #65 | Implemented | idem |
+| Trilha 18 (3/3) — tensor de torção (13) | #66 | Implemented | idem |
+| Trilha 19 (1/2) — Riemann: holonomia e desvio geodésico (13) | #67 | Implemented | idem; reaproveita `ParallelTransport` |
+| Trilha 19 (2/2) — componentes e simetrias de Riemann (13) | #68 | Implemented | idem |
+| Trilha 20 (1/3) — Ricci e curvatura seccional (13) | #69 | Implemented | idem |
+| Trilha 20 (2/3) — forma de volume e bolas geodésicas (13) | #70 | Implemented | idem |
+| Trilha 20 (3/3) — propriedades de Ric, R e Einstein (13) | #71 | Implemented | idem |
+| Matemática pura de Lie, fluxo, Riemann, Ricci (`src/math/curvature.ts`) | #64–#71 | Implemented | `tests/later-tracks.test.ts` (50 respostas + 13 afirmações conferidas numericamente) |
+| Visualização de holonomia e desvio geodésico | #72 | **Planned** | não feita; as lições reutilizam `ParallelTransport` e `SphereMetric` |
+| Visualização de curvatura seccional/Ricci e forma de volume | #73 | **Planned** | não feita |
+
+Conteúdo em 2026-12-15/16, **ainda não publicado**; issues #64–#71 continuam abertas até a publicação e a revisão matemática independente. No navegador local em 375 px, as 8 lições percorridas por script não rolam a página na horizontal e não mostram `katex-error` (5 até o 13º exercício; `lie-bracket-1`, `torsion-1` e `ricci-properties-1` pararam em 12, 11 e 11 por limite de passos).
+
+## Milestones 8–9
 | Milestone | Estado |
 |---|---|
-| M7 Curvatura e geometria avançada (Trilhas 18–20) | Planned |
 | M8 Aprendizagem adaptativa | Planned |
 | M9 Polimento e consolidação | Planned |

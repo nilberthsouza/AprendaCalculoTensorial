@@ -125,3 +125,31 @@ Leitura de enunciados, alternativas, respostas, explicações e textos das 13 un
 - No site publicado: as 11 URLs de lição respondem 200; em 375 px, 181 telas sem `katex-error`, `NaN`, rolagem horizontal da página ou requisição externa. Sliders e presets das figuras novas atualizam a leitura; arraste com mouse conferido em `GradientVsD`.
 - Issues #48–#63 fechadas e marcadas como *Done* no Project #3.
 - **Continuam pendentes:** revisão matemática independente (Trilhas 1–17; #21 para a Trilha 1); toque em aparelho real; leitor de tela.
+
+## 2026-12-16 — Milestone 7 (Trilhas 18–20), conteúdo
+**Entregue**
+- 8 unidades, uma lição cada (104 exercícios; unidade `curvature/`): colchete de Lie, fluxo, torção, Riemann (significado; componentes e simetrias), Ricci (significado; forma de volume; propriedades). Total do currículo: 55 lições.
+- `src/math/curvature.ts`: colchete, fluxo (RK4), torção, Riemann/Ricci/escalar/gaussiana por diferenças finitas sobre os Γ de Levi-Civita.
+
+**Convenções declaradas no conteúdo**
+- ∇_{∂j}∂k = Γⁱⱼₖ∂ᵢ; R(u,v)w = ∇ᵤ∇ᵥw − ∇ᵥ∇ᵤw − ∇_{[u,v]}w; R(∂ₖ,∂ₗ)∂ⱼ = Rⁱⱼₖₗ∂ᵢ; Ricⱼₗ = Rⁱⱼᵢₗ; R = gʲˡRicⱼₗ; esfera com curvatura positiva; T(u,v) = ∇ᵤv − ∇ᵥu − [u,v].
+- Holonomia e sinais de orientação ficam descritos como "proporcional a s·t·R(u,v)w" (sem fixar o sentido do laço).
+
+**Decisões**
+- **Sem visualizações novas.** As lições reutilizam `ParallelTransport`, `SphereMetric` e `CoordinateSystems`. As issues #72 (holonomia/desvio geodésico) e #73 (curvatura e volume) continuam abertas.
+- Todas as unidades da ordem oficial agora têm conteúdo, então o teste de "unidade planejada" passou a construir uma trilha sem conteúdo com `buildLaterTracks`, e o teste do mapa checa "Bloqueada" em vez de "Em breve". O painel "Em breve — Milestone N" do `LearningMap` não é mais alcançável no produto (código mantido).
+- Teste de renderização de todo o TeX ganhou limite de 30 s (o currículo cresceu e passou de 5 s).
+
+**Problemas encontrados e correções**
+- Associação `lie-ex7` tinha duas respostas iguais (`−∂ₓ`); trocado um par.
+- `**derivadas dos $\Gamma$**` (negrito envolvendo `$…$`) vazava TeX cru; negrito reduzido à palavra.
+- A conferência numérica dos coeficientes de volume precisou de ε adequado (cancelamento em ε − sinε·cosε).
+
+**Verificação:** `tsc` sem erros; 423 testes; `build` e `test:export` (55 lições). No navegador local em 375 px, as 8 lições percorridas por script (respostas de teste, com exercícios errados reenfileirados): 0 `katex-error`, 0 `NaN`, 0 rolagem horizontal da página. Cinco chegaram ao 13º exercício; `lie-bracket-1`, `torsion-1` e `ricci-properties-1` pararam em 12, 11 e 11 (limite de passos do roteiro). Não testados: toque em aparelho real, leitor de tela.
+
+**Pendências**
+- Visualizações #72 e #73.
+- Revisão matemática independente das Trilhas 1–20 (os testes conferem as respostas numéricas e algumas afirmações, não todo o texto). Pontos que merecem olhar humano: sinal e orientação da holonomia, afirmação sobre bolas geodésicas V(ε) e o enunciado de que Ric = 0 não implica plano para n ≥ 4.
+- Commit, publicação e verificação na URL; fechar #64–#71 só depois.
+- README ("Estado") ainda descreve M1–M6; atualizar na publicação.
+

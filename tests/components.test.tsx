@@ -73,7 +73,7 @@ describe('renderização matemática (KaTeX)', () => {
           }
         }
     expect(bad).toEqual([]);
-  });
+  }, 30_000); // currículo grande: renderiza todo o TeX de todas as lições
   it('rótulos de conceitos existem para todo conceito do currículo', () => {
     for (const c of curriculum.conceptTypes.keys()) expect(conceptLabel(c), c).not.toBe(c.replace(/-/g, ' '));
   });
@@ -302,19 +302,21 @@ function playCurrentStepOrWait() {
 }
 
 describe('mapa de aprendizagem e navegação', () => {
-  it('mostra todas as 20 trilhas, trilha 1 com CTA e futuras marcadas como em breve', () => {
+  it('mostra todas as 20 trilhas, trilha 1 com CTA e as demais bloqueadas', () => {
     render(<LearningMap />);
     expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(20);
     expect(screen.getByRole('link', { name: 'Começar' })).toHaveAttribute('href', '/lesson/ta-forward-1');
     expect(screen.getByRole('heading', { name: /Trilha 20/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Matriz backward. Estado: Bloqueada/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Multi-variable calculus review. Estado: Bloqueada/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Lie Bracket.*Estado: em breve/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Lie Bracket.*Estado: Bloqueada/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Ricci Tensor \/ Scalar Properties.*Estado: Bloqueada/ })).toBeInTheDocument();
   });
-  it('abre o painel de uma unidade e lista lições; unidades futuras explicam o milestone', () => {
+  it('abre o painel de uma unidade e lista lições; unidades bloqueadas mostram a lição trancada', () => {
     render(<LearningMap />);
     fireEvent.click(screen.getByRole('button', { name: /Lie Bracket/ }));
-    expect(screen.getByText(/Milestone 7/, { selector: '.panel-note' })).toBeInTheDocument();
+    expect(screen.getByText(/Quando a ordem importa/)).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Quando a ordem importa/ })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /Matriz forward\. Estado/ }));
     expect(screen.getByRole('link', { name: /A matriz que constrói a nova base/ })).toHaveAttribute('href', '/lesson/ta-forward-1');
   });
