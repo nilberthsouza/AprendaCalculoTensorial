@@ -12,19 +12,97 @@ export const grDefinicao: Unit = {
     lesson('gr-definicao-1', 'O que é um grupo', 'Axiomas, exemplos e primeiras consequências.', [
       learn(
         'gr-definicao-1-l1',
-        'Quatro regras',
-        r`Um **grupo** é um conjunto $G$ com uma operação $(a,b)\mapsto ab$ tal que: (G1) **fechamento**: $ab\in G$; (G2) **associatividade**: $(ab)c=a(bc)$; (G3) existe o **neutro** $e$ com $ea=ae=a$; (G4) todo $a$ tem **inverso** $a^{-1}$ com $aa^{-1}=a^{-1}a=e$. Se além disso $ab=ba$ para todos $a,b$, o grupo é **abeliano** (comutativo).`,
+        'Conjuntos e números: o vocabulário',
+        r`Um **conjunto** é uma coleção de objetos, escrita entre chaves: $\{1,2,3\}$. O símbolo $\in$ lê-se “pertence a”: $2\in\{1,2,3\}$ é verdadeiro e $5\in\{1,2,3\}$ é falso. Conjuntos de números que vamos usar: $\mathbb Z=\{\dots,-2,-1,0,1,2,\dots\}$ (inteiros), $\mathbb Q$ (frações, como $\tfrac12$ ou $-\tfrac73$), $\mathbb R$ (reais, a reta toda). Escrever $\mathbb Q\setminus\{0\}$ significa “os racionais **sem** o zero”.`,
       ),
       learn(
         'gr-definicao-1-l2',
-        'Exemplos e não exemplos',
-        r`Grupos: $(\mathbb Z,+)$ com neutro $0$; $(\mathbb Q\setminus\{0\},\cdot)$ com neutro $1$; $(\mathbb Z_n,+)$ (soma módulo $n$); o grupo $S_3$ das permutações de três objetos, que **não** é abeliano; as unidades $(\mathbb Z_n)^\times$ (classes com $\gcd(k,n)=1$, com a multiplicação módulo $n$). **Não** são grupos: $(\mathbb N,+)$ (sem inversos) e $(\mathbb Z,\cdot)$ (só $\pm1$ têm inverso).`,
-        { math: [r`(\mathbb Z_n)^\times=\{k\in\mathbb Z_n:\gcd(k,n)=1\}`] },
+        'Símbolos que aparecem nas definições',
+        r`Alguns símbolos lógicos são só abreviações de frases. $\forall$ lê-se “para todo”. $\exists$ lê-se “existe”. $\Rightarrow$ lê-se “implica” (“se isto, então aquilo”). $\iff$ lê-se “se e somente se” (as duas afirmações valem juntas ou nenhuma vale). Por exemplo, “$\forall a\in\mathbb Z:\ a+0=a$” significa “para todo inteiro $a$, vale $a+0=a$”. Sempre que um símbolo aparecer, vamos também escrevê-lo em palavras.`,
       ),
       learn(
         'gr-definicao-1-l3',
-        'Consequências imediatas',
-        r`O neutro é **único**: se $e,e'$ servem, $e=ee'=e'$. O inverso de cada elemento é único. Vale o cancelamento: $ab=ac\Rightarrow b=c$. E a regra dos “sapatos e meias”: $(ab)^{-1}=b^{-1}a^{-1}$ (desfaz-se na ordem inversa). Só em grupos abelianos vale também $(ab)^{-1}=a^{-1}b^{-1}$ em geral.`,
+        'O que é uma operação',
+        r`Uma **operação** é uma regra que pega **dois** elementos e devolve **um** elemento. Somar é uma operação nos inteiros: pega $3$ e $5$ e devolve $8$. Multiplicar também. Na teoria de grupos escrevemos a operação genérica apenas como $ab$ (dois símbolos lado a lado), qualquer que seja a regra concreta: pode ser soma, produto, composição… Em exemplos com soma, escrevemos $a+b$.`,
+      ),
+      learn(
+        'gr-definicao-1-l4',
+        'Aritmética do relógio: o que é “mod”',
+        r`Num relógio de $12$ horas, $10$h mais $5$ horas dá $3$h, não $15$. Contamos só o **resto** da divisão por $12$. É isso que “mod” significa: $a \bmod n$ é o resto da divisão de $a$ por $n$. Exemplos: $15\bmod12=3$; $17\bmod5=2$ (pois $17=3\cdot5+2$); $9\bmod9=0$. Escrevemos $a\equiv b\pmod n$ (“$a$ é congruente a $b$ módulo $n$”) quando $a$ e $b$ têm o mesmo resto na divisão por $n$.`,
+      ),
+      learn(
+        'gr-definicao-1-l5',
+        'O conjunto ℤₙ',
+        r`$\mathbb Z_n$ é o conjunto dos restos possíveis na divisão por $n$: $\mathbb Z_n=\{0,1,2,\dots,n-1\}$. Por exemplo $\mathbb Z_5=\{0,1,2,3,4\}$. A **soma em ℤₙ** é a soma comum seguida de “$\bmod\ n$”. Em $\mathbb Z_5$: $3+4=7$, e $7\bmod5=2$, então $3+4=2$. Em $\mathbb Z_7$: $5+4=9\equiv2$. Imagine $n$ pontos num círculo, e somar como andar para frente dando a volta.`,
+      ),
+      learn(
+        'gr-definicao-1-l6',
+        'A ideia de um grupo',
+        r`Um **grupo** é um conjunto com uma operação em que é sempre possível **combinar** dois elementos e também **desfazer** qualquer combinação. É a estrutura matemática da **simetria**: girar um quadrado $90^\circ$ é uma operação, e girar de volta desfaz. Para que isso funcione, exigimos exatamente quatro regras. Vamos vê-las uma por vez, cada uma com um exemplo e um não exemplo.`,
+      ),
+      learn(
+        'gr-definicao-1-l7',
+        'Regra 1 — fechamento',
+        r`**Fechamento:** operar dois elementos do conjunto dá de novo um elemento do conjunto, ou seja, $a,b\in G\Rightarrow ab\in G$. Exemplo: somar dois inteiros dá um inteiro. Não exemplo: no conjunto $\{1,2,3\}$ com a soma, $2+3=5$ **sai** do conjunto; ele não é fechado.`,
+      ),
+      learn(
+        'gr-definicao-1-l8',
+        'Regra 2 — associatividade',
+        r`**Associatividade:** ao operar três elementos, tanto faz quais dois juntamos primeiro: $(ab)c=a(bc)$. A soma de inteiros é associativa: $(1+2)+3=1+(2+3)$. A subtração **não** é: $(5-3)-1=1$, mas $5-(3-1)=3$. Por isso a subtração dos inteiros não forma um grupo.`,
+      ),
+      learn(
+        'gr-definicao-1-l9',
+        'Regra 3 — elemento neutro',
+        r`**Neutro:** existe um elemento $e$ que não altera nada: $ea=ae=a$ para todo $a$. Nos inteiros com soma, $e=0$ (pois $a+0=a$). Nos racionais não nulos com multiplicação, $e=1$ (pois $a\cdot1=a$). Em $\mathbb Z_n$, o neutro é $0$.`,
+      ),
+      learn(
+        'gr-definicao-1-l10',
+        'Regra 4 — inverso',
+        r`**Inverso:** para cada $a$ existe um elemento, escrito $a^{-1}$, que desfaz $a$: $aa^{-1}=a^{-1}a=e$. Com soma, o inverso de $3$ é $-3$, pois $3+(-3)=0$. Com multiplicação, o inverso de $4$ é $\tfrac14$, pois $4\cdot\tfrac14=1$. Em $\mathbb Z_8$ o inverso de $3$ é $5$, pois $3+5=8\equiv0$. **Cuidado:** $a^{-1}$ é só um nome para “o inverso de $a$”, não é “$1/a$” em geral.`,
+      ),
+      learn(
+        'gr-definicao-1-l16',
+        'Inverso aditivo no relógio',
+        r`Quando a operação é a **soma**, o inverso de $a$ chama-se **inverso aditivo** e escreve-se $-a$: é o número que, somado a $a$, devolve o neutro $0$. No relógio de $\mathbb Z_8$: andar $3$ casas para frente e depois mais $5$ casas dá a volta completa e volta ao $0$. Por isso o inverso aditivo de $3$ é $5$. Olhe o relógio: $3$ (laranja) e $5$ (azul) ficam em posições **espelhadas** em relação ao $0$. Em $\mathbb Z_n$, o inverso de $a\ne0$ é sempre $n-a$.`,
+        {
+          math: [r`a+(-a)\equiv0\pmod n,\qquad -a\equiv n-a`],
+          visual: { name: 'CyclicClock', props: { n: 8, inverseOf: 3 }, caption: 'No relógio de 8: 3 (laranja) e 5 (azul) somam 8 ≡ 0.' },
+        },
+      ),
+      learn(
+        'gr-definicao-1-l17',
+        'Outros tipos de inverso',
+        r`“Inverso” depende da operação, porque “desfazer” depende do que se fez. Com **soma**: inverso de $7$ é $-7$ (pois $7+(-7)=0$). Com **multiplicação**: inverso de $4$ é $\tfrac14$ (pois $4\cdot\tfrac14=1$) e o neutro passa a ser $1$. Em $\mathbb Z_8$ com soma: inverso de $6$ é $2$ ($6+2=8\equiv0$). Em $\mathbb Z_7$ com **multiplicação**: o inverso de $3$ é $5$, pois $3\cdot5=15=2\cdot7+1\equiv1$.`,
+      ),
+      learn(
+        'gr-definicao-1-l18',
+        'Como ler a notação do inverso',
+        r`Três jeitos de escrever o mesmo conceito. Notação geral: $a^{-1}$ (o elemento tal que $aa^{-1}=e$). Notação aditiva: $-a$ (tal que $a+(-a)=0$). Em palavras: “o inverso de $a$ é o elemento $x$ que resolve $a+x\equiv0\pmod n$”. Em $\mathbb Z_8$, perguntar “qual o inverso aditivo de $3$?” é perguntar “qual $x\in\{0,\dots,7\}$ satisfaz $3+x\equiv0\pmod8$?”. É essa a pergunta do primeiro exercício a seguir.`,
+      ),
+      learn(
+        'gr-definicao-1-l11',
+        'Definição completa e grupos abelianos',
+        r`Um conjunto $G$ com uma operação $(a,b)\mapsto ab$ é um **grupo** se valem as quatro regras: (G1) fechamento, (G2) associatividade, (G3) neutro, (G4) inverso. Se além disso $ab=ba$ para todos $a,b$ (a ordem não importa), o grupo é **abeliano**, nome em homenagem a Niels Abel. Atenção: a definição **não** exige comutatividade; veremos grupos em que $ab\ne ba$.`,
+      ),
+      learn(
+        'gr-definicao-1-l12',
+        'Exemplos de grupos',
+        r`$(\mathbb Z,+)$: inteiros com soma, neutro $0$. $(\mathbb Q\setminus\{0\},\cdot)$: racionais não nulos com multiplicação, neutro $1$ (o zero é retirado porque não tem inverso). $(\mathbb Z_n,+)$: soma módulo $n$, neutro $0$. E o grupo das simetrias de um triângulo, que veremos adiante, com $6$ elementos e que **não** é abeliano.`,
+      ),
+      learn(
+        'gr-definicao-1-l13',
+        'Exemplos que não são grupos',
+        r`$(\mathbb N,+)$, com $\mathbb N=\{0,1,2,\dots\}$: falta o inverso (não há $x\in\mathbb N$ com $3+x=0$). $(\mathbb Z,\cdot)$: o neutro é $1$, mas $2$ não tem inverso inteiro (não existe inteiro $x$ com $2x=1$). Sempre que um axioma falha, a estrutura não é um grupo.`,
+      ),
+      learn(
+        'gr-definicao-1-l14',
+        'Unidades módulo n',
+        r`Em $\mathbb Z_n$ com **multiplicação** módulo $n$, nem todo elemento tem inverso. Um número $k$ tem inverso exatamente quando $\gcd(k,n)=1$, onde $\gcd$ (máximo divisor comum) é o maior número que divide os dois. Ex.: $\gcd(4,9)=1$, mas $\gcd(6,9)=3$. O conjunto dos $k$ com $\gcd(k,n)=1$, com a multiplicação módulo $n$, é um grupo, escrito $(\mathbb Z_n)^\times$ (as **unidades** de $\mathbb Z_n$).`,
+      ),
+      learn(
+        'gr-definicao-1-l15',
+        'Duas consequências imediatas',
+        r`(1) O neutro é **único**: se $e$ e $e'$ servem, então $e=ee'=e'$. Também o inverso de cada elemento é único. (2) **Sapatos e meias:** para desfazer “calçar a meia e depois o sapato” é preciso tirar primeiro o sapato. Em símbolos, $(ab)^{-1}=b^{-1}a^{-1}$ (desfaz-se na ordem inversa). A fórmula $a^{-1}b^{-1}$ só coincide com ela quando $ab=ba$.`,
         { math: [r`(ab)^{-1}=b^{-1}a^{-1}`] },
       ),
       choice('naming', {
@@ -58,7 +136,7 @@ export const grDefinicao: Unit = {
         id: 'gr-definicao-ex4',
         d: 3,
         concepts: ['identity-inverse'],
-        prompt: r`Em $(\mathbb Z_8,+)$, qual é o inverso (aditivo) de $3$?`,
+        prompt: r`No relógio de $\mathbb Z_8$ (soma módulo $8$), qual é o inverso aditivo de $3$, isto é, o $x$ com $3+x\equiv0\pmod8$?`,
         answer: { kind: 'number', value: 5 },
         placeholder: 'Um número de 0 a 7',
         explanation: r`Procura-se $x$ com $3+x\equiv0\pmod8$: $x=5$, pois $3+5=8$.`,

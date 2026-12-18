@@ -153,6 +153,13 @@ function answerCorrectly(ex: Exercise) {
   switch (ex.type) {
     case 'written':
     case 'mental':
+      if (ex.grid && ex.answer.kind === 'matrix') {
+        for (const v of ex.answer.value.flat()) {
+          const b = within(screen.getByLabelText('Números disponíveis')).getAllByRole('button').find((x) => x.textContent === String(v))!;
+          fireEvent.click(b);
+        }
+        break;
+      }
       fireEvent.change(screen.getByLabelText('Sua resposta'), { target: { value: describeCorrect(ex) } });
       break;
     case 'match': {

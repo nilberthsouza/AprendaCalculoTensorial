@@ -11,19 +11,39 @@ export const grProduto: Unit = {
     lesson('gr-produto-1', 'Montar grupos a partir de grupos', 'Produto direto e classificação.', [
       learn(
         'gr-produto-1-l1',
-        'Produto direto',
-        r`$G\times H=\{(g,h)\}$ com $(g,h)(g',h')=(gg',hh')$ é um grupo de ordem $|G|\,|H|$, neutro $(e,e)$. A ordem de $(g,h)$ é $\operatorname{mmc}(\operatorname{ord}g,\operatorname{ord}h)$. O produto de abelianos é abeliano.`,
-        { math: [r`\operatorname{ord}(g,h)=\operatorname{mmc}(\operatorname{ord}g,\operatorname{ord}h)`] },
+        'Pares ordenados e o produto de dois conjuntos',
+        r`Um **par ordenado** $(a,b)$ tem uma primeira e uma segunda coordenada, e $(1,2)\ne(2,1)$. O **produto** $A\times B$ é o conjunto de todos os pares $(a,b)$ com $a\in A$ e $b\in B$. Se $A$ tem $3$ elementos e $B$ tem $5$, então $A\times B$ tem $15$.`,
       ),
       learn(
         'gr-produto-1-l2',
-        'Quando é cíclico',
-        r`$\mathbb Z_m\times\mathbb Z_n$ é cíclico $\iff\gcd(m,n)=1$, e então $\cong\mathbb Z_{mn}$ (teorema chinês dos restos): $(1,1)$ tem ordem $\operatorname{mmc}(m,n)=mn$. Ex.: $\mathbb Z_2\times\mathbb Z_3\cong\mathbb Z_6$. Já $\mathbb Z_2\times\mathbb Z_2$ (**grupo de Klein**) não é cíclico: todo elemento tem ordem $\le2$.`,
+        'Produto direto de grupos',
+        r`Dados grupos $G$ e $H$, o **produto direto** $G\times H$ é o conjunto dos pares $(g,h)$ com a operação feita **coordenada a coordenada**: $(g,h)(g',h')=(gg',hh')$. O neutro é $(e,e)$ e $|G\times H|=|G|\,|H|$. Exemplo em $\mathbb Z_2\times\mathbb Z_3$: $(1,2)+(1,2)=(1+1,\,2+2)=(0,1)$, pois $2\equiv0$ em $\mathbb Z_2$ e $4\equiv1$ em $\mathbb Z_3$.`,
       ),
       learn(
         'gr-produto-1-l3',
+        'Ordem de um elemento do produto',
+        r`A ordem de $(g,h)$ é o menor número de passos em que **as duas** coordenadas voltam ao neutro ao mesmo tempo: o mmc das ordens, $\operatorname{ord}(g,h)=\operatorname{mmc}(\operatorname{ord}g,\operatorname{ord}h)$. Exemplo: em $\mathbb Z_4\times\mathbb Z_6$, $(1,1)$ tem ordem $\operatorname{mmc}(4,6)=12$.`,
+        { math: [r`\operatorname{ord}(g,h)=\operatorname{mmc}(\operatorname{ord}g,\operatorname{ord}h)`] },
+      ),
+      learn(
+        'gr-produto-1-l4',
+        'Quando o produto é cíclico',
+        r`$\mathbb Z_m\times\mathbb Z_n$ é cíclico quando $\gcd(m,n)=1$ (os números são **coprimos**), e então é isomorfo a $\mathbb Z_{mn}$: o elemento $(1,1)$ tem ordem $\operatorname{mmc}(m,n)=mn$, a ordem do grupo. Ex.: $\mathbb Z_2\times\mathbb Z_3\cong\mathbb Z_6$. Se $\gcd(m,n)>1$, nenhum elemento tem ordem $mn$, e o produto **não** é cíclico.`,
+      ),
+      learn(
+        'gr-produto-1-l5',
+        'O grupo de Klein',
+        r`O produto $\mathbb Z_2\times\mathbb Z_2=\{(0,0),(1,0),(0,1),(1,1)\}$ tem $4$ elementos, mas todo elemento satisfaz $x+x=(0,0)$: a ordem de cada um é no máximo $2$. Não existe um gerador de ordem $4$, logo ele **não é cíclico** e não é isomorfo a $\mathbb Z_4$. Chama-se **grupo de Klein**.`,
+      ),
+      learn(
+        'gr-produto-1-l6',
         'Classificação dos abelianos finitos',
-        r`Todo grupo abeliano finito é isomorfo a um produto de grupos cíclicos de ordem **potência de primo**, de forma única. O número de grupos abelianos de ordem $n=\prod p^{e_p}$ é $\prod p(e_p)$, onde $p(e)$ é o número de partições de $e$. Ordem $12=2^2\cdot3$: $p(2)\cdot p(1)=2\cdot1=2$ grupos, $\mathbb Z_4\times\mathbb Z_3\cong\mathbb Z_{12}$ e $\mathbb Z_2\times\mathbb Z_2\times\mathbb Z_3$.`,
+        r`**Teorema.** Todo grupo abeliano finito é isomorfo a um produto de grupos cíclicos cujas ordens são **potências de primos** (como $2,4,8,3,9,5\dots$), e essa decomposição é única. Exemplo de ordem $12=2^2\cdot3$: $\mathbb Z_4\times\mathbb Z_3\ (\cong\mathbb Z_{12})$ e $\mathbb Z_2\times\mathbb Z_2\times\mathbb Z_3$. Não há outros.`,
+      ),
+      learn(
+        'gr-produto-1-l7',
+        'Contando quantos existem',
+        r`Fatore a ordem em primos: $36=2^2\cdot3^2$. Para cada primo $p$ com expoente $e$, conte as **partições** de $e$, as formas de escrever $e$ como soma de inteiros positivos: $2=2$ ou $2=1+1$ (duas partições). Cada partição dá uma escolha ($\mathbb Z_{p^2}$ ou $\mathbb Z_p\times\mathbb Z_p$). O total é o produto dos números de partições de cada primo.`,
       ),
       choice('naming', {
         id: 'gr-produto-ex1',

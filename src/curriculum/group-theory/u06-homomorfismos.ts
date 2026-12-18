@@ -11,20 +11,50 @@ export const grHomomorfismos: Unit = {
     lesson('gr-homomorfismos-1', 'Funções que respeitam a operação', 'Homomorfismos, núcleo e isomorfismos.', [
       learn(
         'gr-homomorfismos-1-l1',
-        'Definição',
-        r`Um **homomorfismo** $\varphi:G\to H$ satisfaz $\varphi(ab)=\varphi(a)\varphi(b)$. Daí $\varphi(e)=e$ e $\varphi(a^{-1})=\varphi(a)^{-1}$. Exemplos: $x\mapsto e^x$ de $(\mathbb R,+)$ em $(\mathbb R_{>0},\cdot)$; $n\mapsto n\bmod m$ de $\mathbb Z$ em $\mathbb Z_m$; $\det:GL_n(\mathbb R)\to\mathbb R^\times$; $\operatorname{sgn}:S_n\to\{\pm1\}$.`,
-        { math: [r`\varphi(ab)=\varphi(a)\varphi(b)`] },
+        'Funções entre grupos',
+        r`Uma **função** $\varphi:G\to H$ é uma regra que leva cada elemento de $G$ a um elemento de $H$. Exemplo: $\varphi:\mathbb Z\to\mathbb Z_5$, $\varphi(n)=n\bmod5$ (o resto na divisão por $5$): $\varphi(13)=3$, $\varphi(10)=0$. Queremos funções que **respeitem a operação** dos grupos.`,
       ),
       learn(
         'gr-homomorfismos-1-l2',
-        'Núcleo e imagem',
-        r`O **núcleo** $\ker\varphi=\{g:\varphi(g)=e\}$ é subgrupo de $G$; a **imagem** $\operatorname{im}\varphi$ é subgrupo de $H$. $\varphi$ é **injetivo** $\iff\ker\varphi=\{e\}$. Um **isomorfismo** é um homomorfismo bijetivo: $G\cong H$ significa que são o mesmo grupo com “nomes” diferentes.`,
-        { math: [r`\varphi\ \text{injetivo}\iff\ker\varphi=\{e\}`] },
+        'Respeitar a operação: a ideia',
+        r`“Respeitar” significa: somar antes ou depois de aplicar a função dá o mesmo resultado. Com $\varphi(n)=n\bmod5$: somando antes, $7+8=15$ e $\varphi(15)=0$; aplicando antes, $\varphi(7)+\varphi(8)=2+3=5\equiv0$. Mesmo resultado. Já $f(x)=x+1$ **não** respeita: $f(2+3)=6$, mas $f(2)+f(3)=3+4=7$.`,
       ),
       learn(
         'gr-homomorfismos-1-l3',
-        'Como distinguir grupos',
-        r`Isomorfismos preservam ordem, abeliano ou não, ordens de elementos. Por isso $\mathbb Z_4\not\cong\mathbb Z_2\times\mathbb Z_2$ (o primeiro tem elemento de ordem $4$) e $S_3\not\cong\mathbb Z_6$ ($S_3$ não é abeliano), apesar de terem a mesma quantidade de elementos.`,
+        'Homomorfismo: a definição',
+        r`$\varphi:G\to H$ é um **homomorfismo** se $\varphi(ab)=\varphi(a)\varphi(b)$ para todos $a,b\in G$. Atenção: o produto $ab$ do lado esquerdo é feito em $G$ e o produto $\varphi(a)\varphi(b)$ do lado direito, em $H$. Consequências: $\varphi(e)=e$ (o neutro vai no neutro) e $\varphi(a^{-1})=\varphi(a)^{-1}$.`,
+        { math: [r`\varphi(ab)=\varphi(a)\varphi(b)`] },
+      ),
+      learn(
+        'gr-homomorfismos-1-l4',
+        'Exemplos importantes',
+        r`$n\mapsto n\bmod m$, de $\mathbb Z$ em $\mathbb Z_m$. $x\mapsto e^x$, de $(\mathbb R,+)$ em $(\mathbb R_{>0},\cdot)$, porque $e^{a+b}=e^a e^b$. O determinante $\det$, das matrizes invertíveis em $\mathbb R^\times$, porque $\det(AB)=\det A\det B$. O sinal $\operatorname{sgn}$ das permutações em $\{+1,-1\}$.`,
+      ),
+      learn(
+        'gr-homomorfismos-1-l5',
+        'Núcleo',
+        r`O **núcleo** de $\varphi$ é o conjunto dos elementos de $G$ que vão no neutro de $H$: $\ker\varphi=\{g\in G:\varphi(g)=e\}$. Ele é um subgrupo de $G$. Exemplo: para $n\mapsto n\bmod6$, o núcleo é $6\mathbb Z$ (os múltiplos de $6$ têm resto $0$).`,
+      ),
+      learn(
+        'gr-homomorfismos-1-l6',
+        'Imagem',
+        r`A **imagem** de $\varphi$ é o conjunto dos valores que ela assume: $\operatorname{im}\varphi=\{\varphi(g):g\in G\}$, um subgrupo de $H$. Exemplo: $\varphi:\mathbb Z_{12}\to\mathbb Z_{12}$, $\varphi(x)=3x$. Os valores são $0,3,6,9$ (e repetem): $\operatorname{im}\varphi=\{0,3,6,9\}$. O núcleo é $\{0,4,8\}$, pois $3\cdot4=12\equiv0$.`,
+      ),
+      learn(
+        'gr-homomorfismos-1-l7',
+        'Injetividade e núcleo',
+        r`Uma função é **injetiva** se elementos diferentes vão em valores diferentes. Para homomorfismos há um teste simples: $\varphi$ é injetivo se e somente se $\ker\varphi=\{e\}$. Intuição: se dois elementos $a\ne b$ têm a mesma imagem, então $ab^{-1}\ne e$ vai no neutro, e o núcleo é maior que $\{e\}$.`,
+        { math: [r`\varphi\ \text{injetivo}\iff\ker\varphi=\{e\}`] },
+      ),
+      learn(
+        'gr-homomorfismos-1-l8',
+        'Isomorfismo: “o mesmo grupo”',
+        r`Um **isomorfismo** é um homomorfismo **bijetivo** (injetivo e que atinge todo elemento do destino). Escrevemos $G\cong H$ e dizemos que os grupos são **isomorfos**: são o mesmo grupo com “nomes” diferentes para os elementos. Exemplo: $x\mapsto e^x$ é um isomorfismo $(\mathbb R,+)\to(\mathbb R_{>0},\cdot)$.`,
+      ),
+      learn(
+        'gr-homomorfismos-1-l9',
+        'Como mostrar que dois grupos não são isomorfos',
+        r`Isomorfismos preservam tudo o que é estrutura: a ordem do grupo, se é abeliano ou não, as ordens dos elementos. Então $\mathbb Z_4\not\cong\mathbb Z_2\times\mathbb Z_2$ (o primeiro tem elemento de ordem $4$, o segundo não) e $S_3\not\cong\mathbb Z_6$ ($S_3$ não é abeliano), embora tenham quantidades iguais de elementos.`,
       ),
       choice('naming', {
         id: 'gr-homomorfismos-ex1',

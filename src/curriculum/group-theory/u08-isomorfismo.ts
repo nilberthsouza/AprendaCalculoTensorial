@@ -11,19 +11,29 @@ export const grIsomorfismo: Unit = {
     lesson('gr-isomorfismo-1', 'Quociente = imagem', 'O primeiro teorema do isomorfismo.', [
       learn(
         'gr-isomorfismo-1-l1',
-        'Enunciado',
-        r`**Primeiro teorema do isomorfismo:** se $\varphi:G\to H$ é homomorfismo, então $G/\ker\varphi\cong\operatorname{im}\varphi$, pelo isomorfismo $g\ker\varphi\mapsto\varphi(g)$. Em palavras: o quociente pelo núcleo “esquece” exatamente o que $\varphi$ esquece.`,
-        { math: [r`G/\ker\varphi\;\cong\;\operatorname{im}\varphi`] },
+        'Revisão em três frases',
+        r`Dado um homomorfismo $\varphi:G\to H$: o **núcleo** $\ker\varphi$ é o que $\varphi$ manda ao neutro (e é normal); a **imagem** $\operatorname{im}\varphi$ é o que $\varphi$ atinge; e o **quociente** $G/\ker\varphi$ é o grupo obtido “colando” o núcleo em um ponto. Este nível relaciona as três coisas.`,
       ),
       learn(
         'gr-isomorfismo-1-l2',
-        'Para contar e identificar',
-        r`Para $G$ finito, $|\operatorname{im}\varphi|=|G|/|\ker\varphi|$. Aplicações: $\mathbb Z\to\mathbb Z_n$ dá $\mathbb Z/n\mathbb Z\cong\mathbb Z_n$; $\det$ dá $GL_n/SL_n\cong\mathbb R^\times$; $\operatorname{sgn}$ dá $S_n/A_n\cong\{\pm1\}$; $t\mapsto e^{2\pi it}$ dá $\mathbb R/\mathbb Z\cong S^1$.`,
+        'O primeiro teorema do isomorfismo',
+        r`**Teorema.** $G/\ker\varphi\cong\operatorname{im}\varphi$, pelo isomorfismo $g\ker\varphi\mapsto\varphi(g)$. Em palavras: depois de colar tudo o que $\varphi$ já considera igual (o núcleo), o que sobra é exatamente a imagem. Exemplo: $\mathbb Z\to\mathbb Z_n$ tem núcleo $n\mathbb Z$ e imagem $\mathbb Z_n$, logo $\mathbb Z/n\mathbb Z\cong\mathbb Z_n$.`,
+        { math: [r`G/\ker\varphi\;\cong\;\operatorname{im}\varphi`] },
       ),
       learn(
         'gr-isomorfismo-1-l3',
-        'Por que funciona',
-        r`A função $\bar\varphi(g\ker\varphi)=\varphi(g)$ está **bem definida** (classes iguais têm a mesma imagem), é homomorfismo, é **injetiva** (núcleo trivial no quociente) e é **sobrejetiva** sobre a imagem.`,
+        'Para contar elementos',
+        r`Se $G$ é finito, o teorema dá $|\operatorname{im}\varphi|=|G|/|\ker\varphi|$. Ex.: $\varphi(x)=3x$ em $\mathbb Z_{12}$ tem núcleo $\{0,4,8\}$ (ordem $3$), então a imagem tem $12/3=4$ elementos, e é cíclica: $\cong\mathbb Z_4$. Outro: um homomorfismo sobrejetivo de um grupo de ordem $12$ sobre um de ordem $4$ tem núcleo de ordem $12/4=3$.`,
+      ),
+      learn(
+        'gr-isomorfismo-1-l4',
+        'Exemplos clássicos',
+        r`$\det:GL_n(\mathbb R)\to\mathbb R^\times$ é sobrejetivo com núcleo $SL_n(\mathbb R)$, então $GL_n/SL_n\cong\mathbb R^\times$. O sinal $S_n\to\{\pm1\}$ tem núcleo $A_n$, então $S_n/A_n\cong\mathbb Z_2$ e $|A_n|=n!/2$. A função $t\mapsto e^{2\pi it}$ leva $\mathbb R$ ao círculo unitário e tem núcleo $\mathbb Z$, então $\mathbb R/\mathbb Z\cong S^1$.`,
+      ),
+      learn(
+        'gr-isomorfismo-1-l5',
+        'Por que o teorema vale',
+        r`Defina $\bar\varphi(g\ker\varphi)=\varphi(g)$. (1) Está **bem definida**: se $g'=gk$ com $k$ no núcleo, $\varphi(g')=\varphi(g)\varphi(k)=\varphi(g)$. (2) É homomorfismo, herdando isso de $\varphi$. (3) É **injetiva**: se $\varphi(g)=e$, então $g\in\ker\varphi$, que é a classe neutra. (4) É sobrejetiva sobre $\operatorname{im}\varphi$ por definição.`,
       ),
       choice('naming', {
         id: 'gr-isomorfismo-ex1',

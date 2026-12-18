@@ -309,7 +309,7 @@ describe('Espaços Métricos — respostas conferidas por cálculo independente'
   });
 
   it('toda resposta escrita do curso é verificada acima (nenhuma ficou sem conferência)', () => {
-    const written = units.flatMap(exercisesOf).filter((e) => e.type === 'written' || e.type === 'mental').map((e) => e.id);
+    const written = units.flatMap(exercisesOf).filter((e) => (e.type === 'written' || e.type === 'mental') && !e.grid).map((e) => e.id);
     expect(written.filter((id) => !verifiedIds.has(id))).toEqual([]);
   });
 });

@@ -11,20 +11,40 @@ export const grQuociente: Unit = {
     lesson('gr-quociente-1', 'Dividir um grupo por um subgrupo', 'Normalidade e quocientes.', [
       learn(
         'gr-quociente-1-l1',
-        'Subgrupo normal',
-        r`$N\le G$ é **normal** ($N\lhd G$) se $gNg^{-1}=N$ para todo $g\in G$, isto é, $gN=Ng$: classes à esquerda e à direita coincidem. Em grupos **abelianos** todo subgrupo é normal. Todo **núcleo** de homomorfismo é normal: se $k\in\ker\varphi$, $\varphi(gkg^{-1})=\varphi(g)\,e\,\varphi(g)^{-1}=e$. Todo subgrupo de índice $2$ é normal; em particular $A_n\lhd S_n$.`,
-        { math: [r`N\lhd G\iff gNg^{-1}=N\ \ \forall g\in G`] },
+        'A ideia: colar elementos',
+        r`No relógio, os inteiros $\dots,-12,0,12,24,\dots$ são todos “a hora $0$”. Estamos **colando** em um só ponto todos os elementos que diferem por um múltiplo de $12$. Isso transforma $\mathbb Z$ em $\mathbb Z_{12}$. Em teoria de grupos, colar os elementos de um subgrupo $N$ em um só ponto gera o **grupo quociente** $G/N$. Mas isso só funciona bem quando $N$ é especial.`,
       ),
       learn(
         'gr-quociente-1-l2',
-        'O grupo quociente',
-        r`Se $N\lhd G$, o conjunto $G/N$ das classes $aN$ é um grupo com $(aN)(bN)=abN$ (bem definido porque $N$ é normal). Sua ordem é $|G|/|N|$. Exemplos: $\mathbb Z/n\mathbb Z=\mathbb Z_n$; $S_3/A_3\cong\mathbb Z_2$; $GL_n(\mathbb R)/SL_n(\mathbb R)\cong\mathbb R^\times$.`,
-        { math: [r`(aN)(bN)=abN,\qquad|G/N|=|G|/|N|`] },
+        'Conjugação',
+        r`Para $g\in G$ e $n\in N$, o elemento $gng^{-1}$ é o **conjugado** de $n$ por $g$: “desfaz $g$, aplica $n$, refaz $g$” (lido da direita para a esquerda). Em um grupo **abeliano**, $gng^{-1}=ngg^{-1}=n$: conjugar não muda nada. Em grupos não abelianos, conjugar pode levar $n$ para outro elemento.`,
       ),
       learn(
         'gr-quociente-1-l3',
-        'Nem todo subgrupo é normal',
-        r`Em $S_3$, $H=\langle(1\ 2)\rangle=\{e,(1\ 2)\}$ **não** é normal: conjugando por $(1\ 3)$ obtém-se $(3\ 2)\notin H$. A condição de normalidade é exatamente o que faz a multiplicação de classes funcionar.`,
+        'Subgrupo normal',
+        r`$N\le G$ é **normal** (escreve-se $N\lhd G$) se conjugar elementos de $N$ por qualquer $g\in G$ sempre dá elementos de $N$, ou seja, $gNg^{-1}=N$. Equivalentemente, $gN=Ng$: as classes à esquerda e à direita coincidem. Exemplos: todo subgrupo de um grupo **abeliano** é normal; todo subgrupo de índice $2$ é normal; $\{e\}$ e $G$ são sempre normais.`,
+        { math: [r`N\lhd G\iff gNg^{-1}=N\ \ \forall g\in G`] },
+      ),
+      learn(
+        'gr-quociente-1-l4',
+        'Núcleos são normais',
+        r`Se $\varphi:G\to H$ é homomorfismo e $k\in\ker\varphi$, então $\varphi(gkg^{-1})=\varphi(g)\,e\,\varphi(g)^{-1}=e$. Logo $gkg^{-1}\in\ker\varphi$: **todo núcleo é subgrupo normal**. Isso explica, por exemplo, por que $A_n$ (núcleo do sinal) é normal em $S_n$.`,
+      ),
+      learn(
+        'gr-quociente-1-l5',
+        'O grupo quociente',
+        r`Se $N\lhd G$, o conjunto $G/N$ cujos elementos são as **classes** $aN$ é um grupo com a operação $(aN)(bN)=abN$ (multiplicam-se os representantes). É a normalidade que garante que o resultado não depende do representante escolhido. Neutro: $N$. Exemplo: em $\mathbb Z_6/\langle3\rangle$ as classes são $\{0,3\}$, $\{1,4\}$, $\{2,5\}$, e somar classes é somar representantes.`,
+        { math: [r`(aN)(bN)=abN`] },
+      ),
+      learn(
+        'gr-quociente-1-l6',
+        'Quantos elementos tem G/N',
+        r`Como as classes particionam $G$ em blocos de tamanho $|N|$, $|G/N|=|G|/|N|$ (é o índice). Ex.: $|S_3/A_3|=6/3=2$; $|\mathbb Z_{12}/\langle4\rangle|=12/3=4$. Casos conhecidos: $\mathbb Z/n\mathbb Z=\mathbb Z_n$; $S_n/A_n$ tem $2$ elementos; $GL_n(\mathbb R)/SL_n(\mathbb R)$ “é” $\mathbb R^\times$ (a classe de uma matriz é dada pelo seu determinante).`,
+      ),
+      learn(
+        'gr-quociente-1-l7',
+        'Um subgrupo que não é normal',
+        r`Em $S_3$, $H=\{e,(1\ 2)\}$ **não** é normal. Conjugando $(1\ 2)$ por $g=(1\ 3)$ obtemos $(3\ 2)$, que não está em $H$. Nesse caso as classes à esquerda e à direita diferem, e a multiplicação de classes deixa de estar bem definida. Por isso só formamos quocientes por subgrupos normais.`,
       ),
       choice('naming', {
         id: 'gr-quociente-ex1',

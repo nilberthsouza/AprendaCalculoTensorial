@@ -181,3 +181,16 @@ Leitura de enunciados, alternativas, respostas, explicações e textos das 13 un
 - Sem ementa fornecida pelo usuário: assumi 10 níveis introdutórios (definição, subgrupos, cíclicos, permutações, Lagrange, homomorfismos, quociente, teorema do isomorfismo, ações/Burnside, produto direto/abelianos finitos), ids `gr-*`.
 - `src/math/groups.ts` + `CyclicClock` (relógio de ℤₙ). `tests/group-theory.test.tsx`: estrutura, independência, tema, e conferência independente de todas as respostas numéricas e de fatos citados (A₄ sem subgrupo de ordem 6, ⟨(1 2)⟩ não normal em S₃, Burnside = 6…).
 - Verificação: tsc limpo; 529 testes (16 arquivos); build + `check-export` OK (75 lições). Revisão matemática humana pendente.
+
+## 2026-12-18 — Group Theory: cards introdutórios diluídos
+- Feedback: os primeiros cards assumiam notação (mod, ℤ, ∈, mdc…). Níveis 1–4 reescritos em cards curtos: u01 passou de 3 para 18 cards (conjuntos, símbolos lógicos, operação, “mod”, ℤₙ, uma regra por card, inverso aditivo no relógio, outros inversos, leitura da notação); u02 (6 cards), u03 (7, com mdc/φ explicados) e u04 (6, com permutação/fatorial/mmc).
+- `CyclicClock` ganhou o modo `inverseOf` (a e n−a espelhados). Exercício do inverso em ℤ₈ reformulado (“o x com 3+x≡0 (mod 8)”) e posto depois dos cards.
+- Níveis 5–10 receberam o mesmo tratamento (u05: 8 cards, u06: 9, u07: 7, u08: 5, u09: 8, u10: 7).
+- Verificação: tsc limpo, 530 testes.
+
+## 2026-12-18 — Exercícios de montar e arrastar (3 cursos, 75 lições)
+- Pedido: atividades “estilo Duolingo” (arrastar para montar frase/matriz, associar colunas, reconhecer) em todos os cursos e níveis.
+- Já existiam ordenação e associação, só por toque. Novo: **arrastar de verdade** (HTML5 drag-and-drop, com toque como alternativa) em ordenação, associação e grade; **peças distratoras** em `ordering` (`distractors`) = “montar a fórmula”; **grade de matriz** em `written` (`grid.tokens`) = “montar a matriz”, avaliada pelo mesmo motor de matrizes digitadas. Continuam os 10 formatos A–J (são variantes de `ordering` e `written`).
+- Conteúdo: `src/curriculum/interactive/` acrescenta 2–3 exercícios ao fim de cada uma das 75 lições (ids `…-ex31…ex34`), sem mexer nos arquivos das unidades. Conceitos herdados da própria lição, preferindo um que já tenha o formato, para não elevar o critério de domínio de conceitos compartilhados.
+- Convenções do curso respeitadas (F = colunas da nova base; ∂ₖeⱼ = Γⁱⱼₖeᵢ). Fórmulas montadas evitam ambiguidade de fatores comutativos (peças agrupadas).
+- Verificação: tsc limpo; 605 testes (18 arquivos), incluindo conferência independente de todas as matrizes (`tests/interactive-content.test.tsx`) e interação por toque/arraste (`tests/interactive.test.tsx`); build + `check-export` OK (75 lições). Conferido no navegador: ordenação com distratores e grade 2×2. Não testado: arraste em tela de toque real (iOS/Android), leitor de tela.

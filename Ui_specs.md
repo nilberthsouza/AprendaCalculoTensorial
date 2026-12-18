@@ -104,3 +104,9 @@ Novas visualizações: criar o componente, registrá-lo em `registry.tsx` e refe
 
 ### Group Theory Academy
 Terceira marca no topo (triângulo com seta de rotação), tema fúcsia `html[data-course='group']`; verde segue reservado a acertos. Visualização `CyclicClock` (relógio de ℤₙ, controles de n e do salto g, leitura da ordem n/mdc(n,g)).
+
+### Montar e arrastar
+- **Montar a fórmula** (`ordering` com `distractors`): banco de peças (corretas + erradas) e casas numeradas; arrastar para a casa, ou tocar (vai para a próxima casa livre). Tocar numa peça colocada devolve-a; soltar no banco também.
+- **Montar a matriz** (`written` com `grid`): grade com colchetes e banco de números; mesmo comportamento. O envio só habilita com todas as casas preenchidas.
+- **Associar**: arrastar um item da esquerda até o da direita, ou tocar um e depois o outro.
+- Alvo ao arrastar recebe contorno na cor do curso (`.drop-over`). Rótulos: “Montar a fórmula” / “Montar a matriz”.

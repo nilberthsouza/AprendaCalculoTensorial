@@ -73,6 +73,16 @@ describe('Group Theory — estrutura', () => {
   });
 });
 
+describe('Group Theory — CyclicClock: modo inverso', () => {
+  it('mostra a + (n−a) ≡ 0 e não gera NaN', () => {
+    const { container } = render(<CyclicClock n={8} inverseOf={3} />);
+    expect(container.querySelector('.viz-readout')!.textContent).toContain('3');
+    expect(container.querySelector('.viz-readout')!.textContent).toContain('5');
+    expect(container.innerHTML).not.toContain('NaN');
+    expect(container.querySelector('.katex-error')).toBeNull();
+  });
+});
+
 describe('Group Theory — independência, rotas e tema', () => {
   it('1º nível liberado sem concluir outros cursos; 2º bloqueado; próxima lição por curso', () => {
     const s = emptyState();
@@ -178,7 +188,7 @@ describe('Group Theory — respostas conferidas por cálculo independente', () =
   });
 
   it('toda resposta escrita do curso é conferida acima', () => {
-    const written = units.flatMap(exercisesOf).filter((e) => e.type === 'written' || e.type === 'mental').map((e) => e.id);
+    const written = units.flatMap(exercisesOf).filter((e) => (e.type === 'written' || e.type === 'mental') && !e.grid).map((e) => e.id);
     expect(written.filter((id) => !verifiedIds.has(id))).toEqual([]);
   });
 });

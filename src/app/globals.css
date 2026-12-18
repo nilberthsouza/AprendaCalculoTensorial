@@ -358,3 +358,13 @@ html[data-course='group'] .chip-on { border-color: var(--accent); background: co
   .unit-table li { grid-template-columns: 1fr auto; }
   .unit-table li .pbar { grid-column: 1 / -1; }
 }
+
+/* Arrastar e montar (frase / matriz) */
+.order-chip[draggable='true'], .match-item[draggable='true'] { cursor: grab; }
+.order-chip[draggable='true']:active, .match-item[draggable='true']:active { cursor: grabbing; }
+.drop-over { outline: 3px solid var(--accent, var(--blue)); outline-offset: 2px; background: color-mix(in srgb, var(--accent, var(--blue)) 12%, transparent); }
+.matrix-grid { display: grid; gap: 0.45rem; margin: 0.4rem auto 1rem; width: max-content; padding: 0.4rem 0.8rem; border-left: 3px solid var(--text); border-right: 3px solid var(--text); border-radius: 10px; }
+.matrix-cell { min-height: 48px; border-radius: 12px; border: 2px dashed var(--border); display: flex; align-items: center; justify-content: center; padding: 0.15rem; }
+.order-chip.token { font-family: var(--font-mono, monospace); font-weight: 800; text-align: center; min-width: 3rem; width: auto; }
+.matrix-cell .order-chip-placed { width: 100%; }
+.grid-answer .order-bank { justify-content: center; }

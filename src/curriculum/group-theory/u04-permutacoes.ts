@@ -11,19 +11,34 @@ export const grPermutacoes: Unit = {
     lesson('gr-permutacoes-1', 'Embaralhar objetos', 'Sₙ, ciclos, ordem e sinal.', [
       learn(
         'gr-permutacoes-1-l1',
-        'O grupo simétrico',
-        r`$S_n$ é o grupo das bijeções de $\{1,\dots,n\}$ com a **composição**, e tem $n!$ elementos. **Convenção do curso:** $(\sigma\tau)(x)=\sigma(\tau(x))$ — aplica-se primeiro $\tau$ (da direita para a esquerda). Para $n\ge3$, $S_n$ **não é abeliano**.`,
-        { math: [r`|S_n|=n!,\qquad(\sigma\tau)(x)=\sigma(\tau(x))`] },
+        'O que é uma permutação',
+        r`Uma **permutação** de $\{1,2,3\}$ é uma forma de reorganizar esses três itens, sem repetir nem perder nenhum. Por exemplo, “o $1$ vai para $2$, o $2$ vai para $3$, o $3$ vai para $1$”. Matematicamente, é uma função bijetiva (cada item de chegada é atingido exatamente uma vez). O conjunto das permutações de $\{1,\dots,n\}$ é o **grupo simétrico** $S_n$.`,
       ),
       learn(
         'gr-permutacoes-1-l2',
-        'Notação de ciclos',
-        r`$(1\ 3\ 2)$ significa $1\mapsto3\mapsto2\mapsto1$. Toda permutação é um produto de **ciclos disjuntos**, que comutam entre si. Um ciclo de comprimento $2$ é uma **transposição**. A **ordem** de uma permutação é o mmc dos comprimentos de seus ciclos: $(1\ 2\ 3)(4\ 5)$ tem ordem $\operatorname{mmc}(3,2)=6$.`,
+        'Quantas permutações existem',
+        r`Há $n$ escolhas para onde vai o $1$, depois $n-1$ para o $2$, e assim por diante: $|S_n|=n!=n(n-1)\cdots2\cdot1$ (“$n$ fatorial”). Aqui $|S_n|$ é o número de elementos de $S_n$. Ex.: $3!=6$, $4!=24$. Isso bate com as $6$ simetrias do triângulo do nível anterior.`,
       ),
       learn(
         'gr-permutacoes-1-l3',
-        'Sinal',
-        r`Toda permutação é produto de transposições; a **paridade** do número delas não depende da escolha. É **par** se esse número é par (sinal $+1$) e **ímpar** caso contrário. Um ciclo de comprimento $k$ tem sinal $(-1)^{k-1}$. As pares formam o subgrupo alternado $A_n$, com $n!/2$ elementos.`,
+        'A operação: compor permutações',
+        r`A operação em $S_n$ é a **composição**: fazer uma permutação e depois outra. **Convenção do curso:** $(\sigma\tau)(x)=\sigma(\tau(x))$ — aplica-se primeiro $\tau$ (a da direita), depois $\sigma$. O neutro é a permutação que não muda nada, e o inverso de uma permutação é a que desfaz o rearranjo. Para $n\ge3$, a ordem importa: $S_n$ **não é abeliano**.`,
+        { math: [r`(\sigma\tau)(x)=\sigma(\tau(x))`] },
+      ),
+      learn(
+        'gr-permutacoes-1-l4',
+        'Notação de ciclos',
+        r`Em vez de listar onde cada número vai, escrevemos **ciclos**. $(1\ 3\ 2)$ significa $1\mapsto3\mapsto2\mapsto1$ (cada um vai para o seguinte, e o último volta ao primeiro). Números que não aparecem ficam parados. Toda permutação é um produto de **ciclos disjuntos** (sem números em comum), e ciclos disjuntos comutam entre si. Um ciclo de comprimento $2$, como $(1\ 2)$, é uma **transposição**: troca dois itens.`,
+      ),
+      learn(
+        'gr-permutacoes-1-l5',
+        'Ordem de uma permutação',
+        r`A ordem de um $k$-ciclo é $k$ (aplicá-lo $k$ vezes devolve tudo ao lugar). Para um produto de ciclos disjuntos, é o **mínimo múltiplo comum** (mmc) dos comprimentos, o menor número que é múltiplo de todos eles. Exemplo: $(1\ 2\ 3)(4\ 5)$ tem ciclos de comprimento $3$ e $2$, e $\operatorname{mmc}(3,2)=6$.`,
+      ),
+      learn(
+        'gr-permutacoes-1-l6',
+        'Permutações pares e ímpares',
+        r`Toda permutação é produto de transposições, e a **paridade** do número delas (par ou ímpar) não depende de como se decompõe. Chamamos a permutação de **par** (sinal $+1$) ou **ímpar** (sinal $-1$). Um ciclo de comprimento $k$ tem sinal $(-1)^{k-1}$: um $3$-ciclo é par, um $4$-ciclo é ímpar. As pares formam o subgrupo $A_n$, com $n!/2$ elementos.`,
         { math: [r`\operatorname{sgn}(k\text{-ciclo})=(-1)^{k-1}`] },
       ),
       choice('naming', {

@@ -132,3 +132,5 @@ Conteúdo em 2026-12-15/16, **ainda não publicado**; issues #64–#71 continuam
 | Visualização `MetricBalls` (bolas em d₁, d₂, d∞) | Validated | `tests/metric-spaces.test.tsx` |
 
 - **Group Theory Academy** (curso `group`, `/grupos/`): 10 níveis, 10 lições, 103 exercícios, visualização `CyclicClock`, tema fúcsia — Implemented/Validated (testes + exportação estática).
+
+- **Exercícios de montar e arrastar** (montar fórmula com peças distratoras, montar matriz numa grade, associar arrastando) em todas as 75 lições dos 3 cursos — Implemented/Validated (testes + exportação estática).

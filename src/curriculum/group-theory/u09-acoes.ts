@@ -11,21 +11,47 @@ export const grAcoes: Unit = {
     lesson('gr-acoes-1', 'Grupos que agem', 'Órbitas, estabilizadores e Burnside.', [
       learn(
         'gr-acoes-1-l1',
-        'Ação, órbita e estabilizador',
-        r`Uma **ação** de $G$ em $X$ é uma regra $g\cdot x$ com $e\cdot x=x$ e $(gh)\cdot x=g\cdot(h\cdot x)$. A **órbita** de $x$ é $\operatorname{Orb}(x)=\{g\cdot x:g\in G\}$ e o **estabilizador** é $\operatorname{Stab}(x)=\{g:g\cdot x=x\}$, um subgrupo de $G$. As órbitas **particionam** $X$. Exemplo: $S_n$ age em $\{1,\dots,n\}$; $D_4$ (simetrias do quadrado) age nos $4$ vértices.`,
-        { math: [r`\operatorname{Orb}(x)=\{g\cdot x\},\qquad\operatorname{Stab}(x)=\{g:g\cdot x=x\}`] },
+        'A ideia: um grupo que mexe em coisas',
+        r`Pegue um quadrado com os vértices numerados $1,2,3,4$. Rodá-lo $90^\circ$ leva o vértice $1$ para a posição do $2$, e assim por diante. Cada simetria do quadrado **mexe** nos vértices. Dizemos que o grupo das simetrias **age** no conjunto dos vértices. As **rotações** formam um grupo com $4$ elementos, $C_4$; com as reflexões, o grupo completo das simetrias do quadrado, $D_4$, tem $8$.`,
       ),
       learn(
         'gr-acoes-1-l2',
-        'Órbita–estabilizador',
-        r`Para $G$ finito: $|\operatorname{Orb}(x)|=\dfrac{|G|}{|\operatorname{Stab}(x)|}$, pois $g\operatorname{Stab}(x)\mapsto g\cdot x$ é uma bijeção entre classes laterais e a órbita. Em $D_4$ agindo nos vértices: $|\operatorname{Orb}|=4$, logo $|\operatorname{Stab}|=8/4=2$ (a identidade e a reflexão pela diagonal do vértice).`,
-        { math: [r`|\operatorname{Orb}(x)|=|G|/|\operatorname{Stab}(x)|`] },
+        'Ação de grupo: a definição',
+        r`Uma **ação** de $G$ em um conjunto $X$ associa a cada $g\in G$ e $x\in X$ um elemento $g\cdot x\in X$ (“$g$ agindo em $x$”) de modo que $e\cdot x=x$ (o neutro não mexe em nada) e $(gh)\cdot x=g\cdot(h\cdot x)$ (agir com $h$ e depois com $g$ equivale a agir com o produto $gh$). Exemplo: $S_n$ age em $\{1,\dots,n\}$ por $\sigma\cdot x=\sigma(x)$.`,
       ),
       learn(
         'gr-acoes-1-l3',
-        'Lema de Burnside',
-        r`O número de órbitas é a **média dos pontos fixos**: $\#\text{órbitas}=\dfrac1{|G|}\sum_{g\in G}|\operatorname{Fix}(g)|$. Exemplo: colorir os $4$ vértices de um quadrado com $2$ cores, a menos de rotação ($C_4$): fixos da identidade $2^4=16$, da rotação de $90^\circ$ e de $270^\circ$: $2$ cada, de $180^\circ$: $4$. Total $(16+2+4+2)/4=6$ colorações.`,
+        'Órbita',
+        r`A **órbita** de $x$ é o conjunto de todos os lugares aonde $x$ pode ser levado: $\operatorname{Orb}(x)=\{g\cdot x:g\in G\}$. Em $C_4$ agindo nos vértices, a órbita do vértice $1$ é $\{1,2,3,4\}$: as rotações o levam a todos os vértices. As órbitas **particionam** $X$: dois pontos ou têm a mesma órbita ou órbitas disjuntas.`,
+        { math: [r`\operatorname{Orb}(x)=\{g\cdot x:g\in G\}`] },
+      ),
+      learn(
+        'gr-acoes-1-l4',
+        'Estabilizador',
+        r`O **estabilizador** de $x$ é o conjunto dos elementos de $G$ que deixam $x$ parado: $\operatorname{Stab}(x)=\{g\in G:g\cdot x=x\}$. É um subgrupo de $G$. Em $C_4$, só a identidade deixa o vértice $1$ parado, então o estabilizador é $\{e\}$. Em $D_4$, a reflexão pela diagonal que passa pelo vértice $1$ também o fixa: o estabilizador tem $2$ elementos.`,
+        { math: [r`\operatorname{Stab}(x)=\{g\in G:g\cdot x=x\}`] },
+      ),
+      learn(
+        'gr-acoes-1-l5',
+        'Órbita e estabilizador se relacionam',
+        r`Quanto maior o estabilizador, menor a órbita. A fórmula exata é $|\operatorname{Orb}(x)|=\dfrac{|G|}{|\operatorname{Stab}(x)|}$. Verifique em $D_4$: $|G|=8$, estabilizador de $2$ elementos, órbita de $8/2=4$ vértices. A razão: cada ponto da órbita corresponde a **uma classe lateral** do estabilizador, e Lagrange conta as classes.`,
+        { math: [r`|\operatorname{Orb}(x)|=|G|/|\operatorname{Stab}(x)|`] },
+      ),
+      learn(
+        'gr-acoes-1-l6',
+        'Pontos fixos',
+        r`Para $g\in G$, o conjunto de **pontos fixos** de $g$ é $\operatorname{Fix}(g)=\{x\in X:g\cdot x=x\}$. Exemplo: em $C_4$ agindo nos $4$ vértices, a identidade fixa todos ($4$ pontos) e uma rotação de $90^\circ$ não fixa nenhum. Veja a diferença: o estabilizador olha **um ponto** e pergunta quais $g$ o fixam; $\operatorname{Fix}$ olha **um elemento g** e pergunta quais pontos ele fixa.`,
+      ),
+      learn(
+        'gr-acoes-1-l7',
+        'Lema de Burnside (contar órbitas)',
+        r`O número de órbitas de uma ação é a **média dos pontos fixos**: $\dfrac1{|G|}\sum_{g\in G}|\operatorname{Fix}(g)|$. O símbolo $\sum$ significa “somar sobre todos os $g$”. É a ferramenta para contar objetos “a menos de simetria”, como colorações que só diferem por uma rotação.`,
         { math: [r`\#\text{órbitas}=\dfrac1{|G|}\sum_{g\in G}|\operatorname{Fix}(g)|`] },
+      ),
+      learn(
+        'gr-acoes-1-l8',
+        'Exemplo: colorir um quadrado',
+        r`Quantas colorações dos $4$ vértices de um quadrado com $2$ cores existem, se girar o quadrado não conta como diferente? Há $2^4=16$ colorações no total. Para cada rotação, conte as que ela **não muda**: identidade, $16$; $90^\circ$ e $270^\circ$, só as com os $4$ vértices da mesma cor, $2$ cada; $180^\circ$, as com vértices opostos iguais, $2\cdot2=4$. Média: $(16+2+4+2)/4=6$.`,
       ),
       choice('naming', {
         id: 'gr-acoes-ex1',

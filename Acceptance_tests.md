@@ -136,3 +136,7 @@ Critérios detalhados em cada issue do GitHub (seção “Critérios de aceitaç
 - AC-GR-02: 1ª unidade liberada sem concluir outros cursos; rota `/grupos/` e tema distintos.
 - AC-GR-03: toda resposta numérica escrita/mental é conferida por cálculo independente (`src/math/groups.ts`).
 - AC-GR-04: `CyclicClock` renderiza sem NaN/erro KaTeX; exportação contém `grupos/index.html` e lições `gr-*`.
+
+- AC-MT-01: montar fórmula com distratores: só habilita Verificar com todas as casas preenchidas; usar distrator erra (toque e arraste).
+- AC-MT-02: montar matriz: toque e arraste preenchem a grade; tocar numa casa devolve o número; avaliação idêntica à matriz digitada.
+- AC-MT-03: toda lição dos 3 cursos tem ≥ 1 exercício de montar (fórmula ou matriz); cada curso tem as três interações; toda matriz montada é conferida por cálculo independente.

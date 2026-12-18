@@ -47,7 +47,7 @@ export function ExerciseView({ exercise, onSubmit, onContinue, retryNote, isLast
   return (
     <section className="exercise" aria-labelledby={`ex-${exercise.id}-t`}>
       <p className="exercise-kind" id={`ex-${exercise.id}-t`}>
-        {EXERCISE_TYPE_LABEL[exercise.type]} · nível {exercise.difficulty}
+        {kindLabel(exercise)} · nível {exercise.difficulty}
       </p>
       <h2 className="exercise-prompt">
         <RichText text={exercise.prompt} />
@@ -107,6 +107,13 @@ export function ExerciseView({ exercise, onSubmit, onContinue, retryNote, isLast
   );
 }
 
+/** Rótulo do formato; as variações de montar (fórmula/matriz) mantêm o formato original por baixo. */
+function kindLabel(ex: Exercise): string {
+  if (ex.type === 'ordering' && ex.distractors?.length) return 'Montar a fórmula';
+  if ((ex.type === 'written' || ex.type === 'mental') && ex.grid) return 'Montar a matriz';
+  return EXERCISE_TYPE_LABEL[ex.type];
+}
+
 function isComplete(ex: Exercise, r: Response): boolean {
   switch (r.kind) {
     case 'choice':
@@ -136,6 +143,7 @@ function AnswerInput({
   switch (exercise.type) {
     case 'written':
     case 'mental':
+      if (exercise.grid && exercise.answer.kind === 'matrix') return <GridAnswer exercise={exercise} grid={exercise.grid} rows={exercise.answer.value.length} cols={exercise.answer.value[0]!.length} locked={locked} onChange={onChange} />;
       return <TextAnswer placeholder={exercise.placeholder} locked={locked} result={result} onChange={onChange} onEnter={onEnter} />;
     case 'match':
       return <MatchAnswer exercise={exercise} locked={locked} onChange={onChange} />;
@@ -238,6 +246,7 @@ function MatchAnswer({ exercise, locked, onChange }: { exercise: Extract<Exercis
   const [pairs, setPairs] = useState<Record<string, string>>({});
   const [activeLeft, setActiveLeft] = useState<string | null>(null);
   const colorOf = (left: string) => exercise.pairs.findIndex((p) => p.left === left) % 6;
+  const dragLeft = useRef<string | null>(null);
   const rightUsedBy = (right: string) => Object.entries(pairs).find(([, r]) => r === right)?.[0];
 
   const update = (next: Record<string, string>) => {
@@ -268,12 +277,12 @@ function MatchAnswer({ exercise, locked, onChange }: { exercise: Extract<Exercis
   };
   return (
     <div className="match">
-      <p className="match-help">Toque em um item da esquerda e depois no item correspondente da direita.</p>
+      <p className="match-help">Arraste um item da esquerda até o correspondente da direita, ou toque em um e depois no outro.</p>
       <div className="match-cols">
         <ul className="match-col" aria-label="Coluna esquerda">
           {exercise.pairs.map((p) => (
             <li key={p.left}>
-              <button type="button" disabled={locked} aria-pressed={activeLeft === p.left} className={`match-item ${activeLeft === p.left ? 'match-active' : ''} ${pairs[p.left] ? `match-paired pair-${colorOf(p.left)}` : ''}`} onClick={() => clickLeft(p.left)}>
+              <button type="button" disabled={locked} draggable={!locked} onDragStart={(e) => startDrag(e, () => (dragLeft.current = p.left))} aria-pressed={activeLeft === p.left} className={`match-item ${activeLeft === p.left ? 'match-active' : ''} ${pairs[p.left] ? `match-paired pair-${colorOf(p.left)}` : ''}`} onClick={() => clickLeft(p.left)}>
                 <RichText text={p.left} />
               </button>
             </li>
@@ -284,7 +293,21 @@ function MatchAnswer({ exercise, locked, onChange }: { exercise: Extract<Exercis
             const used = rightUsedBy(rt);
             return (
               <li key={rt}>
-                <button type="button" disabled={locked} className={`match-item ${used ? `match-paired pair-${colorOf(used)}` : ''}`} onClick={() => clickRight(rt)}>
+                <button
+                  type="button"
+                  disabled={locked}
+                  className={`match-item ${used ? `match-paired pair-${colorOf(used)}` : ''}`}
+                  onClick={() => clickRight(rt)}
+                  onDragOver={(e) => !locked && e.preventDefault()}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    const l = dragLeft.current;
+                    dragLeft.current = null;
+                    if (locked || !l || rightUsedBy(rt)) return;
+                    update({ ...pairs, [l]: rt });
+                    setActiveLeft(null);
+                  }}
+                >
                   <RichText text={rt} />
                 </button>
               </li>
@@ -296,23 +319,62 @@ function MatchAnswer({ exercise, locked, onChange }: { exercise: Extract<Exercis
   );
 }
 
+/** Inicia um arraste HTML5 (o `setData` é exigido pelo Firefox). */
+function startDrag(e: React.DragEvent, remember: () => void) {
+  e.dataTransfer?.setData('text/plain', 'x');
+  if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+  remember();
+}
+
+type Drag = { item: string; from: number | null };
+
 function OrderAnswer({ exercise, locked, onChange }: { exercise: Extract<Exercise, { type: 'ordering' }>; locked: boolean; onChange: (r: Response | null) => void }) {
-  const bank = useMemo(() => shuffleDifferent(exercise.items, exercise.id), [exercise]);
-  const [order, setOrder] = useState<string[]>([]);
-  const update = (o: string[]) => {
-    setOrder(o);
-    onChange({ kind: 'order', order: o });
+  const bank = useMemo(() => shuffleDifferent([...exercise.items, ...(exercise.distractors ?? [])], exercise.id), [exercise]);
+  const n = exercise.items.length;
+  const [slots, setSlots] = useState<(string | null)[]>(() => Array<string | null>(n).fill(null));
+  const drag = useRef<Drag | null>(null);
+  const [over, setOver] = useState<number | null>(null);
+  const emit = (next: (string | null)[]) => {
+    setSlots(next);
+    const filled = next.filter((x): x is string => x !== null);
+    onChange(filled.length === n ? { kind: 'order', order: filled } : null);
   };
-  const remaining = bank.filter((b) => !order.includes(b));
+  const place = (item: string, idx: number) => {
+    const next = slots.map((x) => (x === item ? null : x));
+    next[idx] = item;
+    emit(next);
+  };
+  const tapBank = (item: string) => {
+    const idx = slots.findIndex((x) => x === null);
+    if (idx >= 0) place(item, idx);
+  };
+  const giveBack = (idx: number) => emit(slots.map((x, k) => (k === idx ? null : x)));
+  const remaining = bank.filter((b) => !slots.includes(b));
   return (
     <div className="ordering">
-      <p className="match-help">Toque nos itens na ordem correta. Toque em um item colocado para devolvê-lo.</p>
+      <p className="match-help">Arraste as peças para as posições na ordem correta, ou toque nelas. Toque em uma peça colocada para devolvê-la.{exercise.distractors?.length ? ' Algumas peças sobram: não fazem parte da resposta.' : ''}</p>
       <ol className="order-slots" aria-label="Sua sequência">
-        {exercise.items.map((_, i) => (
-          <li key={i} className="order-slot">
-            {order[i] ? (
-              <button type="button" disabled={locked} className="order-chip order-chip-placed" onClick={() => update(order.filter((_, k) => k !== i))}>
-                <RichText text={order[i]!} />
+        {slots.map((cur, i) => (
+          <li
+            key={i}
+            className={`order-slot ${over === i ? 'drop-over' : ''}`}
+            onDragOver={(e) => {
+              if (locked) return;
+              e.preventDefault();
+              setOver(i);
+            }}
+            onDragLeave={() => setOver(null)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setOver(null);
+              const d = drag.current;
+              drag.current = null;
+              if (!locked && d) place(d.item, i);
+            }}
+          >
+            {cur ? (
+              <button type="button" disabled={locked} draggable={!locked} onDragStart={(e) => startDrag(e, () => (drag.current = { item: cur, from: i }))} className="order-chip order-chip-placed" onClick={() => giveBack(i)}>
+                <RichText text={cur} />
               </button>
             ) : (
               <span className="order-empty">{i + 1}</span>
@@ -320,10 +382,106 @@ function OrderAnswer({ exercise, locked, onChange }: { exercise: Extract<Exercis
           </li>
         ))}
       </ol>
-      <div className="order-bank" aria-label="Itens disponíveis">
+      <div
+        className="order-bank"
+        aria-label="Itens disponíveis"
+        onDragOver={(e) => !locked && e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault();
+          const d = drag.current;
+          drag.current = null;
+          if (!locked && d && d.from !== null) giveBack(d.from);
+        }}
+      >
         {remaining.map((it) => (
-          <button key={it} type="button" disabled={locked} className="order-chip" onClick={() => update([...order, it])}>
+          <button key={it} type="button" disabled={locked} draggable={!locked} onDragStart={(e) => startDrag(e, () => (drag.current = { item: it, from: null }))} className="order-chip" onClick={() => tapBank(it)}>
             <RichText text={it} />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** “Montar a matriz”: números do banco vão para as células da grade (arrastando ou tocando). */
+function GridAnswer({ exercise, grid, rows, cols, locked, onChange }: { exercise: Extract<Exercise, { type: 'written' | 'mental' }>; grid: { tokens: string[] }; rows: number; cols: number; locked: boolean; onChange: (r: Response | null) => void }) {
+  const total = rows * cols;
+  const order = useMemo(() => shuffleDifferent(grid.tokens.map((_, i) => i), exercise.id), [grid, exercise.id]);
+  const [cells, setCells] = useState<(number | null)[]>(() => Array<number | null>(total).fill(null));
+  const drag = useRef<{ tok: number; from: number | null } | null>(null);
+  const [over, setOver] = useState<number | null>(null);
+  const emit = (next: (number | null)[]) => {
+    setCells(next);
+    if (next.some((x) => x === null)) return onChange(null);
+    const text = Array.from({ length: rows }, (_, r) => next.slice(r * cols, (r + 1) * cols).map((t) => grid.tokens[t!]).join(' ')).join('; ');
+    onChange({ kind: 'text', text });
+  };
+  const place = (tok: number, idx: number) => {
+    const next = cells.map((x) => (x === tok ? null : x));
+    next[idx] = tok;
+    emit(next);
+  };
+  const giveBack = (idx: number) => emit(cells.map((x, k) => (k === idx ? null : x)));
+  const remaining = order.filter((t) => !cells.includes(t));
+  return (
+    <div className="grid-answer">
+      <p className="match-help">Arraste os números para a matriz, ou toque no número e ele vai para a próxima casa livre. Toque numa casa preenchida para devolver o número.</p>
+      <div className="matrix-grid" style={{ gridTemplateColumns: `repeat(${cols}, minmax(3.2rem, 4.2rem))` }} role="group" aria-label={`Matriz ${rows} por ${cols}`}>
+        {cells.map((tok, i) => (
+          <div
+            key={i}
+            className={`matrix-cell ${over === i ? 'drop-over' : ''}`}
+            onDragOver={(e) => {
+              if (locked) return;
+              e.preventDefault();
+              setOver(i);
+            }}
+            onDragLeave={() => setOver(null)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setOver(null);
+              const d = drag.current;
+              drag.current = null;
+              if (!locked && d) place(d.tok, i);
+            }}
+          >
+            {tok !== null ? (
+              <button type="button" disabled={locked} draggable={!locked} onDragStart={(e) => startDrag(e, () => (drag.current = { tok, from: i }))} className="order-chip order-chip-placed token" aria-label={`Linha ${Math.floor(i / cols) + 1}, coluna ${(i % cols) + 1}: ${grid.tokens[tok]}. Toque para remover`} onClick={() => giveBack(i)}>
+                {grid.tokens[tok]}
+              </button>
+            ) : (
+              <span className="order-empty" aria-label={`Linha ${Math.floor(i / cols) + 1}, coluna ${(i % cols) + 1}: vazio`}>
+                ·
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
+      <div
+        className="order-bank"
+        aria-label="Números disponíveis"
+        onDragOver={(e) => !locked && e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault();
+          const d = drag.current;
+          drag.current = null;
+          if (!locked && d && d.from !== null) giveBack(d.from);
+        }}
+      >
+        {remaining.map((t) => (
+          <button
+            key={t}
+            type="button"
+            disabled={locked}
+            draggable={!locked}
+            className="order-chip token"
+            onDragStart={(e) => startDrag(e, () => (drag.current = { tok: t, from: null }))}
+            onClick={() => {
+              const idx = cells.findIndex((x) => x === null);
+              if (idx >= 0) place(t, idx);
+            }}
+          >
+            {grid.tokens[t]}
           </button>
         ))}
       </div>

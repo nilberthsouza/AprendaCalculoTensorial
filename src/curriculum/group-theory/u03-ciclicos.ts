@@ -11,23 +11,42 @@ export const grCiclicos: Unit = {
     lesson('gr-ciclicos-1', 'Gerar um grupo com um elemento', 'Ordem, geradores e o relógio de ℤₙ.', [
       learn(
         'gr-ciclicos-1-l1',
-        'Subgrupo gerado e ordem',
-        r`O subgrupo **gerado** por $g$ é $\langle g\rangle=\{g^k:k\in\mathbb Z\}$ (em notação aditiva, $\{kg\}$). A **ordem** de $g$ é o menor $m\ge1$ com $g^m=e$, e é igual a $|\langle g\rangle|$ (se existir). Um grupo é **cíclico** se $G=\langle g\rangle$ para algum $g$, chamado **gerador**.`,
-        { math: [r`\langle g\rangle=\{\dots,g^{-1},e,g,g^2,\dots\}`] },
+        'Potências e múltiplos de um elemento',
+        r`Num grupo escrito com produto, $g^2=gg$, $g^3=ggg$, e $g^0=e$, $g^{-1}$ é o inverso. Com **soma** escrevemos múltiplos: $2g=g+g$, $3g=g+g+g$. Em $\mathbb Z_{12}$ com $g=4$: $1\cdot4=4$, $2\cdot4=8$, $3\cdot4=12\equiv0$, depois repete. Escolher um elemento e ficar repetindo a operação é a forma mais simples de gerar elementos.`,
       ),
       learn(
         'gr-ciclicos-1-l2',
-        'Em ℤₙ',
-        r`Em $\mathbb Z_n$ a ordem de $k$ é $\dfrac{n}{\gcd(n,k)}$, e $k$ é gerador $\iff\gcd(n,k)=1$. Logo $\mathbb Z_n$ tem $\varphi(n)$ geradores. Todo subgrupo de um grupo cíclico é cíclico, e $\mathbb Z_n$ tem exatamente um subgrupo de cada ordem $d\mid n$. Visualmente: dar saltos de tamanho $k$ no relógio de $n$ horas visita $n/\gcd(n,k)$ horas distintas antes de voltar ao $0$.`,
+        'O subgrupo gerado por g',
+        r`O conjunto de todas as potências de $g$ é o **subgrupo gerado** por $g$, escrito $\langle g\rangle=\{g^k:k\in\mathbb Z\}$. Em notação aditiva, $\langle g\rangle=\{kg\}$. Em $\mathbb Z_{12}$: $\langle4\rangle=\{0,4,8\}$. Um grupo é **cíclico** quando algum elemento, chamado **gerador**, gera tudo: $G=\langle g\rangle$. Exemplo: $\mathbb Z_{12}=\langle1\rangle$.`,
+      ),
+      learn(
+        'gr-ciclicos-1-l3',
+        'A ordem de um elemento',
+        r`A **ordem** de $g$ é o menor inteiro $m\ge1$ com $g^m=e$ (em soma: $mg=0$). Ela é o número de passos até voltar ao neutro, e coincide com o tamanho de $\langle g\rangle$. Em $\mathbb Z_{12}$, $4$ tem ordem $3$ ($4,8,12\equiv0$); $1$ tem ordem $12$; $6$ tem ordem $2$.`,
+      ),
+      learn(
+        'gr-ciclicos-1-l4',
+        'Dois ingredientes: mdc e φ',
+        r`O **máximo divisor comum** $\gcd(a,b)$ é o maior número que divide $a$ e $b$: $\gcd(12,8)=4$, $\gcd(12,5)=1$. Dois números com $\gcd=1$ chamam-se **coprimos**. A **função de Euler** $\varphi(n)$ conta quantos $k$ entre $1$ e $n$ são coprimos com $n$. Por exemplo, entre $1,\dots,12$ os coprimos com $12$ são $1,5,7,11$, logo $\varphi(12)=4$.`,
+      ),
+      learn(
+        'gr-ciclicos-1-l5',
+        'A fórmula da ordem em ℤₙ',
+        r`Em $\mathbb Z_n$, dar saltos de tamanho $k$ visita $\dfrac{n}{\gcd(n,k)}$ posições antes de voltar ao $0$. Ou seja, $\operatorname{ord}(k)=\dfrac{n}{\gcd(n,k)}$. Ex.: em $\mathbb Z_{12}$, $k=8$: $\gcd=4$, ordem $12/4=3$ (de fato, $8,16\equiv4,24\equiv0$).`,
+        { math: [r`\operatorname{ord}(k)=\dfrac{n}{\gcd(n,k)}`] },
+      ),
+      learn(
+        'gr-ciclicos-1-l6',
+        'Quem é gerador de ℤₙ',
+        r`$k$ gera $\mathbb Z_n$ quando sua ordem é $n$, isto é, quando $\gcd(n,k)=1$. Logo $\mathbb Z_n$ tem exatamente $\varphi(n)$ geradores. Visualize o relógio: se o salto é coprimo com $n$, você passa por todas as horas antes de fechar o ciclo. Mude $n$ e o salto $g$ abaixo e observe quantos pontos roxos aparecem.`,
         {
-          math: [r`\operatorname{ord}(k)=\dfrac{n}{\gcd(n,k)}`],
           visual: { name: 'CyclicClock', props: { n: 12, g: 3 }, caption: 'Mude n e o salto g: os pontos roxos formam ⟨g⟩.' },
         },
       ),
       learn(
-        'gr-ciclicos-1-l3',
-        'Dois tipos de grupos cíclicos',
-        r`Todo grupo cíclico infinito é isomorfo a $(\mathbb Z,+)$ e todo cíclico finito de ordem $n$ é isomorfo a $\mathbb Z_n$. Todo cíclico é abeliano, mas nem todo abeliano é cíclico (veremos o grupo de Klein $\mathbb Z_2\times\mathbb Z_2$).`,
+        'gr-ciclicos-1-l7',
+        'Cíclicos: finitos e infinito',
+        r`Todo grupo cíclico finito de ordem $n$ é, essencialmente, $\mathbb Z_n$; o cíclico infinito é $\mathbb Z$. Todo cíclico é abeliano, mas nem todo abeliano é cíclico (veremos o grupo de Klein no último nível). E subgrupos de cíclicos são cíclicos: $\mathbb Z_n$ tem exatamente um subgrupo para cada divisor de $n$.`,
       ),
       choice('naming', {
         id: 'gr-ciclicos-ex1',

@@ -11,20 +11,45 @@ export const grLagrange: Unit = {
     lesson('gr-lagrange-1', 'Repartir o grupo em fatias iguais', 'Classes laterais e Lagrange.', [
       learn(
         'gr-lagrange-1-l1',
-        'Classes laterais',
-        r`Para $H\le G$ e $a\in G$, a **classe lateral à esquerda** é $aH=\{ah:h\in H\}$. Todas têm $|H|$ elementos, duas classes ou coincidem ou são disjuntas, e juntas cobrem $G$: **particionam** $G$. O número delas é o **índice** $[G:H]$. Em $\mathbb Z$ (aditivo), as classes de $n\mathbb Z$ são $k+n\mathbb Z$ ($k=0,\dots,n-1$).`,
-        { math: [r`aH=\{ah:h\in H\}`] },
+        'Ponto de partida: quantos elementos',
+        r`A **ordem** de um grupo, escrita $|G|$, é o número de elementos dele. Em $\mathbb Z_{12}$, $|G|=12$. O subgrupo $H=\langle3\rangle=\{0,3,6,9\}$ tem $|H|=4$. Pergunta deste nível: quantas “cópias” de $H$ cabem dentro de $G$, e o que isso diz sobre $|H|$ e $|G|$?`,
       ),
       learn(
         'gr-lagrange-1-l2',
-        'Teorema de Lagrange',
-        r`Se $G$ é finito e $H\le G$, então $|G|=|H|\cdot[G:H]$; em particular **a ordem de H divide a ordem de G**, ou seja, $|H|\mid|G|$. Consequências: a ordem de qualquer elemento divide $|G|$ (pois é $|\langle g\rangle|$); $g^{|G|}=e$; todo grupo de ordem **prima** $p$ é cíclico (todo $g\ne e$ tem ordem $p$).`,
-        { math: [r`|G|=|H|\cdot[G:H]`] },
+        'Deslocar um subgrupo (exemplo em ℤ₁₂)',
+        r`Pegue $H=\{0,3,6,9\}$ em $\mathbb Z_{12}$ e some $1$ a cada elemento: $\{1,4,7,10\}$. Some $2$: $\{2,5,8,11\}$. Somando $3$ obtemos de novo $\{3,6,9,0\}=H$. Ao deslocar $H$ por números diferentes, aparecem **blocos do mesmo tamanho** que, juntos, cobrem todo $\mathbb Z_{12}$ sem se sobrepor: $12=4+4+4$.`,
       ),
       learn(
         'gr-lagrange-1-l3',
-        'A recíproca é falsa',
-        r`Se $d$ divide $|G|$, nem sempre existe subgrupo de ordem $d$. O grupo $A_4$ tem ordem $12$ e **nenhum** subgrupo de ordem $6$. (Para grupos cíclicos a recíproca vale.)`,
+        'Classe lateral: a definição',
+        r`Para $H\le G$ e $a\in G$, a **classe lateral** (à esquerda) de $a$ é $aH=\{ah:h\in H\}$, o conjunto de todos os produtos $ah$ em que $h$ percorre $H$. Em notação aditiva, escreve-se $a+H$. Exemplo: $1+H=\{1+0,\,1+3,\,1+6,\,1+9\}=\{1,4,7,10\}$.`,
+        { math: [r`aH=\{ah:h\in H\}`] },
+      ),
+      learn(
+        'gr-lagrange-1-l4',
+        'Três fatos sobre classes laterais',
+        r`(1) Toda classe $aH$ tem exatamente $|H|$ elementos. (2) Duas classes ou são **iguais** ou são **disjuntas** (sem elementos em comum). (3) Todo elemento de $G$ está em alguma classe. Juntos, dizem que as classes **particionam** $G$: dividem o grupo em blocos iguais, sem sobra nem sobreposição. Em $\mathbb Z_{12}$ com $H=\langle3\rangle$ são $3$ blocos de $4$.`,
+      ),
+      learn(
+        'gr-lagrange-1-l5',
+        'O índice de um subgrupo',
+        r`O número de classes laterais distintas de $H$ em $G$ chama-se **índice** de $H$ em $G$ e escreve-se $[G:H]$. Para $\mathbb Z_{12}$ e $H=\langle3\rangle$: $[G:H]=3$. Já para $H=\{0\}$ (trivial) o índice é $12$, e para $H=G$ o índice é $1$.`,
+      ),
+      learn(
+        'gr-lagrange-1-l6',
+        'Teorema de Lagrange',
+        r`Se $G$ é finito e $H\le G$, os $[G:H]$ blocos têm $|H|$ elementos cada, então $|G|=|H|\cdot[G:H]$. Em $\mathbb Z_{12}$: $12=4\cdot3$. Consequência: **a ordem de H divide a ordem de G**, ou seja, $|G|/|H|$ é um número inteiro, o índice. Assim um grupo de ordem $12$ só pode ter subgrupos de ordem $1,2,3,4,6$ ou $12$.`,
+        { math: [r`|G|=|H|\cdot[G:H]`] },
+      ),
+      learn(
+        'gr-lagrange-1-l7',
+        'Consequências úteis',
+        r`(1) A ordem de qualquer elemento $g$ divide $|G|$, porque ela é o tamanho de $\langle g\rangle$, que é um subgrupo. (2) Em um grupo de ordem **prima** $p$, todo elemento diferente do neutro tem ordem $p$, logo o grupo é cíclico. (3) Por isso $S_3$ (ordem $6$) não tem elemento de ordem $4$: $4$ não divide $6$.`,
+      ),
+      learn(
+        'gr-lagrange-1-l8',
+        'Cuidado: a recíproca é falsa',
+        r`Lagrange diz que a ordem de um subgrupo **divide** $|G|$. Não diz que todo divisor aparece. O grupo $A_4$ das permutações pares de $\{1,2,3,4\}$ tem ordem $12$, mas **não tem** subgrupo de ordem $6$, embora $6$ divida $12$. (Em grupos cíclicos, a recíproca vale.)`,
       ),
       choice('naming', {
         id: 'gr-lagrange-ex1',

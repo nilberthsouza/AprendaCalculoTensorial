@@ -11,19 +11,34 @@ export const grSubgrupos: Unit = {
     lesson('gr-subgrupos-1', 'Grupos dentro de grupos', 'Critério e exemplos.', [
       learn(
         'gr-subgrupos-1-l1',
-        'Critério do subgrupo',
-        r`Um subconjunto $H\subset G$ é um **subgrupo** ($H\le G$) se, com a operação de $G$, é um grupo. **Critério:** $H\ne\varnothing$ e $a,b\in H\Rightarrow ab^{-1}\in H$. Sempre há os subgrupos **triviais** $\{e\}$ e $G$. O **centro** $Z(G)=\{z:zg=gz\ \forall g\}$ é um subgrupo.`,
-        { math: [r`H\le G\iff H\neq\varnothing\ \text{ e }\ a,b\in H\Rightarrow ab^{-1}\in H`] },
+        'Subconjunto e subgrupo',
+        r`Se todo elemento de $H$ também pertence a $G$, dizemos que $H$ é **subconjunto** de $G$ e escrevemos $H\subset G$. Um **subgrupo** é um subconjunto que, **com a mesma operação**, já é um grupo por si só. Escrevemos $H\le G$ (lê-se “$H$ é subgrupo de $G$”). É como um grupo morando dentro de outro.`,
       ),
       learn(
         'gr-subgrupos-1-l2',
-        'Exemplos em ℤ e ℤₙ',
-        r`Os subgrupos de $(\mathbb Z,+)$ são exatamente $n\mathbb Z=\{nk:k\in\mathbb Z\}$, $n\ge0$. Os de $\mathbb Z_n$ correspondem aos divisores positivos de $n$: um para cada divisor $d$, o de ordem $d$. Em particular $\mathbb Z_6$ tem 4 subgrupos (de ordens $1,2,3,6$). $\mathbb N$ **não** é subgrupo de $\mathbb Z$: falta o inverso aditivo.`,
+        'Um exemplo: os múltiplos de n',
+        r`Para um inteiro $n$, $n\mathbb Z$ é o conjunto dos múltiplos de $n$: $n\mathbb Z=\{\dots,-2n,-n,0,n,2n,\dots\}$. Por exemplo $3\mathbb Z=\{\dots,-6,-3,0,3,6,\dots\}$. Somar dois múltiplos de $3$ dá um múltiplo de $3$; o neutro $0$ está lá; o inverso de $6$ é $-6$, também múltiplo de $3$. Logo $3\mathbb Z\le\mathbb Z$.`,
       ),
       learn(
         'gr-subgrupos-1-l3',
+        'Dois subgrupos que sempre existem',
+        r`Todo grupo $G$ tem pelo menos dois subgrupos: o **trivial** $\{e\}$, só com o neutro, e o próprio $G$. Um subgrupo diferente desses dois chama-se **próprio**. Exemplo: em $\mathbb Z_6=\{0,1,2,3,4,5\}$, o conjunto $\{0,3\}$ é um subgrupo próprio, pois $3+3=6\equiv0$.`,
+      ),
+      learn(
+        'gr-subgrupos-1-l4',
+        'Como testar se H é subgrupo',
+        r`Em vez de conferir as quatro regras uma a uma, basta um **critério**: $H$ é subgrupo de $G$ se $H$ não é vazio e, para $a,b\in H$, o elemento $ab^{-1}$ também está em $H$. Com a soma, $ab^{-1}$ lê-se $a-b$: **a diferença de dois elementos de H precisa continuar em H**. Exemplo: em $3\mathbb Z$, $9-6=3\in3\mathbb Z$, e vale para quaisquer dois múltiplos de $3$.`,
+        { math: [r`H\le G\iff H\neq\varnothing\ \text{ e }\ a,b\in H\Rightarrow ab^{-1}\in H`] },
+      ),
+      learn(
+        'gr-subgrupos-1-l5',
+        'Subgrupos de ℤ e de ℤₙ',
+        r`Os subgrupos de $(\mathbb Z,+)$ são exatamente os $n\mathbb Z$. Os subgrupos de $\mathbb Z_n$ correspondem aos **divisores** de $n$ (números que dividem $n$ sem resto): um subgrupo para cada divisor $d$, com $d$ elementos. $\mathbb Z_6$ tem divisores $1,2,3,6$, logo $4$ subgrupos. $\mathbb N$ **não** é subgrupo de $\mathbb Z$: falta o inverso aditivo.`,
+      ),
+      learn(
+        'gr-subgrupos-1-l6',
         'Interseção sim, união não',
-        r`A interseção de subgrupos é sempre um subgrupo. A **união** nem sempre: $2\mathbb Z\cup3\mathbb Z$ contém $2$ e $3$, mas não $2+3=5$. (A união de dois subgrupos só é subgrupo quando um contém o outro.)`,
+        r`A **interseção** $H\cap K$ (elementos que estão nos dois) de subgrupos é sempre um subgrupo. A **união** $H\cup K$ (elementos que estão em pelo menos um) nem sempre é: $2\mathbb Z\cup3\mathbb Z$ contém $2$ e $3$, mas não $2+3=5$. A união só é subgrupo quando um dos dois contém o outro.`,
       ),
       choice('naming', {
         id: 'gr-subgrupos-ex1',

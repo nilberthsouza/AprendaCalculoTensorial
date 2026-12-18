@@ -1,4 +1,5 @@
 import type { Exercise, Lesson, Track } from '@/types/curriculum';
+import { parseNumber as parseNum } from './parse';
 
 /** Valida a estrutura de um exercício declarativo. Retorna lista de problemas (vazia = OK). */
 export function validateExercise(ex: Exercise): string[] {
@@ -16,6 +17,19 @@ export function validateExercise(ex: Exercise): string[] {
       if (a.kind === 'vector' && !a.value.length) errs.push(`${at} vetor resposta vazio`);
       if (a.kind === 'matrix' && (!a.value.length || a.value.some((r) => r.length !== a.value[0]!.length))) errs.push(`${at} matriz resposta inválida`);
       if (a.kind === 'text' && !a.accepted.length) errs.push(`${at} sem respostas aceitas`);
+      if (ex.grid) {
+        if (a.kind !== 'matrix') errs.push(`${at} grade exige resposta do tipo matriz`);
+        else {
+          const need = a.value.flat().map((x) => String(x));
+          const bank = [...ex.grid.tokens];
+          for (const n of need) {
+            const i = bank.findIndex((t) => parseNum(t) === parseNum(n));
+            if (i < 0) errs.push(`${at} banco da grade não contém o número ${n}`);
+            else bank.splice(i, 1);
+          }
+          if (bank.some((t) => parseNum(t) === null)) errs.push(`${at} peça da grade não numérica`);
+        }
+      }
       break;
     }
     case 'match':
@@ -26,6 +40,10 @@ export function validateExercise(ex: Exercise): string[] {
     case 'ordering':
       if (ex.items.length < 2) errs.push(`${at} ordenação precisa de ≥ 2 itens`);
       if (new Set(ex.items).size !== ex.items.length) errs.push(`${at} itens repetidos`);
+      if (ex.distractors) {
+        const all = [...ex.items, ...ex.distractors];
+        if (new Set(all).size !== all.length) errs.push(`${at} distrator repetido ou igual a um item`);
+      }
       break;
     default: {
       const ids = ex.choices.map((c) => c.id);

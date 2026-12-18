@@ -78,6 +78,11 @@ export interface WrittenExercise extends ExerciseBase {
   answer: AnswerSpec;
   /** Texto que indica o formato esperado, ex.: "Escreva como (a, b)". */
   placeholder?: string;
+  /**
+   * Modo “montar a matriz”: em vez de digitar, o aluno arrasta (ou toca) números de um banco para as
+   * células de uma grade. Exige `answer.kind === 'matrix'`. `tokens` = números necessários + distratores.
+   */
+  grid?: { tokens: string[] };
 }
 
 export interface MatchExercise extends ExerciseBase {
@@ -90,6 +95,8 @@ export interface OrderingExercise extends ExerciseBase {
   type: 'ordering';
   /** Itens na ordem correta. A UI embaralha. */
   items: string[];
+  /** Peças erradas misturadas ao banco (estilo “montar a frase”); nunca fazem parte da resposta. */
+  distractors?: string[];
 }
 
 export type Exercise = ChoiceExercise | WrittenExercise | MatchExercise | OrderingExercise;

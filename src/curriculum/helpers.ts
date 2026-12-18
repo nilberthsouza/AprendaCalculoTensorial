@@ -94,7 +94,7 @@ export function match(c: Common & { pairs: [string, string][] }): ExerciseStep {
   return { kind: 'exercise', exercise: ex };
 }
 
-export function ordering(c: Common & { items: string[] }): ExerciseStep {
+export function ordering(c: Common & { items: string[]; distractors?: string[] }): ExerciseStep {
   const ex: OrderingExercise = {
     id: c.id,
     type: 'ordering',
@@ -106,6 +106,7 @@ export function ordering(c: Common & { items: string[] }): ExerciseStep {
     explanation: c.explanation,
     hint: c.hint,
     items: c.items,
+    ...(c.distractors ? { distractors: c.distractors } : {}),
   };
   return { kind: 'exercise', exercise: ex };
 }
@@ -116,3 +117,21 @@ export function lesson(id: string, title: string, summary: string, steps: Lesson
 
 /** Lacuna visual em expressões "complete a expressão". */
 export const BLANK = String.raw`\;\underline{\hspace{2em}}\;`;
+
+/** “Montar a matriz”: arraste números para a grade. `tokens` = entradas corretas + distratores. */
+export function matrixBuild(c: Common & { matrix: number[][]; tokens: (number | string)[] }): ExerciseStep {
+  const ex: WrittenExercise = {
+    id: c.id,
+    type: 'written',
+    difficulty: c.d,
+    concepts: c.concepts,
+    prompt: c.prompt,
+    math: c.math,
+    visual: c.visual,
+    explanation: c.explanation,
+    hint: c.hint,
+    answer: { kind: 'matrix', value: c.matrix },
+    grid: { tokens: c.tokens.map(String) },
+  };
+  return { kind: 'exercise', exercise: ex };
+}

@@ -93,3 +93,5 @@ Ver `CLAUDE.md` (seção “Regras matemáticas e de notação”). Resumo: veto
 - Ids do curso Espaços Métricos: unidade `em-<slug>`, lição `<unidade>-<n>`, exercício `<unidade>-ex<n>`.
 
 - Cursos: `CourseId = 'tensor' | 'metric' | 'group'`. Cada curso encadeia o desbloqueio apenas internamente; a 1ª unidade de cada curso é sempre liberada. Convenção de permutações em Group Theory: (στ)(x)=σ(τ(x)).
+
+- Exercícios de montar: `ordering.distractors` não podem repetir nem igualar itens; `written.grid.tokens` devem conter todas as entradas da matriz-resposta (multiconjunto) e só números. A ordem exata dos itens é a resposta; por isso fórmulas com fatores que comutam devem ter os fatores agrupados numa só peça.

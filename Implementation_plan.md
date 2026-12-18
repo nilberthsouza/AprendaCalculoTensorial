@@ -75,3 +75,5 @@ M1 (MVP) → M2 (expande Trilha 1) → M3 (calc/coordenadas) → M4 (formas) →
 - Lições refeitas dão XP novamente (prática livre).
 
 - Group Theory Academy: `src/curriculum/group-theory/`, `src/math/groups.ts`, `CyclicClock`, rota `/grupos/`, `COURSE_RANK.group = 2`.
+
+- Interatividade: `ExerciseView` (OrderAnswer/GridAnswer/MatchAnswer com DnD), `src/curriculum/interactive/{apply,tensor,courses}.ts` (`withInteractive` acrescenta exercícios às lições por id), helper `matrixBuild`.
