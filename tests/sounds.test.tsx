@@ -38,6 +38,9 @@ function answer(right: boolean) {
   fireEvent.click(screen.getByRole('button', { name: 'Verificar' }));
 }
 
+// No CI (GitHub Pages) NEXT_PUBLIC_BASE_PATH aponta para /<repositório>; o teste não deve depender dele.
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
 describe('efeitos sonoros', () => {
   it('todo som usado existe em public/sounds', () => {
     const names: SoundName[] = ['start-lesson', 'correct', 'wrong', 'lesson-complete'];
@@ -59,9 +62,9 @@ describe('efeitos sonoros', () => {
     [false, 'wrong'],
   ])('lição: toca ao começar e ao responder (certo=%s → %s)', (right, name) => {
     render(<LessonPlayer lessonId="ta-forward-1" />);
-    expect(played).toEqual(['/sounds/start-lesson.wav']);
+    expect(played).toEqual([`${BASE}/sounds/start-lesson.wav`]);
     answer(right);
-    expect(played.at(-1)).toBe(`/sounds/${name}.wav`);
+    expect(played.at(-1)).toBe(`${BASE}/sounds/${name}.wav`);
   });
   it('lição: nada toca com o ajuste desligado', () => {
     progressStore.update((s) => updateSettings(s, { soundEffects: false }));
