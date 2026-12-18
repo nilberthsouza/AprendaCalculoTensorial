@@ -18,6 +18,7 @@ src/
     calculus/             Trilhas 2–6 (M3)         forms/      Trilhas 7–9 (M4)
     metric/               Trilhas 10–12 (M5)       covariant/  Trilhas 13–17 (M6)
     curvature/            Trilhas 18–20 (M7)
+    metric-spaces/        Curso Espaços Métricos Academy (10 níveis); courses.ts: marcas/rotas
   engine/
     exercise-engine/      parse, evaluate, shuffle, validate
     progression/          xp, streak, mastery, status, reducers, curriculum-index
@@ -72,3 +73,5 @@ M1 (MVP) → M2 (expande Trilha 1) → M3 (calc/coordenadas) → M4 (formas) →
 - Auditoria matemática manual é necessária a cada unidade (testes verificam consistência numérica dos exemplos centrais em `tests/linalg.test.ts`, mas não substituem revisão).
 - Mastery usa janela curta (8 respostas); pode ser calibrado no Milestone 8.
 - Lições refeitas dão XP novamente (prática livre).
+
+- Group Theory Academy: `src/curriculum/group-theory/`, `src/math/groups.ts`, `CyclicClock`, rota `/grupos/`, `COURSE_RANK.group = 2`.

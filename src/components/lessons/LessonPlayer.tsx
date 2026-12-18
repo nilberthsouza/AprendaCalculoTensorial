@@ -4,11 +4,15 @@ import { useEffect, useRef, useState } from 'react';
 import { curriculum } from '@/curriculum';
 import { useProgress } from '@/hooks/useProgress';
 import { useSettingsEffect } from '@/hooks/useSettingsEffect';
+import { useCourseTheme } from '@/hooks/useCourseTheme';
+import { COURSES } from '@/curriculum/courses';
 import { abandonSession, advanceLearnStep, completeLesson, startSession, submitSessionAnswer, type LessonSummary } from '@/engine/progression/reducers';
 import { lessonStatus } from '@/engine/progression/status';
 import { levelProgress } from '@/engine/progression/xp';
 import { liveStreak } from '@/engine/progression/streak';
 import { localDate } from '@/utils/dates';
+import { playSound } from '@/utils/sounds';
+import type { CourseId } from '@/types/curriculum';
 import { ExerciseView } from '../exercises/ExerciseView';
 import { ProgressBar } from '../progress/ProgressBar';
 import { LearnCard } from './LearnCard';
@@ -18,6 +22,9 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
   useSettingsEffect(state.settings);
   const lesson = curriculum.lessonsById.get(lessonId);
   const unit = curriculum.unitOfLesson.get(lessonId);
+  const course = (unit && curriculum.courseOfUnit.get(unit.id)) || 'tensor';
+  const mapHref = COURSES[course].href;
+  useCourseTheme(course);
   const [cursor, setCursor] = useState<number | null>(null);
   const [summary, setSummary] = useState<LessonSummary | null>(null);
   const [lastXp, setLastXp] = useState<number | null>(null);
@@ -36,6 +43,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
       store.update(abandonSession); // sessão de outra lição é substituída (as respostas já ficaram registradas)
     }
     store.update((s) => startSession(s, lesson, new Date()));
+    playSound('start-lesson', store.getState().settings.soundEffects);
     setCursor(store.getState().session?.queue[0] ?? null);
   }, [hydrated, lesson, lessonId, status, store]);
 
@@ -45,13 +53,13 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
     return (
       <Centered title="Lição bloqueada">
         <p>Conclua as lições anteriores para liberar esta.</p>
-        <Link className="btn btn-primary" href="/">
+        <Link className="btn btn-primary" href={mapHref}>
           Voltar ao mapa
         </Link>
       </Centered>
     );
   }
-  if (summary) return <Complete summary={summary} lessonTitle={lesson.title} />;
+  if (summary) return <Complete summary={summary} lessonTitle={lesson.title} course={course} />;
 
   const sess = state.session;
   const remainingUnique = sess ? new Set(sess.queue).size : lesson.steps.length;
@@ -65,6 +73,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
       if (done) {
         store.replace(done.state);
         setSummary(done.summary);
+        playSound('lesson-complete', done.state.settings.soundEffects);
       }
       return;
     }
@@ -76,7 +85,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
   return (
     <div className="lesson-shell">
       <header className="lesson-top">
-        <Link href="/" className="icon-btn" aria-label="Sair da lição (o progresso é salvo)">
+        <Link href={mapHref} className="icon-btn" aria-label="Sair da lição (o progresso é salvo)">
           ✕
         </Link>
         <ProgressBar value={progress} label="Progresso da lição" />
@@ -108,6 +117,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
                 const res = submitSessionAnswer(store.getState(), step.exercise, correct, new Date());
                 store.replace(res.state);
                 setLastXp(res.xpGained);
+                playSound(correct ? 'correct' : 'wrong', res.state.settings.soundEffects);
               }}
               onContinue={goNext}
             />
@@ -132,13 +142,13 @@ function Centered({ title, children }: { title: string; children?: React.ReactNo
   );
 }
 
-function Complete({ summary, lessonTitle }: { summary: LessonSummary; lessonTitle: string }) {
+function Complete({ summary, lessonTitle, course }: { summary: LessonSummary; lessonTitle: string; course: CourseId }) {
   const { state } = useProgress();
   const lp = levelProgress(state.xp);
   const streak = liveStreak(state.streak, localDate(new Date()));
   const pct = Math.round(summary.accuracy * 100);
   const next = (() => {
-    for (const u of curriculum.units) for (const l of u.lessons) if (!state.lessons[l.id] && lessonStatus(state, u, l.id, curriculum) === 'available') return l.id;
+    for (const u of curriculum.units) for (const l of u.lessons) if (curriculum.courseOfUnit.get(u.id) === course && !state.lessons[l.id] && lessonStatus(state, u, l.id, curriculum) === 'available') return l.id;
     return null;
   })();
   return (
@@ -182,7 +192,7 @@ function Complete({ summary, lessonTitle }: { summary: LessonSummary; lessonTitl
             Próxima lição
           </Link>
         )}
-        <Link href="/" className="btn btn-secondary">
+        <Link href={COURSES[course].href} className="btn btn-secondary">
           Voltar ao mapa
         </Link>
       </div>

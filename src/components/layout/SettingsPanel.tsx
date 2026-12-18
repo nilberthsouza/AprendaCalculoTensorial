@@ -5,6 +5,7 @@ import { updateSettings } from '@/engine/progression/reducers';
 import type { Settings } from '@/types/progress';
 
 const OPTIONS: { key: keyof Settings; label: string; help: string }[] = [
+  { key: 'soundEffects', label: 'Efeitos sonoros', help: 'Toca sons ao começar a lição, acertar, errar e concluir.' },
   { key: 'reducedMotion', label: 'Reduzir movimento', help: 'Desativa animações e transições.' },
   { key: 'highContrast', label: 'Alto contraste', help: 'Bordas e cores mais fortes.' },
   { key: 'largeText', label: 'Texto grande', help: 'Aumenta o tamanho base do texto.' },
@@ -38,7 +39,7 @@ export function SettingsPanel() {
     <div className="page">
       <h1>Ajustes</h1>
       <section className="card" aria-labelledby="h-a11y">
-        <h2 id="h-a11y">Acessibilidade</h2>
+        <h2 id="h-a11y">Som e acessibilidade</h2>
         {OPTIONS.map((o) => (
           <label key={o.key} className="switch-row">
             <input type="checkbox" checked={state.settings[o.key]} onChange={(e) => store.update((s) => updateSettings(s, { [o.key]: e.target.checked }))} />

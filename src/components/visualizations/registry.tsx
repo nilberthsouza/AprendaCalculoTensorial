@@ -20,6 +20,8 @@ import { SphereMetric } from './SphereMetric';
 import { GradientVsD } from './GradientVsD';
 import { Geodesics } from './Geodesics';
 import { ParallelTransport } from './ParallelTransport';
+import { MetricBalls } from './MetricBalls';
+import { CyclicClock } from './CyclicClock';
 
 /** Registro das visualizações disponíveis para o conteúdo declarativo (VisualSpec.name). */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -43,6 +45,8 @@ export const VISUALIZATIONS: Record<string, ComponentType<any>> = {
   GradientVsD,
   Geodesics,
   ParallelTransport,
+  MetricBalls,
+  CyclicClock,
 };
 
 export function Visual({ spec }: { spec: VisualSpec }) {

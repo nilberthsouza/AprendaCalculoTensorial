@@ -8,6 +8,9 @@ Inspiração de **experiência** (não de marca): progressão e feedback imediat
 - **Tipografia:** pilha do sistema (Nunito se instalada, senão Segoe UI/system-ui). Matemática: KaTeX (fontes empacotadas localmente, sem CDN).
 - **Sem** vidas, paywalls, contadores de tempo, popups promocionais ou anúncios.
 
+### Cursos e marcas
+A barra superior mostra duas marcas lado a lado: **Tensor Academy** (Tᵢʲ, verde) e **Espaços Métricos Academy** (bola aberta B(x,r), índigo). A do curso ativo fica em destaque; a outra é link para o outro curso. O tema é `html[data-course]`: `--accent` (botões primários, hero, marca, foco), fundos e bordas tintados; verde segue reservado a acerto. Rotas: `/` (Tensor) e `/metricos/`. Páginas compartilhadas usam o tema Tensor.
+
 ## 2. Navegação
 | Rota | Conteúdo |
 |---|---|
@@ -15,7 +18,7 @@ Inspiração de **experiência** (não de marca): progressão e feedback imediat
 | `/lesson/<id>/` | Player de lição em tela cheia (sem menu): barra de progresso, XP da lição, sair (✕) sem perda |
 | `/review/` | Revisão espaçada + conceitos com dificuldade |
 | `/progress/` | XP, nível, sequência, taxa de acerto, XP dos últimos 14 dias, estado por unidade, domínio por conceito |
-| `/settings/` | Acessibilidade, backup/importação, apagar progresso |
+| `/settings/` | Som e acessibilidade, backup/importação, apagar progresso |
 
 Mobile (< 900 px): barra de navegação inferior fixa. Desktop: navegação lateral à esquerda. Barra superior sempre mostra 🔥 sequência, ⚡ XP, 🏅 nível.
 
@@ -42,6 +45,9 @@ Passos `exercise`: rótulo do formato + nível, enunciado, fórmula opcional, vi
 ### Conclusão de lição
 Troféu, XP (respostas + bônus), % de acertos de primeira, sequência, barra de nível, aviso “concluir ≠ dominar”, botões Próxima lição / Voltar ao mapa.
 
+### Efeitos sonoros
+Sons ao abrir a lição, acertar, errar e concluir lição ou revisão (`utils/sounds.ts`, arquivos em `public/sounds/`). Ligados por padrão, desligáveis em Ajustes. Um som interrompe o anterior. Nunca são a única pista: o feedback visual e textual não muda. Ao abrir a lição direto pela URL, o navegador pode bloquear o som inicial.
+
 ## 5. Visualizações (`src/components/visualizations`)
 Todas SVG, em reticulado cartesiano, com leitura numérica em KaTeX (`aria-live="polite"`) e `aria-label` descritivo.
 
@@ -52,6 +58,7 @@ Todas SVG, em reticulado cartesiano, com leitura numérica em KaTeX (`aria-live=
 | `LinearMap` | mapas lineares, determinante, posto | presets de matriz |
 | `TensorGrid` | produto tensorial (modelo de área) | sliders de componentes |
 | `KroneckerBlocks` | Kronecker em blocos | estática |
+| `MetricBalls` (EM) | bolas B(c,r) em d₁, d₂, d∞; modo `compare` sobrepõe as três | arrastar ponto de teste; presets de métrica; slider de raio |
 | `MetricLength` | métrica e comprimento (elipse unitária) | arrastar vetor; presets de g |
 | `RaiseLower` | descer/subir índices, ♭ e ♯ | arrastar vetor; presets de g |
 | `DualBasis` (M2) | vetor (seta) e covetor (pilha) lado a lado; base dual | arrastar vetor; presets de F |
@@ -94,3 +101,6 @@ Novas visualizações: criar o componente, registrá-lo em `registry.tsx` e refe
 - Barras de progresso com `role="progressbar"` e `aria-valuenow`. Visualizações com `aria-label`.
 - Ajustes persistentes: **reduzir movimento**, **alto contraste**, **texto grande** (atributos `data-*` no `<html>`); também respeita `prefers-reduced-motion`.
 - Fórmulas KaTeX emitem MathML além do HTML.
+
+### Group Theory Academy
+Terceira marca no topo (triângulo com seta de rotação), tema fúcsia `html[data-course='group']`; verde segue reservado a acertos. Visualização `CyclicClock` (relógio de ℤₙ, controles de n e do salto g, leitura da ordem n/mdc(n,g)).

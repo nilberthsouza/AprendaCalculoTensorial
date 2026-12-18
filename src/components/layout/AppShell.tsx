@@ -2,6 +2,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { curriculum } from '@/curriculum';
+import { COURSES, courseFromPath } from '@/curriculum/courses';
+import { useCourseTheme } from '@/hooks/useCourseTheme';
 import { useProgress } from '@/hooks/useProgress';
 import { dueReviewItems } from '@/engine/spaced-repetition/review';
 import { liveStreak } from '@/engine/progression/streak';
@@ -9,15 +11,43 @@ import { levelFromXp } from '@/engine/progression/xp';
 import { localDate } from '@/utils/dates';
 
 const NAV = [
-  { href: '/', label: 'Mapa', icon: '🗺️' },
   { href: '/review/', label: 'Revisão', icon: '🔁' },
   { href: '/progress/', label: 'Progresso', icon: '📊' },
   { href: '/settings/', label: 'Ajustes', icon: '⚙️' },
 ];
 
+/** Marca do curso Espaços Métricos: uma bola aberta B(x, r) com centro e raio. */
+export function MetricMark() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden focusable="false">
+      <circle cx="16" cy="16" r="11.5" fill="rgba(255,255,255,0.18)" stroke="#fff" strokeWidth="2.2" strokeDasharray="3.2 2.4" />
+      <line x1="16" y1="16" x2="25.2" y2="9.6" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="16" cy="16" r="2.6" fill="#fff" />
+      <circle cx="25.2" cy="9.6" r="1.8" fill="none" stroke="#fff" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+/** Marca do curso Teoria de Grupos: um triângulo com três pontos e uma seta de rotação (simetria). */
+export function GroupMark() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden focusable="false">
+      <polygon points="16,6 26,23 6,23" fill="rgba(255,255,255,0.18)" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
+      <circle cx="16" cy="6" r="2.2" fill="#fff" />
+      <circle cx="26" cy="23" r="2.2" fill="#fff" />
+      <circle cx="6" cy="23" r="2.2" fill="#fff" />
+      <path d="M21 15 A6 6 0 0 1 11 16" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+      <polygon points="9,13.5 13.2,15.6 9.6,18.2" fill="#fff" />
+    </svg>
+  );
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { state, hydrated } = useProgress();
   const path = (usePathname() ?? '/').replace(/\/?$/, '/');
+  const course = courseFromPath(path);
+  useCourseTheme(course);
+  const nav = [{ href: COURSES[course].href, label: 'Mapa', icon: '🗺️' }, ...NAV];
   const due = hydrated ? dueReviewItems(state, curriculum, new Date()).length : 0;
   const streak = liveStreak(state.streak, localDate(new Date()));
   return (
@@ -26,12 +56,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         Pular para o conteúdo
       </a>
       <header className="topbar">
-        <Link href="/" className="brand" aria-label="Tensor Academy — início">
-          <span className="brand-mark" aria-hidden>
-            T<sup>i</sup><sub>j</sub>
-          </span>
-          <span className="brand-name">Tensor Academy</span>
-        </Link>
+        <div className="brands">
+          <Link href="/" className={`brand brand-tensor ${course === 'tensor' ? 'brand-on' : 'brand-off'}`} aria-label="Tensor Academy — início" aria-current={path === '/' ? 'page' : undefined}>
+            <span className="brand-mark" aria-hidden>
+              T<sup>i</sup><sub>j</sub>
+            </span>
+            <span className="brand-name">Tensor Academy</span>
+          </Link>
+          <span className="brand-sep" aria-hidden />
+          <Link href="/metricos/" className={`brand brand-metric ${course === 'metric' ? 'brand-on' : 'brand-off'}`} aria-label="Espaços Métricos Academy — início" aria-current={path === '/metricos/' ? 'page' : undefined}>
+            <span className="brand-mark" aria-hidden>
+              <MetricMark />
+            </span>
+            <span className="brand-name">Espaços Métricos Academy</span>
+          </Link>
+          <span className="brand-sep" aria-hidden />
+          <Link href="/grupos/" className={`brand brand-group ${course === 'group' ? 'brand-on' : 'brand-off'}`} aria-label="Group Theory Academy — início" aria-current={path === '/grupos/' ? 'page' : undefined}>
+            <span className="brand-mark" aria-hidden>
+              <GroupMark />
+            </span>
+            <span className="brand-name">Group Theory Academy</span>
+          </Link>
+        </div>
         <ul className="stats-bar" aria-label="Suas estatísticas">
           <li title="Sequência de dias" className="pill pill-streak">
             <span aria-hidden>🔥</span> <b>{streak}</b>
@@ -48,8 +94,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </ul>
       </header>
       <nav className="nav" aria-label="Navegação principal">
-        {NAV.map((n) => {
-          const active = n.href === '/' ? path === '/' : path.startsWith(n.href);
+        {nav.map((n) => {
+          const active = n.href === '/' || n.href === '/metricos/' ? path === n.href : path.startsWith(n.href);
           return (
             <Link key={n.href} href={n.href} className={`nav-item ${active ? 'nav-active' : ''}`} aria-current={active ? 'page' : undefined}>
               <span aria-hidden className="nav-icon">

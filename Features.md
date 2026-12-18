@@ -1,7 +1,7 @@
 # Features.md — Estado das funcionalidades
 
 Estados: **Planned** · **In Progress** · **Implemented** (código pronto) · **Validated** (testes passando, critérios de `Acceptance_tests.md` cumpridos).
-Última atualização: 2026-12-06 (M5 e M6 publicados).
+Última atualização: 2026-12-18 (curso Espaços Métricos Academy).
 
 ## Milestone 1 — MVP
 | Funcionalidade | Estado | Evidência |
@@ -95,6 +95,11 @@ Publicado e verificado em 2026-12-06 (commit 9e9453f; issues #33–#47 fechadas)
 
 Publicado e verificado em 2026-12-06 (commit 6aa82bf; issues #48–#63 fechadas). Itens de M5 e M6 só passam a *Validated* após a **revisão matemática independente** e o teste de toque em aparelho real.
 
+## Efeitos sonoros
+| Funcionalidade | Estado | Evidência |
+|---|---|---|
+| Sons de início, acerto, erro e conclusão, com opção de desligar | Implemented | `tests/sounds.test.tsx`; AC-SOM-02 [M] pendente |
+
 ## Milestone 7 — Curvatura e geometria avançada
 | Funcionalidade | Issue | Estado | Evidência |
 |---|---|---|---|
@@ -117,3 +122,13 @@ Conteúdo em 2026-12-15/16, **ainda não publicado**; issues #64–#71 continuam
 |---|---|
 | M8 Aprendizagem adaptativa | Planned |
 | M9 Polimento e consolidação | Planned |
+
+## Curso Espaços Métricos Academy
+| Funcionalidade | Estado | Evidência |
+|---|---|---|
+| Segunda marca ao lado da Tensor Academy, rota `/metricos/` e tema índigo próprio | Validated | `tests/metric-spaces.test.tsx`; conferido no navegador |
+| Desbloqueio independente por curso (`courseOfUnit`, `nextLesson(course)`) | Validated | `tests/metric-spaces.test.tsx` |
+| 10 níveis: Bolas e Esferas · Funções contínuas · Métricas equivalentes · Conjuntos fechados · Conexidade · Propriedades dos conexos · Sequências · Completos · Compacidade · Conexidade por caminhos (10 lições, 111 exercícios) | Implemented | estrutura/KaTeX/formatos validados; respostas conferidas por cálculo; **revisão matemática independente pendente** |
+| Visualização `MetricBalls` (bolas em d₁, d₂, d∞) | Validated | `tests/metric-spaces.test.tsx` |
+
+- **Group Theory Academy** (curso `group`, `/grupos/`): 10 níveis, 10 lições, 103 exercícios, visualização `CyclicClock`, tema fúcsia — Implemented/Validated (testes + exportação estática).

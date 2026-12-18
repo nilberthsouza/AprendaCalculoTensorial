@@ -126,6 +126,12 @@ Leitura de enunciados, alternativas, respostas, explicações e textos das 13 un
 - Issues #48–#63 fechadas e marcadas como *Done* no Project #3.
 - **Continuam pendentes:** revisão matemática independente (Trilhas 1–17; #21 para a Trilha 1); toque em aparelho real; leitor de tela.
 
+## 2026-12-12 — Efeitos sonoros
+- Quatro arquivos fornecidos pelo autor em `public/sounds/`. O quinto, "Lost a Life", ficou de fora: não há vidas no projeto.
+- Schema de progresso v2 (`settings.soundEffects`, padrão ligado) com migração da v1.
+- **Licença pendente:** os arquivos vêm de um pacote de sons do Duolingo, que pertencem a ele. Não há permissão registrada para redistribuí-los neste repositório público. Resolver antes de publicar (permissão ou sons próprios/livres).
+- Verificação: 356 testes (um worker) e `tsc` sem erros. Build e `test:export` passaram (com e sem `basePath`; as primeiras tentativas caíram por falta de memória). No navegador local, `play()` dos quatro sons resolveu sem bloqueio. Pendentes: ouvir, revisão no navegador e site publicado.
+
 ## 2026-12-16 — Milestone 7 (Trilhas 18–20), conteúdo
 **Entregue**
 - 8 unidades, uma lição cada (104 exercícios; unidade `curvature/`): colchete de Lie, fluxo, torção, Riemann (significado; componentes e simetrias), Ricci (significado; forma de volume; propriedades). Total do currículo: 55 lições.
@@ -153,3 +159,25 @@ Leitura de enunciados, alternativas, respostas, explicações e textos das 13 un
 - Commit, publicação e verificação na URL; fechar #64–#71 só depois.
 - README ("Estado") ainda descreve M1–M6; atualizar na publicação.
 
+## 2026-12-16 — Publicação do conteúdo de M7
+- Commits 8e0b983 (conteúdo) e c2d0a73 (README); workflow de deploy verde (run 49707657231).
+- No site publicado: as 8 URLs de lição (`lie-bracket-1` … `ricci-properties-1`) respondem 200. Não repeti a conferência em 375 px no site publicado (feita só no servidor local).
+- Antes do push, a árvore commitada (sem o trabalho de som, ainda não commitado) passou em `tsc` e nos 417 testes.
+- Issues #64–#71 continuam abertas; #72 e #73 (visualizações) não foram feitas.
+- **Continuam pendentes:** visualizações #72 e #73; revisão matemática independente (Trilhas 1–20); toque em aparelho real; leitor de tela; licença dos sons.
+
+
+## 2026-12-18 — Curso "Espaços Métricos Academy" (segunda marca)
+- **Arquitetura:** `Track.course` (`'tensor'` por padrão | `'metric'`); `curriculum/courses.ts`; `buildIndex` ordena por curso e expõe `courseOfUnit`. O desbloqueio em cadeia vale só dentro de um curso (o 1º nível de cada curso está sempre liberado); `nextLesson(state, idx, course?)`. `tracks` continua sendo só o curso tensorial; `allTracks`/`curriculum` incluem os dois.
+- **UI:** duas marcas lado a lado na barra superior (a do curso ativo em destaque); rota `/metricos/`; tema por `html[data-course]` (variável `--accent`, índigo), aplicado também no player de lição. Páginas compartilhadas (`/review/`, `/progress/`, `/settings/`) usam o tema do curso tensorial.
+- **Conteúdo:** 10 níveis (`curriculum/metric-spaces/u01…u10`), 1 lição cada, ≥ 11 exercícios, ids `em-<slug>-ex<n>`. Visualização nova `MetricBalls`; módulo `math/metric-spaces.ts` para conferência.
+- **Decisão:** "conexidade por caminho e sequências" foi lido como conexidade por caminhos, com sequências tratadas dentro do nível (seno do topologista). Confirmar com o autor.
+- **Problema/correção:** `**…$x$…**` (matemática dentro de negrito) aparece como texto cru; novo teste cobre o curso inteiro e 6 trechos foram corrigidos.
+- **Ambiente:** na máquina local `next build` e `vitest` caem com 9 workers (código 0xC0000409); funcionam com `experimental.cpus: 2` / `--maxWorkers=2 --no-file-parallelism`.
+- **Verificação:** `tsc` limpo; 484 testes; `build` + `test:export` (65 lições); mapa e lição conferidos no navegador local. **Pendente:** revisão matemática humana do curso novo, 375 px, leitor de tela, commit/publicação.
+
+## 2026-12-18 — Group Theory Academy (3º curso)
+- Novo curso `group` (`/grupos/`), tema fúcsia (#c026d3), terceira marca no topo (`GroupMark`), mesma arquitetura multi-curso dos Espaços Métricos (rank de curso, desbloqueio independente).
+- Sem ementa fornecida pelo usuário: assumi 10 níveis introdutórios (definição, subgrupos, cíclicos, permutações, Lagrange, homomorfismos, quociente, teorema do isomorfismo, ações/Burnside, produto direto/abelianos finitos), ids `gr-*`.
+- `src/math/groups.ts` + `CyclicClock` (relógio de ℤₙ). `tests/group-theory.test.tsx`: estrutura, independência, tema, e conferência independente de todas as respostas numéricas e de fatos citados (A₄ sem subgrupo de ordem 6, ⟨(1 2)⟩ não normal em S₃, Burnside = 6…).
+- Verificação: tsc limpo; 529 testes (16 arquivos); build + `check-export` OK (75 lições). Revisão matemática humana pendente.

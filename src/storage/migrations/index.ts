@@ -1,6 +1,6 @@
 import { SCHEMA_VERSION, type ProgressState, type Settings } from '@/types/progress';
 
-export const defaultSettings = (): Settings => ({ reducedMotion: false, highContrast: false, largeText: false });
+export const defaultSettings = (): Settings => ({ reducedMotion: false, highContrast: false, largeText: false, soundEffects: true });
 
 export function emptyState(): ProgressState {
   return {
@@ -41,6 +41,8 @@ function mapRecord<T>(src: unknown, f: (v: Record<string, unknown>) => T | null)
 const MIGRATIONS: Record<number, (raw: Record<string, unknown>) => Record<string, unknown>> = {
   // Exemplo: 0: (raw) => ({ ...raw, version: 1 })  — v0 (sem campo version) tinha o mesmo formato.
   0: (raw) => ({ ...raw, version: 1 }),
+  // v2 acrescentou os efeitos sonoros: quem já tinha progresso começa com som ligado.
+  1: (raw) => ({ ...raw, version: 2, settings: { ...(isObj(raw.settings) ? raw.settings : {}), soundEffects: true } }),
 };
 
 export function migrate(raw: unknown): ProgressState {
@@ -115,6 +117,7 @@ function sanitize(r: Record<string, unknown>): ProgressState {
       reducedMotion: bool(r.settings.reducedMotion),
       highContrast: bool(r.settings.highContrast),
       largeText: bool(r.settings.largeText),
+      soundEffects: bool(r.settings.soundEffects, true),
     };
   }
   return s;

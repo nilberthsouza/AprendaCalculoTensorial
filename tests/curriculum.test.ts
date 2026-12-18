@@ -25,7 +25,8 @@ describe('currículo', () => {
       'Raising and lowering indexes',
       'Flat operators',
     ]);
-    expect(curriculum.units.at(-1)!.id).toBe('ricci-properties');
+    // O curso Espaços Métricos vem depois, num índice à parte da ordem tensorial.
+    expect(tracks.at(-1)!.units.at(-1)!.id).toBe('ricci-properties');
   });
 
   it('cada unidade da trilha 1 tem lições e todos os 10 tipos de exercício aparecem na trilha', () => {

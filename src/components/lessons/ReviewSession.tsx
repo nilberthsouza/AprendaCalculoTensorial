@@ -7,6 +7,7 @@ import { useProgress } from '@/hooks/useProgress';
 import { recordAnswer } from '@/engine/progression/reducers';
 import { buildReviewSession, dueReviewItems, weakConcepts } from '@/engine/spaced-repetition/review';
 import type { Exercise } from '@/types/curriculum';
+import { playSound } from '@/utils/sounds';
 import { ExerciseView } from '../exercises/ExerciseView';
 import { ProgressBar } from '../progress/ProgressBar';
 
@@ -126,6 +127,7 @@ export function ReviewSession() {
         onSubmit={(correct) => {
           const res = recordAnswer(store.getState(), ex, { correct, firstTry: !retried.has(ex.id), review: true, now: new Date() });
           store.replace(res.state);
+          playSound(correct ? 'correct' : 'wrong', res.state.settings.soundEffects);
           setStats((s) => ({ correct: s.correct + (correct ? 1 : 0), wrong: s.wrong + (correct ? 0 : 1), xp: s.xp + res.xpGained }));
           if (!correct && !retried.has(ex.id)) {
             setRetried((r) => new Set(r).add(ex.id));
@@ -133,6 +135,7 @@ export function ReviewSession() {
           }
         }}
         onContinue={() => {
+          if (rest.length === 0) playSound('lesson-complete', state.settings.soundEffects);
           setAttempt((a) => a + 1);
           setCurrent(rest[0] ?? null);
           setRest(rest.slice(1));

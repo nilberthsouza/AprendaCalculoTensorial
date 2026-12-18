@@ -5,32 +5,36 @@ import { curriculum } from '@/curriculum';
 import { useProgress } from '@/hooks/useProgress';
 import { dueReviewItems } from '@/engine/spaced-repetition/review';
 import { completedLessonCount, lessonStatus, nextLesson, unitProgress, unitStatus, UNIT_STATUS_LABEL, type UnitStatus } from '@/engine/progression/status';
-import type { Track, Unit } from '@/types/curriculum';
+import { COURSES } from '@/curriculum/courses';
+import { courseOfTrack } from '@/engine/progression/curriculum-index';
+import type { CourseId, Track, Unit } from '@/types/curriculum';
 import { ProgressBar } from '../progress/ProgressBar';
 
 const ICON: Record<UnitStatus, string> = { locked: '🔒', available: '★', 'in-progress': '▶', completed: '✓', mastered: '👑' };
 
-export function LearningMap() {
+export function LearningMap({ course = 'tensor' }: { course?: CourseId }) {
+  const info = COURSES[course];
   const { state, hydrated } = useProgress();
-  const next = nextLesson(state, curriculum);
+  const next = nextLesson(state, curriculum, course);
   const due = hydrated ? dueReviewItems(state, curriculum, new Date()).length : 0;
   const [open, setOpen] = useState<string | null>(null);
   const openId = open ?? next?.unit.id ?? null;
+  const anyDone = curriculum.units.some((u) => curriculum.courseOfUnit.get(u.id) === course && u.lessons.some((l) => state.lessons[l.id]));
 
   return (
     <div className="map">
       <section className="hero" aria-labelledby="hero-t">
         <div>
-          <h1 id="hero-t">Aprenda tensores por pequenas descobertas</h1>
-          <p>Exercícios curtos, visuais e sem pressa. Sem conta, sem anúncios, sem vidas: erre à vontade e tente de novo.</p>
+          <h1 id="hero-t">{info.headline}</h1>
+          <p>{info.tagline}</p>
         </div>
         <div className="hero-actions">
           {next ? (
             <Link href={`/lesson/${next.lessonId}`} className="btn btn-primary">
-              {state.session?.lessonId === next.lessonId ? 'Continuar de onde parou' : state.xp === 0 ? 'Começar' : 'Próxima lição'}
+              {state.session?.lessonId === next.lessonId ? 'Continuar de onde parou' : !anyDone ? 'Começar' : 'Próxima lição'}
             </Link>
           ) : (
-            <span className="pill">Todo o conteúdo disponível foi concluído 🎉</span>
+            <span className="pill">Todo o conteúdo deste curso foi concluído 🎉</span>
           )}
           {due > 0 && (
             <Link href="/review/" className="btn btn-secondary">
@@ -40,7 +44,7 @@ export function LearningMap() {
         </div>
       </section>
 
-      {curriculum.tracks.map((track) => (
+      {curriculum.tracks.filter((t) => courseOfTrack(t) === course).map((track) => (
         <TrackSection key={track.id} track={track} openId={openId} setOpen={setOpen} />
       ))}
     </div>

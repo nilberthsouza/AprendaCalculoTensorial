@@ -15,7 +15,7 @@ Gratuito, sem anúncios, sem assinatura, sem conta, sem servidor. Tudo roda no s
   <img src="docs/img/jacobiano.png" alt="Figura interativa do jacobiano: grade polar, célula destacada e determinante" width="240">
 </p>
 
-> **Estado:** Milestones 1–7 (conteúdo) — Trilhas 1 a 20 jogáveis (55 lições, 19 visualizações): álgebra tensorial, cálculo e coordenadas, formas diferenciais, métrica, geodésicas, derivada covariante, colchete de Lie, torção, Riemann e Ricci. As visualizações de curvatura do M7 ainda não existem (veja o [Roadmap](#roadmap)).
+> **Estado:** Milestones 1–7 (conteúdo) — Trilhas 1 a 20 jogáveis (55 lições, 19 visualizações): álgebra tensorial, cálculo e coordenadas, formas diferenciais, métrica, geodésicas, derivada covariante, colchete de Lie, torção, Riemann e Ricci. As visualizações de curvatura do M7 ainda não existem (veja o [Roadmap](#roadmap)). Há também o curso **Espaços Métricos Academy** (`/metricos/`, 10 níveis: bolas, continuidade, conexidade, sequências, completude e compacidade), com tema próprio.
 
 ## Objetivos pedagógicos
 O aluno não decora definições; aprende a **identificar estruturas, reconhecer padrões, interpretar notações, relacionar fórmulas com geometria, executar operações simples e entender o significado de cada operação**.
@@ -129,3 +129,5 @@ Este projeto usa a **[PolyForm Noncommercial License 1.0.0](https://polyformproj
 - ⚠️ Esta **não é uma licença open source aprovada pela OSI** (a restrição de uso comercial a torna “source-available”). Não a confunda com MIT, Apache ou GPL.
 
 Leia o texto da licença para os termos exatos (inclusive organizações sem fins lucrativos e instituições de ensino, que a licença trata como usos permitidos).
+
+- **Group Theory Academy** (`/grupos/`): 10 níveis de teoria de grupos, do conceito de grupo a ações e classificação de abelianos finitos.

@@ -76,8 +76,8 @@ Erros recentes retiram o domínio.
 - Exercícios removidos do currículo são ignorados. “Conceitos com mais dificuldade” = conceitos com ≥ 2 respostas e < 80% de acerto recente.
 
 ## 10. Persistência
-- Chave `tensor-academy:progress` (localStorage), **schema versionado** (`SCHEMA_VERSION = 1`).
-- Salvo: lições concluídas, exercícios respondidos, taxa de acerto, sequência, XP (e nível derivado), progresso por unidade (derivado), exercícios a rever, sessão em andamento, configurações de acessibilidade, XP diário.
+- Chave `tensor-academy:progress` (localStorage), **schema versionado** (`SCHEMA_VERSION = 2`).
+- Salvo: lições concluídas, exercícios respondidos, taxa de acerto, sequência, XP (e nível derivado), progresso por unidade (derivado), exercícios a rever, sessão em andamento, configurações de som e acessibilidade, XP diário.
 - Acesso **somente** via `ProgressRepository` / `progressStore`. Componentes não tocam em `localStorage`.
 - Leitura tolerante: ausente, JSON quebrado, tipos errados, campos inválidos → descartados campo a campo; versão antiga → migrada; versão futura → leitura do que for compatível. Nunca lança erro.
 - Falha de gravação (cota/modo privado) → fallback em memória.
@@ -86,3 +86,10 @@ Erros recentes retiram o domínio.
 
 ## 11. Regras matemáticas e de notação
 Ver `CLAUDE.md` (seção “Regras matemáticas e de notação”). Resumo: vetor `\vec{v}`; nova base `\tilde{\vec{e}}`; bases `B = \{\vec{e}_1,\vec{e}_2\}`; forward `F` (colunas = nova base na antiga), backward `F^{-1}`; componentes de vetor `\tilde v = F^{-1}v`; de covetor `\tilde\alpha = F^T\alpha`; métrica `\tilde g = F^T g F`.
+
+## Cursos
+- Cada trilha pertence a um curso (`Track.course`, padrão `tensor`). O desbloqueio em cadeia vale só dentro do curso: o primeiro nível de cada curso está sempre liberado e nenhum exige o outro.
+- XP, nível, sequência, revisão e domínio são compartilhados entre cursos (mesmo schema, sem migração).
+- Ids do curso Espaços Métricos: unidade `em-<slug>`, lição `<unidade>-<n>`, exercício `<unidade>-ex<n>`.
+
+- Cursos: `CourseId = 'tensor' | 'metric' | 'group'`. Cada curso encadeia o desbloqueio apenas internamente; a 1ª unidade de cada curso é sempre liberada. Convenção de permutações em Group Theory: (στ)(x)=σ(τ(x)).

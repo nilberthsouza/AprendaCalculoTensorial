@@ -1,6 +1,6 @@
 import type { ExerciseType } from './curriculum';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export interface ExerciseRecord {
   attempts: number;
@@ -49,6 +49,7 @@ export interface Settings {
   reducedMotion: boolean;
   highContrast: boolean;
   largeText: boolean;
+  soundEffects: boolean;
 }
 
 export interface DailyRecord {

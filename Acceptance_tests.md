@@ -110,6 +110,10 @@ Legenda: **[A]** automatizado (arquivo de teste) · **[M]** manual/pós-deploy. 
 - **AC-M6-04** [M] Em 375 px nenhuma lição rola a página na horizontal; interação em desktop e toque.
 - **AC-M6-05** [M] Publicado e verificado na URL do Pages.
 
+## Efeitos sonoros
+- **AC-SOM-01** [A] Os arquivos existem; toca ao abrir a lição, no acerto e no erro; nada toca com o ajuste desligado; autoplay bloqueado não gera erro; progresso da v1 migra com som ligado (`tests/sounds.test.tsx`).
+- **AC-SOM-02** [M] No navegador, os quatro sons são audíveis, inclusive na revisão e com o `basePath` do Pages.
+
 ## Milestone 7 — Curvatura e geometria avançada
 - **AC-M7-01** [A] Mesmos requisitos de estrutura e conferência de AC-M3-01/02 para as Trilhas 18–20 (≥ 10 exercícios por unidade, ≥ 5 formatos, os 10 formatos no milestone, cada resposta escrita com conferência independente).
 - **AC-M7-02** [A] O colchete, o fluxo, a torção a partir de Γ, R^i_{jkl}, Ric, R, K e √det g conferem numericamente (`src/math/curvature.ts`); as simetrias de R_{ijkl}, a primeira identidade de Bianchi e Ric = K g em 2D valem em três métricas.
@@ -120,3 +124,15 @@ Legenda: **[A]** automatizado (arquivo de teste) · **[M]** manual/pós-deploy. 
 
 ## Milestones 8–9
 Critérios detalhados em cada issue do GitHub (seção “Critérios de aceitação”) e acrescentados a este arquivo quando o milestone for iniciado.
+
+## Curso Espaços Métricos Academy
+- **AC-EM-01** O mapa em `/metricos/` mostra os 10 níveis na ordem pedida, com o 1º liberado sem concluir nada do curso tensorial. [A: `tests/metric-spaces.test.tsx`]
+- **AC-EM-02** Concluir o curso tensorial não é pré-requisito do métrico, nem o inverso. [A]
+- **AC-EM-03** Todas as respostas escritas do curso têm conferência numérica independente; os 10 formatos aparecem no curso; nenhum `$…$` dentro de negrito. [A]
+- **AC-EM-04** A exportação contém `metricos/index.html`, as 10 lições e a marca ao lado da Tensor Academy. [A: `check-export.mjs`]
+- **AC-EM-05** Revisão matemática independente do conteúdo. [M] pendente.
+
+- AC-GR-01: 10 níveis `gr-*` válidos, ≥10 exercícios e ≥5 formatos por unidade; os 10 formatos aparecem no curso.
+- AC-GR-02: 1ª unidade liberada sem concluir outros cursos; rota `/grupos/` e tema distintos.
+- AC-GR-03: toda resposta numérica escrita/mental é conferida por cálculo independente (`src/math/groups.ts`).
+- AC-GR-04: `CyclicClock` renderiza sem NaN/erro KaTeX; exportação contém `grupos/index.html` e lições `gr-*`.

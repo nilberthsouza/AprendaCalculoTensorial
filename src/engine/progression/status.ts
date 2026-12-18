@@ -1,4 +1,4 @@
-import type { Unit } from '@/types/curriculum';
+import type { CourseId, Unit } from '@/types/curriculum';
 import type { ProgressState } from '@/types/progress';
 import type { CurriculumIndex } from './curriculum-index';
 import { isConceptMastered } from './mastery';
@@ -28,6 +28,8 @@ export function isUnitUnlocked(state: ProgressState, unit: Unit, idx: Curriculum
   const i = idx.unitIndex.get(unit.id);
   if (i === undefined) return false;
   if (i === 0) return true;
+  // O primeiro nível de cada curso está sempre liberado: os cursos são independentes entre si.
+  if (idx.courseOfUnit.get(idx.units[i - 1]!.id) !== idx.courseOfUnit.get(unit.id)) return true;
   return isUnitCompleted(state, idx.units[i - 1]!);
 }
 
@@ -59,12 +61,17 @@ export function lessonStatus(state: ProgressState, unit: Unit, lessonId: string,
   return state.session?.lessonId === lessonId ? 'in-progress' : 'available';
 }
 
-/** Próxima lição recomendada (primeira não concluída desbloqueada), ou null. */
-export function nextLesson(state: ProgressState, idx: CurriculumIndex): { unit: Unit; lessonId: string } | null {
+/**
+ * Próxima lição recomendada (primeira não concluída desbloqueada), ou null.
+ * Com `course`, só considera aquele curso (a sessão em andamento só conta se for dele).
+ */
+export function nextLesson(state: ProgressState, idx: CurriculumIndex, course?: CourseId): { unit: Unit; lessonId: string } | null {
   if (state.session && idx.lessonsById.has(state.session.lessonId)) {
-    return { unit: idx.unitOfLesson.get(state.session.lessonId)!, lessonId: state.session.lessonId };
+    const u = idx.unitOfLesson.get(state.session.lessonId)!;
+    if (!course || idx.courseOfUnit.get(u.id) === course) return { unit: u, lessonId: state.session.lessonId };
   }
   for (const u of idx.units) {
+    if (course && idx.courseOfUnit.get(u.id) !== course) continue;
     for (const l of u.lessons) {
       const st = lessonStatus(state, u, l.id, idx);
       if (st === 'available' || st === 'in-progress') return { unit: u, lessonId: l.id };

@@ -129,8 +129,13 @@ export interface Unit {
   plannedMilestone?: number;
 }
 
+/** Curso (marca) a que uma trilha pertence. Ausente = 'tensor' (Tensor Academy). */
+export type CourseId = 'tensor' | 'metric' | 'group';
+
 export interface Track {
   id: string;
+  /** Curso da trilha; define a marca, o tema de cores e o encadeamento do desbloqueio. */
+  course?: CourseId;
   number: number;
   title: string;
   color: string;
