@@ -10,7 +10,7 @@ export const qcOperadores: Unit = {
   title: 'Bases, operadores e matrizes especiais',
   summary: 'Bases ortonormais, matrizes como operadores lineares, autovalores e autovetores, matrizes hermitianas e unitárias.',
   prerequisites: ['qc-complexos'],
-  objectives: ['Reconhecer uma base ortonormal e calcular coordenadas.', 'Aplicar uma matriz a um vetor e ler suas colunas.', 'Calcular o adjunto $A^\\dagger$ e autovalores simples.', 'Distinguir matrizes hermitianas de unitárias.'],
+  objectives: ['Reconhecer uma base ortonormal e calcular coordenadas.', 'Aplicar uma matriz a um vetor e ler suas colunas.', 'Calcular o adjunto A† e autovalores simples.', 'Distinguir matrizes hermitianas de unitárias.'],
   lessons: (() => {
     const c = card(1);
     return [

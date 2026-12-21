@@ -10,7 +10,7 @@ export const qcAlgoritmos1: Unit = {
   title: 'Algoritmos: Deutsch-Jozsa, Bernstein-Vazirani e Grover',
   summary: 'Oráculos, fase cinética, paralelismo por interferência e busca com amplificação de amplitude.',
   prerequisites: ['qc-circuitos'],
-  objectives: ['Explicar o que é um oráculo e o truque da fase cinética.', 'Aplicar o esquema $H^{\\otimes n}$–oráculo–$H^{\\otimes n}$.', 'Simular uma iteração de Grover com $N=4$.'],
+  objectives: ['Explicar o que é um oráculo e o truque da fase cinética.', 'Aplicar o esquema H⊗ⁿ – oráculo – H⊗ⁿ.', 'Simular uma iteração de Grover com N = 4.'],
   lessons: (() => {
     const c = card(1);
     return [

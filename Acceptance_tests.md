@@ -145,3 +145,8 @@ Critérios detalhados em cada issue do GitHub (seção “Critérios de aceitaç
 - AC-MA-02: as 7 ilhas e suas lições seguem os tópicos pedidos; cada ilha tem lacunas (`complete`), identificação de erros (`error`), ordenação/associação e múltipla escolha; os 10 formatos A–J aparecem no curso.
 - AC-MA-03: cartões de explicação diluídos: cada lição abre com cartão, no máximo 2 seguidos e com exercício antes do último cartão.
 - AC-MA-04: toda resposta numérica escrita/mental é conferida por cálculo independente (`src/math/mechanics.ts`); `PhasePortrait` renderiza sem NaN/erro KaTeX; a exportação contém `mecanica/index.html` e as lições `ma-*`.
+
+- AC-QC-01: 1ª unidade (`qc-complexos`) liberada sem concluir outros cursos; rota `/quantica/` e tema distintos; 12 níveis em ordem.
+- AC-QC-02: os temas dos 8 módulos pedidos aparecem no conteúdo; cada nível tem ≥ 10 exercícios em ≥ 5 formatos, ≥ 3 cartões e exercício de nível ≥ 5; os 10 formatos A–J aparecem no curso; todo conceito tem rótulo.
+- AC-QC-03: toda resposta escrita (número, vetor, matriz) é conferida por cálculo independente (`src/math/quantum.ts`); o teste falha se uma resposta nova ficar sem conferência; fatos dos cartões (identidades das portas, algoritmos, teletransporte, síndrome) são verificados por simulação.
+- AC-QC-04: `BlochSphere` renderiza sem NaN/erro KaTeX nos dois modos; a exportação contém `quantica/index.html` e as lições `qc-*`.

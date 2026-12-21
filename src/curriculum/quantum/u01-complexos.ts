@@ -10,7 +10,7 @@ export const qcComplexos: Unit = {
   title: 'Números complexos e vetores em ℂⁿ',
   summary: 'Complexos, conjugado, módulo e fase; vetores com entradas complexas, norma, normalização e produto interno.',
   prerequisites: [],
-  objectives: ['Somar, multiplicar e conjugar números complexos.', 'Calcular módulo e usar a forma polar $e^{i\\theta}$.', 'Calcular norma e normalizar vetores de $\\mathbb C^n$.', 'Calcular o produto interno conjugando o primeiro vetor.'],
+  objectives: ['Somar, multiplicar e conjugar números complexos.', 'Calcular o módulo e usar a forma polar e^{iθ} (fase).', 'Calcular a norma e normalizar vetores de ℂⁿ.', 'Calcular o produto interno conjugando o primeiro vetor.'],
   lessons: (() => {
     const c = card(1);
     return [

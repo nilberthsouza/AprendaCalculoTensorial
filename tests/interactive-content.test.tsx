@@ -96,6 +96,9 @@ const expected: Record<string, Mat> = {
   'gr-isomorfismo-ex32': row(Array.from({ length: 12 }, (_, x) => x).filter((x) => (3 * x) % 12 === 0)),
   'gr-acoes-ex32': row([16, 2, 4, 2]),
   'gr-produto-ex32': row([1, 2, 2, 2]),
+  // Quantum Academy (conferência completa em tests/quantum.test.tsx): Z na base em que é diagonal; √2·H
+  'qc-operadores-ex17': [[1, 0], [0, -1]],
+  'qc-portas1-ex16': [[1, 1], [1, -1]],
 };
 
 describe('exercícios de montar: cobertura', () => {

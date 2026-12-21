@@ -10,7 +10,7 @@ export const qcQubit: Unit = {
   title: 'O qubit e a esfera de Bloch',
   summary: 'Estados de um qubit, a esfera de Bloch e medições na base computacional e em outras bases.',
   prerequisites: ['qc-dirac'],
-  objectives: ['Descrever um qubit como vetor normalizado de $\\mathbb C^2$.', 'Localizar estados notáveis na esfera de Bloch.', 'Calcular probabilidades de medição em bases $Z$, $X$ e $Y$.'],
+  objectives: ['Descrever um qubit como vetor normalizado de ℂ².', 'Localizar estados notáveis na esfera de Bloch.', 'Calcular probabilidades de medição nas bases Z, X e Y.'],
   lessons: (() => {
     const c = card(1);
     return [

@@ -8,9 +8,9 @@ const { card, ch, num, vc, mt, mb, od } = unitKit('qc-portas1');
 export const qcPortas1: Unit = {
   id: 'qc-portas1',
   title: 'Portas de um qubit',
-  summary: 'Identidade, Pauli X, Y e Z, Hadamard, S, T e rotações $R_x,R_y,R_z$ como unitárias e como rotações da esfera de Bloch.',
+  summary: 'Identidade, Pauli X, Y e Z, Hadamard, S, T e rotações Rx, Ry e Rz como unitárias e como rotações da esfera de Bloch.',
   prerequisites: ['qc-multiqubit'],
-  objectives: ['Aplicar I, X, Y, Z, H, S, T a estados.', 'Usar as relações $H^2=I$, $S^2=Z$, $T^2=S$, $HZH=X$.', 'Interpretar portas como rotações da esfera de Bloch.'],
+  objectives: ['Aplicar I, X, Y, Z, H, S e T a estados.', 'Usar as relações H² = I, S² = Z, T² = S e HZH = X.', 'Interpretar portas como rotações da esfera de Bloch.'],
   lessons: (() => {
     const c = card(1);
     return [

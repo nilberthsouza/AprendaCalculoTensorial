@@ -10,7 +10,7 @@ export const qcCircuitos: Unit = {
   title: 'Circuitos quânticos',
   summary: 'Composição de portas, ordem das operações, simulação matricial e resultados probabilísticos de medição.',
   prerequisites: ['qc-portas2'],
-  objectives: ['Converter um circuito na matriz $U_n\\cdots U_1$.', 'Aplicar portas a qubits específicos com $A\\otimes I$.', 'Simular um circuito de 2 qubits com vetores.', 'Prever a distribuição de resultados de medição.'],
+  objectives: ['Converter um circuito na matriz U = Uₙ⋯U₂U₁.', 'Aplicar portas a qubits específicos com A⊗I.', 'Simular um circuito de 2 qubits com vetores.', 'Prever a distribuição de resultados de medição.'],
   lessons: (() => {
     const c = card(1);
     return [

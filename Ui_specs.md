@@ -113,3 +113,6 @@ Terceira marca no topo (triângulo com seta de rotação), tema fúcsia `html[da
 
 ### Mecânica Analítica Academy
 Marca no topo (pêndulo com arco de oscilação), tema laranja `html[data-course='mechanics']`. Rota `/mecanica/`. Visualização `PhasePortrait` (oscilador e pêndulo; controle da energia E; separatriz tracejada). Cada lição abre com um cartão e **intercala** cartões e exercícios (no máximo 2 cartões seguidos), nunca despeja a teoria toda no início.
+
+### Quantum Academy
+Marca no topo (esfera com ket), tema ciano `html[data-course='quantum']`; verde segue reservado a acertos. Rota `/quantica/`. Visualização `BlochSphere`: esfera de Bloch em projeção oblíqua com eixos x, y e |0⟩/|1⟩, controles de θ e φ (passo de 15°) e leitura das coordenadas (x, y, z) e de P(0); no modo `interactive={false}` é só figura.

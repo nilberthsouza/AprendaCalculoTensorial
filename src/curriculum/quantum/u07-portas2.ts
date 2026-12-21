@@ -10,7 +10,7 @@ export const qcPortas2: Unit = {
   title: 'Portas de dois e três qubits',
   summary: 'CNOT, CZ, SWAP e Toffoli: portas controladas, emaranhamento e lógica reversível.',
   prerequisites: ['qc-portas1'],
-  objectives: ['Escrever e aplicar CNOT, CZ, SWAP e Toffoli.', 'Criar um estado de Bell com $H$ e CNOT.', 'Entender por que portas controladas criam emaranhamento.'],
+  objectives: ['Escrever e aplicar CNOT, CZ, SWAP e Toffoli.', 'Criar um estado de Bell com H e CNOT.', 'Entender por que portas controladas criam emaranhamento.'],
   lessons: (() => {
     const c = card(1);
     return [

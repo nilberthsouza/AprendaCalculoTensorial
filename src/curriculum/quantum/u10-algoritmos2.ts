@@ -10,7 +10,7 @@ export const qcAlgoritmos2: Unit = {
   title: 'QFT, Shor e teletransporte quântico',
   summary: 'A transformada de Fourier quântica, a ideia de busca de período do algoritmo de Shor e o protocolo de teletransporte.',
   prerequisites: ['qc-algoritmos1'],
-  objectives: ['Escrever a matriz $F_N$ e aplicá-la a estados simples.', 'Explicar a redução da fatoração à busca da ordem $r$.', 'Executar o protocolo de teletransporte e as correções de Bob.'],
+  objectives: ['Escrever a matriz F_N e aplicá-la a estados simples.', 'Explicar a redução da fatoração à busca da ordem r.', 'Executar o protocolo de teletransporte e as correções de Bob.'],
   lessons: (() => {
     const c = card(1);
     return [

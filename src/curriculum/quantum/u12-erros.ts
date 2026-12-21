@@ -10,7 +10,7 @@ export const qcErros: Unit = {
   title: 'Decoerência, ruído e correção de erros',
   summary: 'Como o ambiente destrói a coerência, canais de ruído simples e o código de repetição de 3 qubits.',
   prerequisites: ['qc-densidade'],
-  objectives: ['Explicar decoerência como perda de coerências.', 'Aplicar canais de bit-flip e phase-flip a $\\rho$.', 'Usar a síndrome do código de 3 qubits para corrigir um erro $X$.', 'Entender por que a correção quântica não clona nem mede o dado.'],
+  objectives: ['Explicar decoerência como perda de coerências.', 'Aplicar canais de bit-flip e phase-flip a ρ.', 'Usar a síndrome do código de 3 qubits para corrigir um erro X.', 'Entender por que a correção quântica não clona nem mede o dado.'],
   lessons: (() => {
     const c = card(1);
     return [

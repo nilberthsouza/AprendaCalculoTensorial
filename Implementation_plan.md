@@ -79,3 +79,5 @@ M1 (MVP) → M2 (expande Trilha 1) → M3 (calc/coordenadas) → M4 (formas) →
 - Interatividade: `ExerciseView` (OrderAnswer/GridAnswer/MatchAnswer com DnD), `src/curriculum/interactive/{apply,tensor,courses}.ts` (`withInteractive` acrescenta exercícios às lições por id), helper `matrixBuild`.
 
 - Mecânica Analítica Academy: `src/curriculum/mechanics/` (`kit.ts` com numeração automática de ids e posição rotacionada da alternativa correta), `src/math/mechanics.ts`, `PhasePortrait`, rota `/mecanica/`, `COURSE_RANK.mechanics = 4`.
+
+- Quantum Academy: `src/curriculum/quantum/` (`kit.ts`, `u01…u12`), `src/math/quantum.ts`, `BlochSphere`, rota `/quantica/`, `COURSE_RANK.quantum = 3`.

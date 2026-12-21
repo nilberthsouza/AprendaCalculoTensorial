@@ -10,7 +10,7 @@ export const qcMultiqubit: Unit = {
   title: 'Sistemas de múltiplos qubits',
   summary: 'Produto tensorial, bases de dois qubits, representação matricial, estados separáveis e emaranhados.',
   prerequisites: ['qc-qubit'],
-  objectives: ['Calcular produtos de Kronecker de vetores e matrizes.', 'Escrever estados de dois qubits na base $|00\\rangle,\\dots,|11\\rangle$.', 'Testar separabilidade com $c_{00}c_{11}-c_{01}c_{10}$.', 'Reconhecer estados de Bell.'],
+  objectives: ['Calcular produtos de Kronecker de vetores e matrizes.', 'Escrever estados de dois qubits na base |00⟩, …, |11⟩.', 'Testar separabilidade com c00·c11 − c01·c10.', 'Reconhecer estados de Bell.'],
   lessons: (() => {
     const c = card(1);
     return [
