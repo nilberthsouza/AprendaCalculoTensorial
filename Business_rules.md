@@ -4,6 +4,7 @@ Fonte única das regras implementadas em `src/engine/**` e `src/storage/**`. Qua
 
 ## 1. Estrutura do currículo
 - **Trilha → Unidade → Lição → Passos.** Um passo é `learn` (explicação curta + visual) ou `exercise`.
+- **Explicações diluídas:** cartões `learn` não ficam todos no início. O 1º abre a lição e os demais são intercalados entre os exercícios (`spreadExplanations` em `helpers.ts`, aplicado por `lesson()`); no máximo 3 cartões seguidos. Lições onde a teoria precisa vir antes de um exercício específico passam `order` explícito a `lesson()`.
 - A **ordem oficial** (20 trilhas, ver `src/curriculum/planned.ts` e `src/curriculum/tensor-algebra/`) não pode ser alterada, reordenada nem ter tópicos eliminados ou antecipados. Teste: `tests/curriculum.test.ts`.
 - Unidades sem lições são **planejadas**: aparecem no mapa (“Em breve — Milestone N”), nunca são jogáveis e nunca são marcadas como concluídas. (Desde o M7 todas as unidades do currículo têm conteúdo; o mecanismo continua coberto por teste.)
 - Todo conteúdo é declarativo e validado (`validateCurriculum`): ids únicos, enunciado e explicação não vazios, ≥ 1 conceito, resposta correta existente nas alternativas etc.

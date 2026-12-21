@@ -111,8 +111,38 @@ export function ordering(c: Common & { items: string[]; distractors?: string[] }
   return { kind: 'exercise', exercise: ex };
 }
 
-export function lesson(id: string, title: string, summary: string, steps: LessonStep[]): Lesson {
-  return { id, title, summary, steps };
+/**
+ * Intercala os cartões de explicação entre os exercícios. Autores escrevem "todos os cartões, depois
+ * todos os exercícios"; despejar tudo no início cansa (vários cartões seguidos sem prática). Regra:
+ * o 1º cartão abre a lição e o k-ésimo dos m cartões entra antes do exercício ⌊(k-1)·n/m⌋ — assim a
+ * teoria aparece "no meio" da prática, perto do que será cobrado. Preserva a ordem relativa dos
+ * cartões e a dos exercícios. Só age se os cartões forem todos contíguos no início.
+ */
+export function spreadExplanations(steps: LessonStep[]): LessonStep[] {
+  const m = steps.findIndex((s) => s.kind !== 'learn');
+  const learns = m < 0 ? steps.length : m;
+  if (learns < 2 || steps.slice(learns).some((s) => s.kind === 'learn')) return steps;
+  const exercises = steps.slice(learns);
+  const n = exercises.length;
+  const out: LessonStep[] = [];
+  let next = 0;
+  for (let e = 0; e <= n; e++) {
+    while (next < learns && Math.floor((next * n) / learns) <= e) out.push(steps[next++]!);
+    if (e < n) out.push(exercises[e]!);
+  }
+  return out;
+}
+
+/**
+ * `order` (opcional) fixa a ordem final por índices dos `steps` como escritos — para lições em que
+ * a teoria precisa vir exatamente antes de certos exercícios. Deve ser uma permutação completa.
+ */
+export function lesson(id: string, title: string, summary: string, steps: LessonStep[], order?: number[]): Lesson {
+  if (order) {
+    if (order.length !== steps.length || new Set(order).size !== steps.length || order.some((i) => !steps[i])) throw new Error(`Ordem inválida na lição ${id}`);
+    return { id, title, summary, steps: order.map((i) => steps[i]!) };
+  }
+  return { id, title, summary, steps: spreadExplanations(steps) };
 }
 
 /** Lacuna visual em expressões "complete a expressão". */

@@ -165,3 +165,38 @@ describe('Revisão matemática (#21) — regressões', () => {
     expect(JSON.stringify(tracks)).not.toMatch(/\\epsilon/);
   });
 });
+
+describe('explicações diluídas entre as perguntas', () => {
+  const lessons = [...curriculum.lessonsById.values()];
+
+  it('a lição abre com um cartão e nunca tem mais de 3 cartões de explicação seguidos', () => {
+    for (const l of lessons) {
+      if (!l.steps.some((s) => s.kind === 'learn')) continue;
+      expect(l.steps[0]!.kind, l.id).toBe('learn');
+      let run = 0;
+      for (const s of l.steps) {
+        run = s.kind === 'learn' ? run + 1 : 0;
+        expect(run, `${l.id}: cartões demais seguidos`).toBeLessThanOrEqual(3);
+      }
+    }
+  });
+
+  it('lições com 2+ cartões têm exercício antes do último cartão (teoria no meio da prática)', () => {
+    for (const l of lessons) {
+      const idx = l.steps.map((s, i) => (s.kind === 'learn' ? i : -1)).filter((i) => i >= 0);
+      if (idx.length < 2) continue;
+      expect(l.steps.slice(0, idx.at(-1)).some((s) => s.kind === 'exercise'), l.id).toBe(true);
+    }
+  });
+
+  it('spreadExplanations preserva a ordem relativa e o conjunto de passos', async () => {
+    const { spreadExplanations, learn, choice } = await import('@/curriculum/helpers');
+    const L = [1, 2, 3, 4].map((i) => learn(`x-l${i}`, 't', 'b'));
+    const E = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => choice('naming', { id: `x-ex${i}`, d: 1, concepts: ['c'], prompt: 'p', choices: ['a', 'b'], correct: 0, explanation: 'e' }));
+    const out = spreadExplanations([...L, ...E]);
+    expect(out).toHaveLength(12);
+    expect(out.filter((s) => s.kind === 'learn')).toEqual(L);
+    expect(out.filter((s) => s.kind === 'exercise')).toEqual(E);
+    expect(out.map((s) => (s.kind === 'learn' ? 'L' : 'E')).join('')).toBe('LEELEELEELEE');
+  });
+});

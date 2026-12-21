@@ -249,9 +249,10 @@ describe('fluxo completo de uma lição (usuário real)', () => {
     const { unmount } = render(<LessonPlayer lessonId="ta-forward-1" />);
     expect(screen.getByRole('heading', { name: 'Vetores, bases e componentes' })).toBeInTheDocument();
 
-    // passos de explicação
-    playCurrentStep();
-    playCurrentStep();
+    // cartão de explicação que abre a lição (os demais ficam intercalados entre os exercícios)
+    const stepAt = () => lesson.steps[progressStore.getState().session!.queue[0]!]!;
+    expect(stepAt().kind).toBe('learn');
+    while (stepAt().kind === 'learn') playCurrentStep();
     // primeiro exercício: erra de propósito
     const first = lesson.steps[progressStore.getState().session!.queue[0]!]!;
     expect(first.kind).toBe('exercise');
@@ -264,9 +265,8 @@ describe('fluxo completo de uma lição (usuário real)', () => {
     expect(progressStore.getState().xp).toBe(0);
     expect(progressStore.getState().session!.queue.at(-1)).toBe(lesson.steps.indexOf(first));
 
-    // acerta mais dois e então "fecha o navegador"
-    playCurrentStep();
-    playCurrentStep();
+    // acerta mais dois (passando por eventuais cartões intercalados) e então "fecha o navegador"
+    while (progressStore.getState().xp < 20) playCurrentStep();
     const xpBefore = progressStore.getState().xp;
     expect(xpBefore).toBe(20);
     const queueBefore = [...progressStore.getState().session!.queue];
