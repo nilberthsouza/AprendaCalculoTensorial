@@ -42,6 +42,30 @@ export function GroupMark() {
   );
 }
 
+/** Marca do curso Quântica: o ket |ψ⟩ dentro de um círculo (esfera de Bloch vista de lado). */
+export function QuantumMark() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden focusable="false">
+      <circle cx="16" cy="16" r="11" fill="rgba(255,255,255,0.18)" stroke="#fff" strokeWidth="2" />
+      <ellipse cx="16" cy="16" rx="11" ry="4" fill="none" stroke="#fff" strokeWidth="1.2" strokeDasharray="2.5 2" />
+      <line x1="16" y1="16" x2="22" y2="8.5" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="22" cy="8.5" r="2" fill="#fff" />
+    </svg>
+  );
+}
+
+/** Marca do curso Mecânica Analítica: um pêndulo (pivô, haste, massa e arco de oscilação). */
+export function MechanicsMark() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden focusable="false">
+      <path d="M7 22 A12 12 0 0 0 25 22" fill="none" stroke="#fff" strokeWidth="1.4" strokeDasharray="2.5 2.5" opacity="0.7" />
+      <line x1="16" y1="5" x2="22" y2="21" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="16" cy="5" r="2" fill="#fff" />
+      <circle cx="22.4" cy="22.2" r="3.6" fill="#fff" />
+    </svg>
+  );
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { state, hydrated } = useProgress();
   const path = (usePathname() ?? '/').replace(/\/?$/, '/');
@@ -77,6 +101,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </span>
             <span className="brand-name">Group Theory Academy</span>
           </Link>
+          <span className="brand-sep" aria-hidden />
+          <Link href="/quantica/" className={`brand brand-quantum ${course === 'quantum' ? 'brand-on' : 'brand-off'}`} aria-label="Quantum Academy — início" aria-current={path === '/quantica/' ? 'page' : undefined}>
+            <span className="brand-mark" aria-hidden>
+              <QuantumMark />
+            </span>
+            <span className="brand-name">Quantum Academy</span>
+          </Link>
+          <span className="brand-sep" aria-hidden />
+          <Link href="/mecanica/" className={`brand brand-mechanics ${course === 'mechanics' ? 'brand-on' : 'brand-off'}`} aria-label="Mecânica Analítica Academy — início" aria-current={path === '/mecanica/' ? 'page' : undefined}>
+            <span className="brand-mark" aria-hidden>
+              <MechanicsMark />
+            </span>
+            <span className="brand-name">Mecânica Analítica Academy</span>
+          </Link>
         </div>
         <ul className="stats-bar" aria-label="Suas estatísticas">
           <li title="Sequência de dias" className="pill pill-streak">
@@ -95,7 +133,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </header>
       <nav className="nav" aria-label="Navegação principal">
         {nav.map((n) => {
-          const active = n.href === '/' || n.href === '/metricos/' ? path === n.href : path.startsWith(n.href);
+          const active = n.href === '/' || n.href === '/metricos/' || n.href === '/quantica/' ? path === n.href : path.startsWith(n.href);
           return (
             <Link key={n.href} href={n.href} className={`nav-item ${active ? 'nav-active' : ''}`} aria-current={active ? 'page' : undefined}>
               <span aria-hidden className="nav-icon">

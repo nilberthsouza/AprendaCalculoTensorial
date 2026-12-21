@@ -131,3 +131,4 @@ Este projeto usa a **[PolyForm Noncommercial License 1.0.0](https://polyformproj
 Leia o texto da licença para os termos exatos (inclusive organizações sem fins lucrativos e instituições de ensino, que a licença trata como usos permitidos).
 
 - **Group Theory Academy** (`/grupos/`): 10 níveis de teoria de grupos, do conceito de grupo a ações e classificação de abelianos finitos.
+- **Mecânica Analítica Academy** (`/mecanica/`): introdução + 7 ilhas (fundamentos, cálculo variacional, Lagrange, Hamilton, transformações canônicas, corpos rígidos, pequenas oscilações).

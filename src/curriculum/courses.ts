@@ -38,13 +38,31 @@ export const COURSES: Record<CourseId, Course> = {
     tagline: 'Grupos, subgrupos, permutações, Lagrange, homomorfismos, quocientes e ações — com exemplos pequenos que cabem na cabeça.',
     themeColor: '#c026d3',
   },
+  quantum: {
+    id: 'quantum',
+    name: 'Quantum Academy',
+    href: '/quantica/',
+    headline: 'Aprenda computação quântica pela álgebra linear',
+    tagline: 'Qubits, portas, circuitos e algoritmos como contas com vetores e matrizes — de cabeça, passo a passo, sem física pesada.',
+    themeColor: '#0891b2',
+  },
+  mechanics: {
+    id: 'mechanics',
+    name: 'Mecânica Analítica Academy',
+    href: '/mecanica/',
+    headline: 'Aprenda mecânica analítica pela ideia de energia e simetria',
+    tagline: 'Vínculos, princípio de Hamilton, Lagrange, Hamilton, espaço de fase, corpos rígidos e pequenas oscilações — um passo de cada vez.',
+    themeColor: '#ea580c',
+  },
 };
 
-export const COURSE_ORDER: CourseId[] = ['tensor', 'metric', 'group'];
+export const COURSE_ORDER: CourseId[] = ['tensor', 'metric', 'group', 'quantum', 'mechanics'];
 
 /** Curso a que uma rota pertence (apenas para o tema; páginas compartilhadas usam o curso padrão). */
 export function courseFromPath(path: string): CourseId {
   if (/^\/metricos(\/|$)/.test(path)) return 'metric';
   if (/^\/grupos(\/|$)/.test(path)) return 'group';
+  if (/^\/quantica(\/|$)/.test(path)) return 'quantum';
+  if (/^\/mecanica(\/|$)/.test(path)) return 'mechanics';
   return 'tensor';
 }

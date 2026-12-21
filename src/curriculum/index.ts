@@ -8,6 +8,8 @@ import { covariantUnits } from './covariant';
 import { curvatureUnits } from './curvature';
 import { metricSpacesTrack } from './metric-spaces';
 import { groupTheoryTrack } from './group-theory';
+import { quantumTrack } from './quantum';
+import { mechanicsTrack } from './mechanics';
 import { buildLaterTracks } from './planned';
 import { withInteractive } from './interactive/apply';
 import { tensorInteractive } from './interactive/tensor';
@@ -25,6 +27,12 @@ export const metricTracks: Track[] = withInteractive([metricSpacesTrack], metric
 /** Curso Group Theory Academy. */
 export const groupTracks: Track[] = withInteractive([groupTheoryTrack], groupInteractive);
 
-export const allTracks: Track[] = [...tracks, ...metricTracks, ...groupTracks];
+/** Curso Quantum Academy (computação quântica). */
+export const quantumTracks: Track[] = [quantumTrack];
+
+/** Curso Mecânica Analítica Academy. */
+export const mechanicsTracks: Track[] = [mechanicsTrack];
+
+export const allTracks: Track[] = [...tracks, ...metricTracks, ...groupTracks, ...quantumTracks, ...mechanicsTracks];
 
 export const curriculum = buildIndex(allTracks);

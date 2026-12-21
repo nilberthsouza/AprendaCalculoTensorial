@@ -126,6 +126,12 @@ a { color: var(--blue); }
 .brand-metric .brand-name, .brand-group .brand-name { white-space: nowrap; }
 .brand-group { --brand: #c026d3; --brand-dark: #8e1a9c; }
 .brand-group .brand-mark svg { width: 26px; height: 26px; display: block; }
+.brand-quantum { --brand: #0891b2; --brand-dark: #0e6f8a; }
+.brand-quantum .brand-name { white-space: nowrap; }
+.brand-quantum .brand-mark svg { width: 26px; height: 26px; display: block; }
+.brand-mechanics { --brand: #ea580c; --brand-dark: #b8420a; }
+.brand-mechanics .brand-name { white-space: nowrap; }
+.brand-mechanics .brand-mark svg { width: 26px; height: 26px; display: block; }
 /* Com três marcas, só a do curso ativo mostra o nome em telas médias. */
 @media (max-width: 1180px) { .brand-off .brand-name { display: none; } }
 .brand-name { font-size: 1.05rem; }
@@ -350,6 +356,60 @@ html[data-course='group'], [data-course='group'] {
 html[data-course='group'] :focus-visible { outline-color: var(--accent); }
 html[data-course='group'] .nav-active { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
 html[data-course='group'] .chip-on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); }
+
+/* ---------- Tema do curso Quantum (ciano) ---------- */
+html[data-course='quantum'], [data-course='quantum'] {
+  --accent: #0891b2;
+  --accent-dark: #0e6f8a;
+  --blue: #3d7be0;
+  --bg: #f1f9fb;
+  --surface-2: #e3f2f6;
+  --border: #cfe6ec;
+  --viz-bg: #eef8fa;
+  --viz-grid: #d4e8ee;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-course='quantum'], [data-course='quantum'] {
+    --accent: #22d3ee;
+    --accent-dark: #0e8fa8;
+    --blue: #7fb0ff;
+    --bg: #0e171b;
+    --surface: #152227;
+    --surface-2: #1c2f36;
+    --border: #2b4650;
+    --viz-bg: #122026;
+    --viz-grid: #223a44;
+  }
+}
+html[data-course='quantum'] :focus-visible { outline-color: var(--accent); }
+html[data-course='quantum'] .nav-active { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+html[data-course='quantum'] .chip-on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); }
+
+/* ---------- Tema do curso Mecânica Analítica (laranja) ---------- */
+html[data-course='mechanics'], [data-course='mechanics'] {
+  --accent: #ea580c;
+  --accent-dark: #b8420a;
+  --bg: #fff8f1;
+  --surface-2: #fdeedd;
+  --border: #f5dcc3;
+  --viz-bg: #fff6ec;
+  --viz-grid: #f3dfc9;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-course='mechanics'], [data-course='mechanics'] {
+    --accent: #fb923c;
+    --accent-dark: #c2570f;
+    --bg: #1c140e;
+    --surface: #271b12;
+    --surface-2: #33231a;
+    --border: #523a28;
+    --viz-bg: #231810;
+    --viz-grid: #3d2c1e;
+  }
+}
+html[data-course='mechanics'] :focus-visible { outline-color: var(--accent); }
+html[data-course='mechanics'] .nav-active { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+html[data-course='mechanics'] .chip-on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); }
 
 @media (max-width: 520px) {
   .match-cols { grid-template-columns: 1fr; }

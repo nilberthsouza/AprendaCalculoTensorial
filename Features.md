@@ -134,3 +134,5 @@ Conteúdo em 2026-12-15/16, **ainda não publicado**; issues #64–#71 continuam
 - **Group Theory Academy** (curso `group`, `/grupos/`): 10 níveis, 10 lições, 103 exercícios, visualização `CyclicClock`, tema fúcsia — Implemented/Validated (testes + exportação estática).
 
 - **Exercícios de montar e arrastar** (montar fórmula com peças distratoras, montar matriz numa grade, associar arrastando) em todas as 75 lições dos 3 cursos — Implemented/Validated (testes + exportação estática).
+
+- **Mecânica Analítica Academy** (curso `mechanics`, `/mecanica/`): módulo introdutório + 7 ilhas (fundamentos, cálculo variacional, Lagrange, Hamilton, transformações canônicas, corpos rígidos, pequenas oscilações), 8 unidades, 28 lições, 190 exercícios, 92 cartões (múltipla escolha, lacunas, ordenação/montagem, associação, identificação de erros, cálculo), cartões de explicação intercalados com a prática, visualização `PhasePortrait` (retrato de fase), tema laranja. Revisão espaçada e adaptativa herdadas do motor global — Implemented/Validated (testes + conferência independente das respostas numéricas).

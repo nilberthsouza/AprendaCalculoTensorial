@@ -10,12 +10,12 @@ const must = (cond, msg) => { if (!cond) errors.push(msg); };
 
 must(existsSync(out), 'pasta out/ não existe: rode npm run build');
 if (existsSync(out)) {
-  for (const f of ['index.html', 'metricos/index.html', 'grupos/index.html', 'review/index.html', 'progress/index.html', 'settings/index.html', '.nojekyll', '404.html']) must(existsSync(join(out, f)), `faltando out/${f}`);
+  for (const f of ['index.html', 'metricos/index.html', 'grupos/index.html', 'quantica/index.html', 'mecanica/index.html', 'review/index.html', 'progress/index.html', 'settings/index.html', '.nojekyll', '404.html']) must(existsSync(join(out, f)), `faltando out/${f}`);
 
   const lessonDir = join(out, 'lesson');
   const lessons = existsSync(lessonDir) ? readdirSync(lessonDir).filter((d) => existsSync(join(lessonDir, d, 'index.html'))) : [];
   must(lessons.length >= 67, `esperadas ≥ 67 páginas de lição, encontradas ${lessons.length}`);
-  for (const id of ['em-bolas-1', 'em-caminhos-1', 'gr-definicao-1', 'gr-produto-1']) must(lessons.includes(id), `faltando a lição do curso Espaços Métricos: ${id}`);
+  for (const id of ['em-bolas-1', 'em-caminhos-1', 'gr-definicao-1', 'gr-produto-1', 'ma-intro-1', 'ma-oscilacoes-3']) must(lessons.includes(id), `faltando a lição do curso Espaços Métricos: ${id}`);
 
   const html = existsSync(join(out, 'index.html')) ? readFileSync(join(out, 'index.html'), 'utf8') : '';
   must(html.includes('Tensor Academy'), 'index.html sem o título do projeto');

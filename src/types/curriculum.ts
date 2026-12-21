@@ -137,7 +137,7 @@ export interface Unit {
 }
 
 /** Curso (marca) a que uma trilha pertence. Ausente = 'tensor' (Tensor Academy). */
-export type CourseId = 'tensor' | 'metric' | 'group';
+export type CourseId = 'tensor' | 'metric' | 'group' | 'quantum' | 'mechanics';
 
 export interface Track {
   id: string;

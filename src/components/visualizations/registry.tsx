@@ -22,6 +22,8 @@ import { Geodesics } from './Geodesics';
 import { ParallelTransport } from './ParallelTransport';
 import { MetricBalls } from './MetricBalls';
 import { CyclicClock } from './CyclicClock';
+import { BlochSphere } from './BlochSphere';
+import { PhasePortrait } from './PhasePortrait';
 
 /** Registro das visualizações disponíveis para o conteúdo declarativo (VisualSpec.name). */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -47,6 +49,8 @@ export const VISUALIZATIONS: Record<string, ComponentType<any>> = {
   ParallelTransport,
   MetricBalls,
   CyclicClock,
+  BlochSphere,
+  PhasePortrait,
 };
 
 export function Visual({ spec }: { spec: VisualSpec }) {

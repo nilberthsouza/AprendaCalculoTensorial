@@ -140,3 +140,8 @@ Critérios detalhados em cada issue do GitHub (seção “Critérios de aceitaç
 - AC-MT-01: montar fórmula com distratores: só habilita Verificar com todas as casas preenchidas; usar distrator erra (toque e arraste).
 - AC-MT-02: montar matriz: toque e arraste preenchem a grade; tocar numa casa devolve o número; avaliação idêntica à matriz digitada.
 - AC-MT-03: toda lição dos 3 cursos tem ≥ 1 exercício de montar (fórmula ou matriz); cada curso tem as três interações; toda matriz montada é conferida por cálculo independente.
+
+- AC-MA-01: 1ª ilha (introdução) liberada sem concluir outros cursos; rota `/mecanica/` e tema distintos; concluir a introdução libera a ilha seguinte.
+- AC-MA-02: as 7 ilhas e suas lições seguem os tópicos pedidos; cada ilha tem lacunas (`complete`), identificação de erros (`error`), ordenação/associação e múltipla escolha; os 10 formatos A–J aparecem no curso.
+- AC-MA-03: cartões de explicação diluídos: cada lição abre com cartão, no máximo 2 seguidos e com exercício antes do último cartão.
+- AC-MA-04: toda resposta numérica escrita/mental é conferida por cálculo independente (`src/math/mechanics.ts`); `PhasePortrait` renderiza sem NaN/erro KaTeX; a exportação contém `mecanica/index.html` e as lições `ma-*`.

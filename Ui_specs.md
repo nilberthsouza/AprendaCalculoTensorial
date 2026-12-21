@@ -110,3 +110,6 @@ Terceira marca no topo (triângulo com seta de rotação), tema fúcsia `html[da
 - **Montar a matriz** (`written` com `grid`): grade com colchetes e banco de números; mesmo comportamento. O envio só habilita com todas as casas preenchidas.
 - **Associar**: arrastar um item da esquerda até o da direita, ou tocar um e depois o outro.
 - Alvo ao arrastar recebe contorno na cor do curso (`.drop-over`). Rótulos: “Montar a fórmula” / “Montar a matriz”.
+
+### Mecânica Analítica Academy
+Marca no topo (pêndulo com arco de oscilação), tema laranja `html[data-course='mechanics']`. Rota `/mecanica/`. Visualização `PhasePortrait` (oscilador e pêndulo; controle da energia E; separatriz tracejada). Cada lição abre com um cartão e **intercala** cartões e exercícios (no máximo 2 cartões seguidos), nunca despeja a teoria toda no início.

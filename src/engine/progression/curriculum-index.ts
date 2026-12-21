@@ -1,7 +1,7 @@
 import type { CourseId, Exercise, ExerciseType, Lesson, Track, Unit } from '@/types/curriculum';
 
 /** Ordem dos cursos no índice global (os testes e a navegação assumem Tensor primeiro). */
-const COURSE_RANK: Record<CourseId, number> = { tensor: 0, metric: 1, group: 2 };
+const COURSE_RANK: Record<CourseId, number> = { tensor: 0, metric: 1, group: 2, quantum: 3, mechanics: 4 };
 export const courseOfTrack = (t: Track): CourseId => t.course ?? 'tensor';
 
 export interface CurriculumIndex {

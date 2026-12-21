@@ -93,6 +93,7 @@ Ver `CLAUDE.md` (seção “Regras matemáticas e de notação”). Resumo: veto
 - XP, nível, sequência, revisão e domínio são compartilhados entre cursos (mesmo schema, sem migração).
 - Ids do curso Espaços Métricos: unidade `em-<slug>`, lição `<unidade>-<n>`, exercício `<unidade>-ex<n>`.
 
-- Cursos: `CourseId = 'tensor' | 'metric' | 'group'`. Cada curso encadeia o desbloqueio apenas internamente; a 1ª unidade de cada curso é sempre liberada. Convenção de permutações em Group Theory: (στ)(x)=σ(τ(x)).
+- Cursos: `CourseId = 'tensor' | 'metric' | 'group' | 'quantum' | 'mechanics'`. Cada curso encadeia o desbloqueio apenas internamente; a 1ª unidade de cada curso é sempre liberada. Convenção de permutações em Group Theory: (στ)(x)=σ(τ(x)).
 
 - Exercícios de montar: `ordering.distractors` não podem repetir nem igualar itens; `written.grid.tokens` devem conter todas as entradas da matriz-resposta (multiconjunto) e só números. A ordem exata dos itens é a resposta; por isso fórmulas com fatores que comutam devem ter os fatores agrupados numa só peça.
+- Mecânica Analítica: convenções declaradas no curso — $L=T-V$; $p_j=\partial L/\partial\dot q_j$; $H=\sum p_j\dot q_j-L$; parêntese de Poisson $\{f,g\}=\sum(\partial_{q}f\,\partial_{p}g-\partial_{p}f\,\partial_{q}g)$ (logo $\{q,p\}=1$); $I_{ij}=\sum m(r^2\delta_{ij}-x_ix_j)$; $\theta$ do pêndulo medido da vertical para baixo; $g=10$ m/s² nas contas de cabeça. Ids: unidades `ma-*`, lições `ma-<unidade>-<n>`, exercícios `ma-<unidade>-ex<n>`, cartões `ma-<unidade>-<n>-l<k>`.
