@@ -12,15 +12,15 @@ type ChoiceKind = 'complete' | 'pattern' | 'naming' | 'geometric' | 'error' | 'n
  * ordem escrita no arquivo é a ordem dos ids. As alternativas são escritas com a CORRETA primeiro;
  * a posição final é rotacionada de forma determinística para a resposta não ser sempre a “A”.
  */
-export function unitKit(prefix: string) {
-  let n = 0;
-  let m = 100; // exercícios de “montar a fórmula” usam ids 101+ para não renumerar os demais
+export function unitKit(prefix: string, start = 0) {
+  let n = start;
+  let m = start + 100; // exercícios de “montar a fórmula” usam ids 101+ para não renumerar os demais
   const nextId = () => `${prefix}-ex${++n}`;
 
   /** Cartão de explicação da lição `lessonNo`. */
   const card = (lessonNo: number) => {
     let k = 0;
-    return (title: string, body: string, o: { math?: string[]; visual?: VisualSpec } = {}): LearnStep => learn(`${prefix}-${lessonNo}-l${++k}`, title, body, o);
+    return (title: string, body: string, o: { key?: string; math?: string[]; visual?: VisualSpec } = {}): LearnStep => learn(`${prefix}-${lessonNo}-l${++k}`, title, body, o);
   };
 
   const ch = (type: ChoiceKind, d: Difficulty, concepts: string[], prompt: string, opts: string[], explanation: string, x: Extra = {}): ExerciseStep => {

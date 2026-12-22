@@ -116,3 +116,7 @@ Marca no topo (pêndulo com arco de oscilação), tema laranja `html[data-course
 
 ### Quantum Academy
 Marca no topo (esfera com ket), tema ciano `html[data-course='quantum']`; verde segue reservado a acertos. Rota `/quantica/`. Visualização `BlochSphere`: esfera de Bloch em projeção oblíqua com eixos x, y e |0⟩/|1⟩, controles de θ e φ (passo de 15°) e leitura das coordenadas (x, y, z) e de P(0); no modo `interactive={false}` é só figura.
+
+## Lição (zoom e destaque)
+- Enquanto o player está aberto, a fonte raiz é 112% (130% a partir de 900px).
+- `LearnStep.key` aparece num quadro destacado “Guarde”.

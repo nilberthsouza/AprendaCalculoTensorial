@@ -17,20 +17,20 @@ export const maOscilacoes: Unit = {
       return lesson('ma-oscilacoes-1', 'Linearização de sistemas', 'Perto de um equilíbrio estável, tudo é um oscilador harmônico.', [
         c(
           'Equilíbrio e estabilidade',
-          r`Um **equilíbrio** é uma configuração $q_0$ em que a força generalizada se anula: $V'(q_0)=0$ (ponto crítico do potencial). Se $V''(q_0)>0$ (mínimo local) o equilíbrio é **estável**: um pequeno desvio faz o sistema oscilar de volta. Se $V''(q_0)<0$ (máximo local) é **instável**: o desvio cresce exponencialmente.`,
+          r`Equilíbrio: $V'(q_0)=0$. Com $V''>0$ o sistema volta; com $V''<0$ ele foge.`, { key: r`**Estável** = mínimo de $V$.` },
         ),
         num('mental', 2, ['stable-equilibrium'], r`Para $V(x)=x^3-3x$, os equilíbrios são $x=\pm1$ (pois $V'=3x^2-3$). Em qual $x$ o equilíbrio é **estável** ($V''=6x>0$)? Digite o valor de $x$.`, 1, r`$V''(1)=6>0$: mínimo, estável. Em $x=-1$, $V''=-6<0$: máximo, instável.`),
         ch('pattern', 2, ['stable-equilibrium'], r`Qual condição caracteriza um equilíbrio estável em $q_0$?`, [r`$V'(q_0)=0$ e $V''(q_0)>0$`, r`$V'(q_0)=0$ e $V''(q_0)<0$`, r`$V'(q_0)>0$`, r`$V(q_0)=0$`], r`Estável = mínimo do potencial: derivada nula e curvatura positiva.`),
         c(
           'A aproximação harmônica',
-          r`Seja $\eta=q-q_0$ o pequeno desvio. Expandindo, $V(q)\approx V(q_0)+\tfrac12V''(q_0)\eta^2$ (o termo linear some, pois $V'(q_0)=0$). A energia cinética, $T=\tfrac12m(q)\dot q^2$, fica $\tfrac12m(q_0)\dot\eta^2$ em ordem mais baixa. A Lagrangiana é a de um oscilador, $m\ddot\eta=-V''(q_0)\eta$, com $\omega^2=V''(q_0)/m$.`,
-          { math: [r`m\ddot\eta=-V''(q_0)\,\eta,\qquad \omega^2=\frac{V''(q_0)}{m}`] },
+          r`Perto do equilíbrio, $V$ parece uma parábola e tudo vira um oscilador.`,
+          { key: r`$\omega^2=V''(q_0)/m$`, math: [r`m\ddot\eta=-V''(q_0)\,\eta,\qquad \omega^2=\frac{V''(q_0)}{m}`] },
         ),
         ch('complete', 2, ['linearization'], r`Complete a frequência das pequenas oscilações:`, [r`m`, r`V'(q_0)`, r`k`, r`\eta`], r`$\omega^2=V''(q_0)/m$; para a mola, $V''=k$ e $\omega^2=k/m$.`, { math: r`\omega^2=\dfrac{V''(q_0)}{${BLANK}}` }),
         num('written', 3, ['linearization'], r`Perto de $q_0$, $V\approx V_0+6\eta^2$ e a massa efetiva é $m=3$. Quanto vale $\omega$, com $\omega^2=V''/m$?`, 2, r`$V''=12$ (pois $V=\tfrac12V''\eta^2=6\eta^2$), então $\omega^2=12/3=4$ e $\omega=2$ rad/s.`),
         c(
           'O pêndulo linearizado',
-          r`Para o pêndulo, $V=-mgl\cos\theta$, $V'=mgl\sin\theta$, $V''=mgl\cos\theta$. Em $\theta=0$: $V''=mgl>0$ (estável) e, com $T=\tfrac12ml^2\dot\theta^2$ (massa efetiva $ml^2$), $\omega^2=\dfrac{mgl}{ml^2}=\dfrac gl$. É a aproximação $\sin\theta\approx\theta$ na equação $\ddot\theta=-\tfrac gl\sin\theta$. Em $\theta=\pi$: $V''=-mgl<0$, instável (o pêndulo invertido).`,
+          r`Perto de $\theta=0$, $\sin\theta\approx\theta$. Em $\theta=\pi$ (de cabeça para baixo) é instável.`, { key: r`Pêndulo pequeno: $\omega^2=g/l$` },
         ),
         num('mental', 2, ['linearization', 'pendulum'], r`Pêndulo de comprimento $l=2{,}5$ m com $g=10$ m/s². Qual a frequência angular das pequenas oscilações $\omega=\sqrt{g/l}$, em rad/s?`, 2, r`$\omega^2=10/2{,}5=4$, logo $\omega=2$ rad/s.`),
         ch('geometric', 2, ['stable-equilibrium'], r`No gráfico de $V(\theta)=-mgl\cos\theta$, o ponto $\theta=\pi$ é:`, [r`Um máximo local: equilíbrio instável`, r`Um mínimo local: equilíbrio estável`, r`Um ponto onde $V'\neq0$`, r`Um ponto de inflexão sem força`], r`Em $\theta=\pi$, $V=mgl$ (máximo), com $V'=0$: equilíbrio instável (o pêndulo invertido).`),
@@ -49,13 +49,13 @@ export const maOscilacoes: Unit = {
       return lesson('ma-oscilacoes-2', 'Modos normais', 'Quando todas as partes oscilam juntas, na mesma frequência.', [
         c(
           'Várias coordenadas',
-          r`Com $n$ graus de liberdade e desvios $\eta=(\eta_1,\dots,\eta_n)$, a aproximação de 2ª ordem dá $T=\tfrac12\dot\eta^TM\dot\eta$ e $V=V_0+\tfrac12\eta^TK\eta$, com $M$ (massa) e $K$ (rigidez) matrizes simétricas. As equações de Lagrange viram um sistema linear: $M\ddot\eta+K\eta=0$.`,
-          { math: [r`M\ddot\eta+K\eta=0`] },
+          r`Agora $M$ (massa) e $K$ (rigidez) são matrizes simétricas.`,
+          { key: r`$M\ddot\eta+K\eta=0$`, math: [r`M\ddot\eta+K\eta=0`] },
         ),
         c(
           'Procurando os modos',
-          r`Um **modo normal** é uma solução em que todas as coordenadas oscilam com a mesma frequência e fase: $\eta(t)=\vec a\cos(\omega t-\varphi)$. Substituindo, $(K-\omega^2M)\vec a=\vec0$. Soluções não triviais exigem $\det(K-\omega^2M)=0$ (**equação característica**), cujas raízes $\omega_k^2$ são os autovalores de $M^{-1}K$, e os vetores $\vec a_k$ são as **formas dos modos**.`,
-          { math: [r`\det\big(K-\omega^2M\big)=0`] },
+          r`Num **modo normal** tudo oscila junto: $\eta=\vec a\cos(\omega t-\varphi)$.`,
+          { key: r`$\det(K-\omega^2M)=0$`, math: [r`\det\big(K-\omega^2M\big)=0`] },
         ),
         ch('complete', 3, ['normal-modes'], r`Complete a equação característica dos modos normais:`, [r`M`, r`K`, r`\omega`, r`I\,\eta`], r`$\det(K-\omega^2M)=0$: a matriz de massa multiplica $\omega^2$.`, { math: r`\det\big(K-\omega^2\,${BLANK}\big)=0` }),
         od(3, ['normal-modes'], 'Ordene o cálculo dos modos normais.', [
@@ -67,7 +67,7 @@ export const maOscilacoes: Unit = {
         ], r`Equivale a um problema de autovalores generalizado.`, [r`Resolver $\det(K+\omega^2M)=0$.`]),
         c(
           'Dois blocos acoplados',
-          r`Duas massas iguais $m$ entre duas paredes: molas $k$ nas paredes e $k_c$ entre as massas. Então $M=mI$ e $K=\begin{pmatrix}k+k_c&-k_c\\-k_c&k+k_c\end{pmatrix}$. Modo **simétrico** $\vec a=(1,1)$: a mola do meio não estica, $\omega^2=k/m$. Modo **antissimétrico** $\vec a=(1,-1)$: a mola do meio estica o dobro, $\omega^2=\dfrac{k+2k_c}m$. As combinações $\eta_\pm=(x_1\pm x_2)/\sqrt2$ são coordenadas normais, que se desacoplam.`,
+          r`Juntas, $(1,1)$: a mola do meio não estica, $\omega^2=k/m$. Opostas, $(1,-1)$: $\omega^2=(k+2k_c)/m$.`, { key: r`Dois blocos, **dois modos**: juntos e opostos.` },
         ),
         num('mental', 2, ['normal-modes', 'coupled-oscillators'], r`Com $m=1$, $k=2$ e $k_c=7$, quanto vale $\omega^2$ do modo **simétrico**, $\omega^2=k/m$?`, 2, r`$\omega^2=2/1=2$.`),
         num('written', 3, ['normal-modes', 'coupled-oscillators'], r`Com $m=1$, $k=2$ e $k_c=7$, qual a frequência $\omega$ do modo **antissimétrico**, $\omega^2=(k+2k_c)/m$?`, 4, r`$\omega^2=(2+14)/1=16$, logo $\omega=4$ rad/s.`),
@@ -86,19 +86,19 @@ export const maOscilacoes: Unit = {
       return lesson('ma-oscilacoes-3', 'Frequências naturais', 'Autovalores, movimento geral e o modo zero.', [
         c(
           'Frequências e movimento geral',
-          r`As **frequências naturais** são $\omega_k=\sqrt{\lambda_k}$, com $\lambda_k$ os autovalores de $M^{-1}K$. O movimento geral é a **superposição** dos modos: $\eta(t)=\sum_k\vec a_k\,C_k\cos(\omega_kt-\varphi_k)$, com $2n$ constantes ($C_k,\varphi_k$) fixadas pelas condições iniciais. Se $K$ é positiva definida, todos os $\lambda_k>0$ (equilíbrio estável); se algum $\lambda_k<0$, há uma direção de instabilidade.`,
+          r`Cada autovalor $\lambda_k$ de $M^{-1}K$ dá uma frequência. O movimento geral soma os modos.`, { key: r`$\omega_k=\sqrt{\lambda_k}$` },
         ),
         ch('error', 3, ['natural-frequencies', 'stable-equilibrium'], r`“Se um dos $\omega^2$ é negativo, a oscilação naquele modo é muito rápida.” Qual é o erro?`, [r`$\omega^2<0$ significa que o modo não oscila: cresce ou decai exponencialmente (equilíbrio instável).`, r`Está correto.`, r`$\omega^2<0$ significa frequência zero.`, r`$\omega^2<0$ significa amortecimento.`], r`A solução $e^{\pm\sqrt{-\omega^2}\,t}$ é exponencial real, não oscilatória.`),
         c(
           'O pêndulo duplo',
-          r`Para o pêndulo duplo com $m_1=m_2=m$ e $l_1=l_2=l$, a aproximação de pequenos ângulos dá $M=ml^2\begin{pmatrix}2&1\\1&1\end{pmatrix}$ e $K=mgl\begin{pmatrix}2&0\\0&1\end{pmatrix}$. Com $\lambda=\omega^2l/g$, $\det(K-\omega^2M)=0$ leva a $\lambda^2-4\lambda+2=0$, ou seja, $\omega^2=(2\pm\sqrt2)\,\dfrac gl$. O modo lento tem os dois pêndulos do mesmo lado; o rápido, em oposição.`,
-          { math: [r`\omega_\pm^2=\left(2\pm\sqrt2\right)\frac gl`] },
+          r`Massas e comprimentos iguais, ângulos pequenos. No modo lento vão juntos; no rápido, opostos.`,
+          { key: r`$\omega^2=(2\pm\sqrt2)\,g/l$`, math: [r`\omega_\pm^2=\left(2\pm\sqrt2\right)\frac gl`] },
         ),
         num('mental', 3, ['natural-frequencies', 'coupled-oscillators'], r`Na equação $\lambda^2-4\lambda+2=0$ do pêndulo duplo, quanto vale a **soma** das duas raízes $\lambda_1+\lambda_2$ (isto é, $(\omega_1^2+\omega_2^2)\,l/g$)?`, 4, r`A soma das raízes de $\lambda^2+b\lambda+c$ é $-b=4$. Confira: $(2+\sqrt2)+(2-\sqrt2)=4$.`),
         num('mental', 3, ['natural-frequencies', 'coupled-oscillators'], r`Na mesma equação, quanto vale o **produto** das raízes $\lambda_1\lambda_2$?`, 2, r`O produto das raízes de $\lambda^2+b\lambda+c$ é $c=2$. Confira: $(2+\sqrt2)(2-\sqrt2)=4-2=2$.`),
         c(
           'O modo de frequência zero',
-          r`Se o sistema tem uma simetria contínua, aparece um modo com $\omega=0$. Duas massas $m$ ligadas por uma mola $k$, livres no espaço: $M=mI$, $K=k\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$, e $\det(K-\omega^2M)=0$ dá $\omega^2=0$ (translação do conjunto, $\vec a=(1,1)$, sem deformar a mola) e $\omega^2=2k/m$ (vibração, $\vec a=(1,-1)$). O modo zero não é instabilidade: é movimento livre, associado ao momento total conservado.`,
+          r`Duas massas livres ligadas por mola: podem andar juntas sem esticar nada.`, { key: r`Modo com $\omega=0$ é **movimento livre**, não instabilidade.` },
         ),
         num('written', 3, ['natural-frequencies', 'normal-modes'], r`Para duas massas $m=2$ ligadas por uma mola $k=4$, a frequência de vibração é $\omega=\sqrt{2k/m}$. Quanto vale, em rad/s?`, 2, r`$\omega^2=2\cdot4/2=4$, logo $\omega=2$.`),
         ch('pattern', 3, ['natural-frequencies'], r`Um modo normal com $\omega=0$ num sistema livre (sem paredes) corresponde a:`, ['Translação do sistema inteiro, sem deformação', 'Instabilidade exponencial', 'Oscilação muito rápida', 'Um erro de cálculo'], r`Com simetria translacional, $K$ tem autovalor zero com autovetor de translação: sem restauração e sem instabilidade, só deslocamento (relacionado ao momento total).`),

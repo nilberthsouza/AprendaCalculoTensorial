@@ -63,7 +63,8 @@ export function recordAnswer(
 // ---------- Sessão de lição (persistida para retomar exatamente de onde parou) ----------
 
 export function startSession(state: ProgressState, lesson: Lesson, now: Date): ProgressState {
-  if (state.session?.lessonId === lesson.id && state.session.queue.length > 0) return state; // retoma
+  // retoma — a menos que o conteúdo tenha mudado e a fila aponte para passos que não existem mais
+  if (state.session?.lessonId === lesson.id && state.session.queue.length > 0 && state.session.queue.every((i) => i < lesson.steps.length)) return state;
   const total = lesson.steps.filter((s) => s.kind === 'exercise').length;
   return {
     ...state,

@@ -97,3 +97,8 @@ Ver `CLAUDE.md` (seção “Regras matemáticas e de notação”). Resumo: veto
 
 - Exercícios de montar: `ordering.distractors` não podem repetir nem igualar itens; `written.grid.tokens` devem conter todas as entradas da matriz-resposta (multiconjunto) e só números. A ordem exata dos itens é a resposta; por isso fórmulas com fatores que comutam devem ter os fatores agrupados numa só peça.
 - Mecânica Analítica: convenções declaradas no curso — $L=T-V$; $p_j=\partial L/\partial\dot q_j$; $H=\sum p_j\dot q_j-L$; parêntese de Poisson $\{f,g\}=\sum(\partial_{q}f\,\partial_{p}g-\partial_{p}f\,\partial_{q}g)$ (logo $\{q,p\}=1$); $I_{ij}=\sum m(r^2\delta_{ij}-x_ix_j)$; $\theta$ do pêndulo medido da vertical para baixo; $g=10$ m/s² nas contas de cabeça. Ids: unidades `ma-*`, lições `ma-<unidade>-<n>`, exercícios `ma-<unidade>-ex<n>`, cartões `ma-<unidade>-<n>-l<k>`.
+
+## Montagem de igualdades e repetição no curso
+- Em `ordering` com exatamente uma peça `$=$`, trocar os dois lados de lugar também é correto (a ordem dentro de cada lado continua valendo).
+- Mecânica Analítica: ideias-chave reaparecem 2 e 6 lições depois (ou na última lição), em formato próprio.
+- Cartão de explicação da Mecânica: corpo com menos de 260 caracteres e um `key`; nenhuma notação é cobrada antes de apresentada.

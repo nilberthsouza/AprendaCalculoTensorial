@@ -24,6 +24,7 @@ import { MetricBalls } from './MetricBalls';
 import { CyclicClock } from './CyclicClock';
 import { BlochSphere } from './BlochSphere';
 import { PhasePortrait } from './PhasePortrait';
+import { PendulumCompare } from './PendulumCompare';
 
 /** Registro das visualizações disponíveis para o conteúdo declarativo (VisualSpec.name). */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -51,6 +52,7 @@ export const VISUALIZATIONS: Record<string, ComponentType<any>> = {
   CyclicClock,
   BlochSphere,
   PhasePortrait,
+  PendulumCompare,
 };
 
 export function Visual({ spec }: { spec: VisualSpec }) {

@@ -150,3 +150,6 @@ Critérios detalhados em cada issue do GitHub (seção “Critérios de aceitaç
 - AC-QC-02: os temas dos 8 módulos pedidos aparecem no conteúdo; cada nível tem ≥ 10 exercícios em ≥ 5 formatos, ≥ 3 cartões e exercício de nível ≥ 5; os 10 formatos A–J aparecem no curso; todo conceito tem rótulo.
 - AC-QC-03: toda resposta escrita (número, vetor, matriz) é conferida por cálculo independente (`src/math/quantum.ts`); o teste falha se uma resposta nova ficar sem conferência; fatos dos cartões (identidades das portas, algoritmos, teletransporte, síndrome) são verificados por simulação.
 - AC-QC-04: `BlochSphere` renderiza sem NaN/erro KaTeX nos dois modos; a exportação contém `quantica/index.html` e as lições `qc-*`.
+
+## AC-MA-05 — Ajustes de uso
+- `F = ma` e `ma = F` são aceitos; cartões curtos com “Guarde”; revisões presentes; pêndulo reage aos controles (`tests/mechanics.test.tsx`).

@@ -39,6 +39,13 @@ export function describeCorrect(ex: Exercise): string {
   }
 }
 
+/** Uma igualdade montada vale dos dois jeitos: `ma = F` e `F = ma`. */
+function acceptedOrders(items: string[]): string[][] {
+  const eq = items.indexOf('$=$');
+  if (eq < 1 || eq !== items.lastIndexOf('$=$') || eq === items.length - 1) return [items];
+  return [items, [...items.slice(eq + 1), '$=$', ...items.slice(0, eq)]];
+}
+
 export function evaluate(ex: Exercise, res: Response): Evaluation {
   const correctAnswer = describeCorrect(ex);
   switch (ex.type) {
@@ -73,7 +80,8 @@ export function evaluate(ex: Exercise, res: Response): Evaluation {
     }
     case 'ordering': {
       if (res.kind !== 'order') return { correct: false, correctAnswer, invalid: true };
-      return { correct: res.order.length === ex.items.length && res.order.every((x, i) => x === ex.items[i]), correctAnswer };
+      const ok = acceptedOrders(ex.items).some((o) => res.order.length === o.length && res.order.every((x, i) => x === o[i]));
+      return { correct: ok, correctAnswer };
     }
     default: {
       if (res.kind !== 'choice') return { correct: false, correctAnswer, invalid: true };

@@ -220,3 +220,11 @@ Leitura de enunciados, alternativas, respostas, explicações e textos das 13 un
 - Problema/correção: um negrito contendo `$…$` (“**traço $1$**”) aparece cru; corrigido (o teste de higiene do curso pega). Objetivos e resumos das unidades aparecem como texto puro no mapa, então não usam `$…$`.
 - Ambiente: o commit `e93582d` da sessão de Mecânica incluiu o trabalho em andamento do Quantum; o que foi feito depois (objetivos em texto puro, conferência das 2 grades `qc-*` em `interactive-content.test.tsx`, correção do negrito, docs) está sem commit.
 - Verificação: tsc limpo; 823 testes passam (21 arquivos); `build` + `test:export` OK (115 lições; `quantica/index.html` existe). Conferido no navegador: mapa `/quantica/` e a 1ª lição com o tema ciano. Não conferido visualmente: `BlochSphere` dentro da lição (nível bloqueado no meu navegador; renderização coberta por teste), 375 px, leitor de tela. **Pendente:** revisão matemática humana do curso novo.
+
+## 2026-12-22 — Mecânica Analítica: ajustes após o primeiro uso
+- Problemas relatados: texto denso, letras (L, H, q, p) cobradas antes de apresentadas, `F = ma` recusado, lição pequena na tela, pouca repetição.
+- Introdução reescrita em 4 lições (ids `ma-intro-ex301+`; os antigos não são reutilizados) e todos os cartões encurtados, com o quadro “Guarde” (`LearnStep.key`).
+- `ordering` com uma peça `$=$` aceita os dois lados trocados.
+- Zoom da lição (fonte raiz ampliada no player, todos os cursos); visualização `PendulumCompare`.
+- `mechanics/recall.ts`: 24 revisões (`ma-*-ex2NN`) voltam 2 e 6 lições depois da ideia.
+- `startSession` reinicia sessão salva cuja fila aponta para passos que não existem mais.

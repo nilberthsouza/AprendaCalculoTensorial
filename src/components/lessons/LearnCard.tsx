@@ -15,6 +15,12 @@ export function LearnCard({ step, onContinue }: { step: LearnStep; onContinue: (
         <RichText text={step.body} />
       </p>
       {step.math?.map((m, i) => <Tex key={i} tex={m} display className="exercise-math" />)}
+      {step.key && (
+        <p className="learn-key">
+          <span className="learn-key-tag">Guarde</span>
+          <RichText text={step.key} />
+        </p>
+      )}
       {step.visual && <Visual spec={step.visual} />}
       <div className="action-bar">
         <button type="button" className="btn btn-primary" onClick={onContinue}>

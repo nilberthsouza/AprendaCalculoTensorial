@@ -1,5 +1,7 @@
+import { evaluate } from '@/engine/exercise-engine/evaluate';
+import { PendulumCompare } from '@/components/visualizations/PendulumCompare';
 /** Curso “Mecânica Analítica Academy”: estrutura, diluição das explicações, independência, tema/rotas, visualização e conferência independente das respostas. */
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it } from 'vitest';
 import { mechanicsTrack } from '@/curriculum/mechanics';
@@ -199,7 +201,12 @@ describe('Mecânica Analítica — respostas conferidas por cálculo independent
 
   verify({
     // Visão geral
-    'ma-intro-ex9': () => Math.sqrt(8 / 2),
+    'ma-intro-ex304': () => (2 * 3 ** 2) / 2, // T = ½·2·3²
+    'ma-intro-ex306': () => (-10 / 1) * Math.sin(Math.PI / 6),
+    'ma-intro-ex310': () => 9 - 4,
+    'ma-intro-ex311': () => 2 * 3,
+    'ma-intro-ex312': () => 9 + 4,
+    'ma-intro-ex315': () => Math.sqrt(8 / 2),
     // Fundamentos
     'ma-fundamentos-ex2': () => 12 / 3,
     'ma-fundamentos-ex5': () => (2 * 3 + 4 * 0) / (2 + 4),
@@ -334,5 +341,43 @@ describe('Mecânica Analítica — respostas conferidas por cálculo independent
     expect(T(w)).toBeCloseTo(T0, 9);
     // frequência de precessão Ω = (I3 − I1) ω3 / I1 = 3: ω₁(t) = 0,1 cos(Ωt), em t = 2
     expect(w[0]).toBeCloseTo(0.1 * Math.cos(3 * 2), 6);
+  });
+});
+
+describe('pontos levantados no uso do curso', () => {
+  const steps = mechanicsTrack.units.flatMap((u) => u.lessons.flatMap((l) => l.steps));
+  const exercises = steps.flatMap((s) => (s.kind === 'exercise' ? [s.exercise] : []));
+
+  it('aceita a igualdade montada nos dois sentidos, mas não peças soltas', () => {
+    const builds = exercises.filter((e) => e.type === 'ordering' && e.items.includes('$=$'));
+    expect(builds.length).toBeGreaterThan(5);
+    for (const e of builds) {
+      if (e.type !== 'ordering') continue;
+      const eq = e.items.indexOf('$=$');
+      const flipped = [...e.items.slice(eq + 1), '$=$', ...e.items.slice(0, eq)];
+      expect(evaluate(e, { kind: 'order', order: e.items }).correct).toBe(true);
+      expect(evaluate(e, { kind: 'order', order: flipped }).correct).toBe(true);
+      expect(evaluate(e, { kind: 'order', order: [...e.items].reverse().slice(1) }).correct).toBe(false);
+    }
+  });
+
+  it('todo cartão é curto e destaca a ideia a guardar', () => {
+    for (const s of steps) {
+      if (s.kind !== 'learn') continue;
+      expect(s.key, s.id).toBeTruthy();
+      expect(s.body.length, s.id).toBeLessThan(260);
+    }
+  });
+
+  it('repete ideias-chave em lições posteriores (repetição espaçada dentro do curso)', () => {
+    const recall = exercises.filter((e) => /-ex2\d\d$/.test(e.id));
+    expect(recall.length).toBeGreaterThanOrEqual(24);
+  });
+
+  it('o pêndulo comparativo dá a mesma aceleração nos dois lados e reage aos controles', () => {
+    render(<PendulumCompare />);
+    expect(screen.getByRole('figure').textContent).toContain('Newton');
+    fireEvent.change(screen.getByLabelText('Ângulo do pêndulo'), { target: { value: '90' } });
+    expect(screen.getByRole('img').getAttribute('aria-label')).toContain('90 graus');
   });
 });

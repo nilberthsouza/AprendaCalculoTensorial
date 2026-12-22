@@ -7,6 +7,7 @@ import { maHamiltoniana } from './u04-hamiltoniana';
 import { maCanonicas } from './u05-canonicas';
 import { maCorposRigidos } from './u06-corpos-rigidos';
 import { maOscilacoes } from './u07-oscilacoes';
+import { withRecall } from './recall';
 
 /** Curso “Mecânica Analítica Academy”: independente dos demais, encadeado internamente (introdução + 7 ilhas). */
 export const mechanicsTrack: Track = {
@@ -15,5 +16,5 @@ export const mechanicsTrack: Track = {
   number: 1,
   title: 'Mecânica Analítica',
   color: '#ea580c',
-  units: [maIntro, maFundamentos, maVariacional, maLagrangiana, maHamiltoniana, maCanonicas, maCorposRigidos, maOscilacoes],
+  units: withRecall([maIntro, maFundamentos, maVariacional, maLagrangiana, maHamiltoniana, maCanonicas, maCorposRigidos, maOscilacoes]),
 };

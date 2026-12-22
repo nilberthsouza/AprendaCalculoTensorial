@@ -106,6 +106,8 @@ export interface LearnStep {
   id: string;
   title: string;
   body: string;
+  /** A frase que precisa ficar: aparece destacada no quadro “Guarde”. */
+  key?: string;
   math?: string[];
   visual?: VisualSpec;
 }

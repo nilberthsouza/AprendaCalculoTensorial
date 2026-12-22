@@ -2,109 +2,109 @@ import type { Unit } from '@/types/curriculum';
 import { BLANK, lesson } from '../helpers';
 import { r, unitKit } from './kit';
 
-const { card, ch, num, mt, od, asm } = unitKit('ma-intro');
+/** Ids a partir de 301 (e 401 nos de montar): a introdução foi reescrita e ids antigos não são reutilizados. */
+const { card, ch, num, mt, asm } = unitKit('ma-intro', 300);
 
-/** Convenção do curso: pontos sobre as letras são derivadas no tempo (ẋ = dx/dt); g = 10 m/s² nas contas de cabeça. */
+/**
+ * Regra desta unidade: nenhuma letra é cobrada antes de ser apresentada num cartão
+ * (vetor e pontos → energia → q → L → p → H). g = 10 m/s² nas contas de cabeça.
+ */
 export const maIntro: Unit = {
   id: 'ma-intro',
   title: 'Visão geral: da força à energia',
-  summary: 'Um passeio pelos temas do curso: vínculos, princípio de Hamilton, Lagrange, Hamilton, espaço de fase, corpos rígidos e oscilações.',
+  summary: 'Forças e vetores, os pontinhos das derivadas, energia, e as letras q, L, p e H, uma de cada vez.',
   prerequisites: [],
-  objectives: ['Dizer o que a mecânica analítica faz de diferente da newtoniana.', 'Reconhecer Lagrangiana, Hamiltoniano e equações de movimento.', 'Saber qual ferramenta matemática cada ilha do curso usa.'],
+  objectives: ['Distinguir vetor de escalar.', 'Ler os pontos como derivadas no tempo.', 'Saber o que são q, T, V, L, p e H.'],
   lessons: [
     (() => {
       const c = card(1);
-      return lesson('ma-intro-1', 'Duas maneiras de descrever o movimento', 'Newton com forças, a mecânica analítica com energias.', [
-        c(
-          'O jeito de Newton',
-          r`Na mecânica newtoniana descrevemos o movimento com **forças**: para cada partícula escrevemos $m\,\ddot{\vec r}=\vec F$, onde $\ddot{\vec r}$ é a aceleração (o ponto duplo indica derivada segunda no tempo). Forças e acelerações são **vetores**. Para um sistema com vários corpos ligados entre si, é preciso incluir também as forças de ligação (tensões, reações de apoio), que muitas vezes nem queremos calcular.`,
-        ),
-        ch('naming', 1, ['newton-vs-analytic'], r`Na formulação de Newton, qual grandeza vetorial é o ponto de partida para escrever a equação de movimento?`, ['A força sobre cada partícula', 'A energia total', 'A ação', 'O espaço de fase'], r`Newton parte de $m\ddot{\vec r}=\vec F$: a força (vetor) sobre cada corpo. A mecânica analítica parte de grandezas **escalares**, como a energia.`),
-        c(
-          'O jeito analítico',
-          r`A **mecânica analítica** reescreve as mesmas leis usando **grandezas escalares** (energia cinética $T$, energia potencial $V$) e **coordenadas livres para escolher**. Em vez de forças de ligação, o movimento é restringido “de fábrica” pela escolha das coordenadas. Ela **não** descobre física nova: a Lagrangiana e a Hamiltoniana dão as mesmas trajetórias que Newton, mas com contas mais limpas e com estrutura que vai muito além (simetrias, quantização, mecânica estatística).`,
-        ),
-        ch('pattern', 2, ['newton-vs-analytic'], r`Qual afirmação descreve corretamente a relação entre a mecânica analítica e a newtoniana?`, ['As duas dão as mesmas trajetórias; muda a forma de obter as equações.', 'A analítica corrige erros da newtoniana para corpos lentos.', 'A analítica só vale para sistemas sem vínculos.', 'A analítica substitui a energia por forças.'], r`É uma **reformulação**: para sistemas clássicos as previsões coincidem. O ganho é prático (escolha livre de coordenadas, sem forças de vínculo) e estrutural (simetrias, espaço de fase).`),
-        c(
-          'Um exemplo para sentir a diferença',
-          r`Uma conta de pêndulo simples mostra o ganho. Newton: decompor o peso e a tensão, projetar na direção do movimento. Analítica: a posição é dada por **um único ângulo** $\theta$, a energia cinética é $T=\tfrac12 m l^2\dot\theta^2$ e a potencial é $V=-mgl\cos\theta$. A tensão do fio **não aparece**: ela não realiza trabalho, e o fio já está embutido na escolha de $\theta$.`,
-        ),
-        ch('error', 3, ['newton-vs-analytic', 'generalized-coordinates'], r`Um aluno diz: “na mecânica analítica não existem forças de vínculo, então a tensão do fio deixou de existir.” Qual é o erro?`, [r`A tensão continua existindo; apenas não precisa ser calculada para obter o movimento (pode ser recuperada depois).`, r`Está certo: a tensão é uma ilusão newtoniana.`, r`A tensão só existe quando o pêndulo está parado.`, r`A tensão é igual ao peso em todo instante.`], r`As forças de vínculo existem fisicamente. A formulação analítica as **elimina da equação de movimento** (vínculos ideais não realizam trabalho virtual), mas elas podem ser recuperadas depois, por exemplo com multiplicadores de Lagrange.`),
-        mt(2, ['newton-vs-analytic'], 'Associe cada formulação ao seu ponto de partida.', [
-          ['Newton', r`$m\ddot{\vec r}=\vec F$`],
-          ['Lagrange', r`$L=T-V$`],
-          ['Hamilton', r`$H(q,p)$ e $\dot q=\partial H/\partial p$`],
-        ], r`Newton parte de forças; Lagrange, de uma função escalar das coordenadas e velocidades; Hamilton, de uma função de coordenadas e **momentos**.`),
-        asm(2, ['newton-vs-analytic'], r`Monte a segunda lei de Newton para uma partícula.`, [r`$m\,\ddot{\vec r}$`, r`$=$`, r`$\vec F$`], [r`$m\,\dot{\vec r}$`, r`$\vec p$`], r`Massa vezes aceleração é igual à força resultante.`),
+      return lesson('ma-intro-1', 'Newton: forças, vetores e pontinhos', 'O ponto de partida que você já conhece.', [
+        c('O jeito de Newton', r`Newton escreve uma equação para cada partícula. $\vec F$ é a **força** e $\ddot{\vec r}$ é a **aceleração**.`, {
+          key: r`Força e aceleração são **vetores**: têm tamanho **e** direção. A setinha em cima avisa isso.`,
+          math: [r`m\,\ddot{\vec r}=\vec F`],
+        }),
+        ch('pattern', 1, ['newton-vs-analytic'], r`Qual destas grandezas é um **vetor**?`, ['A força', 'A massa', 'A energia', 'A temperatura'], r`A força tem tamanho e direção. Massa, energia e temperatura são só um número.`),
+        c('Os pontinhos', r`Um ponto em cima de uma letra quer dizer **derivada no tempo**: quão rápido aquilo muda. Se $\vec r$ é a posição, $\dot{\vec r}$ é a velocidade.`, {
+          key: r`Um ponto: velocidade $\dot{\vec r}$. **Dois pontos**: aceleração $\ddot{\vec r}$.`,
+        }),
+        mt(1, ['newton-vs-analytic'], 'Associe cada símbolo ao que ele significa.', [
+          [r`$\vec r$`, 'posição'],
+          [r`$\dot{\vec r}$`, 'velocidade'],
+          [r`$\ddot{\vec r}$`, 'aceleração'],
+        ], r`Cada ponto é uma derivada no tempo a mais.`),
+        asm(2, ['newton-vs-analytic'], r`Monte a segunda lei de Newton.`, [r`$m\,\ddot{\vec r}$`, r`$=$`, r`$\vec F$`], [r`$m\,\dot{\vec r}$`, r`$m\,\vec r$`], r`Massa vezes aceleração (dois pontos) é igual à força. Escrever $\vec F=m\,\ddot{\vec r}$ é a mesma coisa.`),
+        ch('error', 2, ['newton-vs-analytic'], r`Um aluno escreve $m\,\dot{\vec r}=\vec F$. Qual é o erro?`, [r`Um ponto é velocidade; a lei usa a aceleração, com **dois** pontos.`, r`A força não é um vetor.`, r`A massa deveria dividir a força dos dois lados.`, r`Não há erro.`], r`A força muda a velocidade: ela fixa a **aceleração** $\ddot{\vec r}$.`),
       ]);
     })(),
     (() => {
       const c = card(2);
-      return lesson('ma-intro-2', 'Lagrange e Hamilton em uma página', 'As duas funções centrais e as equações que elas geram.', [
-        c(
-          'Coordenadas generalizadas',
-          r`Chamamos de **coordenadas generalizadas** $q_1,\dots,q_n$ quaisquer parâmetros que descrevam a configuração do sistema: ângulos, comprimentos, posições. Suas derivadas $\dot q_j$ são as **velocidades generalizadas**. O número $n$ de coordenadas independentes é o número de **graus de liberdade**. Um pêndulo plano tem $n=1$ ($q=\theta$); um pêndulo duplo plano tem $n=2$ ($q_1=\theta_1,\ q_2=\theta_2$).`,
-        ),
-        ch('naming', 1, ['generalized-coordinates'], r`Como se chamam os parâmetros independentes $q_1,\dots,q_n$ que fixam a configuração de um sistema?`, ['Coordenadas generalizadas', 'Momentos canônicos', 'Constantes do movimento', 'Multiplicadores de Lagrange'], r`São as **coordenadas generalizadas**. Os momentos canônicos $p_j$ aparecem só na formulação hamiltoniana.`),
-        c(
-          'A Lagrangiana',
-          r`A **Lagrangiana** é a função $L(q,\dot q,t)=T-V$: energia cinética menos energia potencial. As equações de movimento saem das **equações de Euler–Lagrange**, uma por coordenada. Para a lei de Newton em uma dimensão com $L=\tfrac12 m\dot x^2-V(x)$ elas reproduzem $m\ddot x=-V'(x)$.`,
-          { math: [r`\frac{d}{dt}\frac{\partial L}{\partial \dot q_j}-\frac{\partial L}{\partial q_j}=0`] },
-        ),
-        ch('complete', 2, ['lagrangian', 'euler-lagrange'], r`Complete a equação de Euler–Lagrange da coordenada $q_j$:`, [r`\dfrac{\partial L}{\partial q_j}`, r`\dfrac{\partial L}{\partial p_j}`, r`\dfrac{\partial H}{\partial q_j}`, r`L`], r`A equação é $\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot q_j}-\dfrac{\partial L}{\partial q_j}=0$. O termo que falta é a derivada de $L$ em relação a $q_j$ (a própria coordenada).`, { math: r`\dfrac{d}{dt}\dfrac{\partial L}{\partial \dot q_j}-${BLANK}=0` }),
-        c(
-          'O Hamiltoniano',
-          r`Na formulação de Hamilton trocamos as velocidades $\dot q_j$ pelos **momentos generalizados** $p_j=\partial L/\partial\dot q_j$. O **Hamiltoniano** $H(q,p,t)$ é, em muitos casos, a energia total $T+V$ escrita em função de $(q,p)$. Cada equação de segunda ordem de Lagrange vira **duas** de primeira ordem, as equações canônicas.`,
-          { math: [r`\dot q_j=\frac{\partial H}{\partial p_j},\qquad \dot p_j=-\frac{\partial H}{\partial q_j}`] },
-        ),
-        mt(2, ['lagrangian', 'hamiltonian'], 'Associe a função à sua definição.', [
-          [r`Lagrangiana $L$`, r`$T-V$, função de $(q,\dot q,t)$`],
-          [r`Hamiltoniano $H$`, r`em geral $T+V$, função de $(q,p,t)$`],
-          [r`Momento $p_j$`, r`$\partial L/\partial\dot q_j$`],
-        ], r`$L$ usa velocidades; $H$ usa momentos. O momento generalizado liga os dois mundos.`),
-        c(
-          'Espaço de fase',
-          r`O **espaço de fase** tem como pontos os pares $(q,p)$. Cada estado do sistema é um ponto, e o movimento é uma curva nesse espaço. Como as equações canônicas são de primeira ordem, **por cada ponto passa uma única trajetória**: curvas de fase nunca se cruzam. No oscilador harmônico elas são elipses.`,
-        ),
-        od(3, ['lagrangian', 'euler-lagrange'], 'Ordene o roteiro padrão para obter a equação de movimento pela Lagrangiana.', [
-          'Escolher as coordenadas generalizadas $q_j$.',
-          'Escrever $T$ e $V$ em função de $q_j$ e $\\dot q_j$.',
-          'Formar $L=T-V$.',
-          'Aplicar a equação de Euler–Lagrange a cada $q_j$.',
-          'Resolver as equações diferenciais obtidas.',
-        ], r`Primeiro as coordenadas, depois as energias, só então a Lagrangiana e as equações de movimento.`, [r`Calcular o Hamiltoniano antes de conhecer $T$ e $V$.`]),
+      return lesson('ma-intro-2', 'O pêndulo: forças ou energias', 'O mesmo movimento visto de dois jeitos.', [
+        c('Energia é só um número', r`A energia de **movimento** é a cinética, $T=\tfrac12mv^2$. A energia guardada pela **posição** é a potencial, $V$ (perto do chão, $V=mgh$).`, {
+          key: r`Força é vetor. Energia é **escalar**: um número só, sem direção.`,
+        }),
+        num('mental', 1, ['lagrangian'], r`Uma massa de $2$ kg anda a $3$ m/s. Quanto vale $T=\tfrac12mv^2$, em joules?`, 9, r`$T=\tfrac12\cdot2\cdot9=9$ J.`),
+        ch('pattern', 1, ['newton-vs-analytic'], r`Qual destas grandezas é um **escalar**?`, ['A energia cinética', 'A força peso', 'A aceleração', 'A velocidade'], r`Energia é um número. Força, aceleração e velocidade têm direção.`),
+        c('Veja os dois jeitos lado a lado', r`Mexa no ângulo $\theta$. À esquerda aparecem as **forças** (Newton). À direita, as **energias** (Lagrange).`, {
+          key: r`Um só número, o ângulo $\theta$, diz onde a massa está. O resultado é o mesmo dos dois lados.`,
+          visual: { name: 'PendulumCompare' },
+        }),
+        num('mental', 2, ['pendulum'], r`No pêndulo acima, $\ddot\theta=-\dfrac gl\sin\theta$ com $g=10$ e $l=1$. Quanto vale $\ddot\theta$ em $\theta=30^\circ$? ($\sin30^\circ=0{,}5$)`, -5, r`$\ddot\theta=-10\cdot0{,}5=-5$ rad/s². O sinal negativo puxa de volta para o centro.`),
+        mt(2, ['newton-vs-analytic'], 'Associe cada item ao jeito de resolver.', [
+          ['Peso e tensão', 'Newton (forças)'],
+          [r`$T$ e $V$`, 'jeito analítico (energias)'],
+        ], r`Newton soma forças; o jeito analítico compara energias.`),
+        asm(2, ['lagrangian'], r`Monte a energia cinética.`, [r`$T$`, r`$=$`, r`$\tfrac12mv^2$`], [r`$mgh$`, r`$mv$`], r`$T$ é a energia de movimento; $mgh$ é potencial e $mv$ é o momento.`),
+        ch('error', 3, ['newton-vs-analytic'], r`“No jeito analítico a tensão do fio deixa de existir.” Qual é o erro?`, ['Ela existe; só não precisa ser calculada para achar o movimento.', 'Está certo: a tensão é uma ilusão.', 'Ela só existe com o pêndulo parado.', 'Ela é sempre igual ao peso.'], r`A força continua lá. Ao usar o ângulo $\theta$, o fio já está “embutido” e a tensão não entra na conta.`),
       ]);
     })(),
     (() => {
       const c = card(3);
-      return lesson('ma-intro-3', 'O mapa do curso e as ferramentas', 'O que cada ilha estuda e qual matemática ela usa.', [
-        c(
-          'Primeiro exemplo completo: o oscilador',
-          r`Uma massa $m$ presa a uma mola de constante $k$: $T=\tfrac12 m\dot x^2$, $V=\tfrac12 kx^2$, logo $L=\tfrac12 m\dot x^2-\tfrac12 kx^2$. Euler–Lagrange: $\dfrac{d}{dt}(m\dot x)-(-kx)=0$, isto é, $m\ddot x=-kx$, a lei de Hooke. A frequência angular é $\omega=\sqrt{k/m}$.`,
-        ),
-        num('mental', 2, ['lagrangian', 'euler-lagrange'], r`Oscilador com $m=2$ e $k=8$ (unidades SI). Quanto vale $\omega=\sqrt{k/m}$?`, 2, r`$\omega^2=k/m=8/2=4$, logo $\omega=2$ rad/s.`),
-        c(
-          'O caminho das ilhas',
-          r`O curso segue este caminho: **(1)** fundamentos: Newton, vínculos, coordenadas generalizadas, trabalhos virtuais; **(2)** cálculo variacional: funcionais e princípio de Hamilton; **(3)** mecânica lagrangiana; **(4)** mecânica hamiltoniana; **(5)** espaço de fase, parênteses de Poisson, transformações canônicas; **(6)** corpos rígidos e sistemas de partículas; **(7)** pequenas oscilações.`,
-        ),
-        mt(2, ['mechanics-roadmap'], 'Associe cada ilha ao seu tema central.', [
-          ['Cálculo variacional', r`ação estacionária, $\delta S=0$`],
-          ['Mecânica hamiltoniana', r`momentos $p_j$ e equações canônicas`],
-          ['Corpos rígidos', r`tensor de inércia e equações de Euler`],
-          ['Pequenas oscilações', r`modos normais e frequências`],
-        ], r`Cada ilha acrescenta uma peça: o princípio variacional gera Lagrange, a transformada de Legendre leva a Hamilton, e a linearização dá os modos normais.`),
-        c(
-          'As ferramentas matemáticas',
-          r`Usaremos **cálculo diferencial e integral** (derivadas, integrais); **cálculo multivariável** (derivadas parciais $\partial/\partial q$, gradiente); **equações diferenciais ordinárias** (as equações de movimento são EDOs); **álgebra linear** (matrizes, autovalores e autovetores nos modos normais e no tensor de inércia); e **cálculo variacional** (extremizar funcionais, base do princípio de Hamilton). Cada uma será lembrada no momento em que aparecer.`,
-        ),
-        mt(3, ['mechanics-roadmap'], 'Associe a ferramenta matemática ao ponto do curso em que ela é essencial.', [
-          ['Autovalores e autovetores', 'modos normais e eixos principais de inércia'],
-          ['Derivadas parciais', r`momentos $p_j=\partial L/\partial\dot q_j$`],
-          ['Cálculo variacional', 'equações de Euler–Lagrange'],
-          ['Equações diferenciais ordinárias', 'resolver o movimento a partir das equações canônicas'],
-        ], r`A álgebra linear aparece nos problemas lineares (oscilações, inércia); as derivadas parciais, em toda definição de momento e de força generalizada.`),
-        ch('pattern', 3, ['mechanics-roadmap', 'phase-space'], r`Qual par (ilha, grandeza típica) está correto?`, [r`Espaço de fase: pontos $(q,p)$`, r`Lagrangiana: pontos $(q,p)$`, r`Corpos rígidos: apenas partículas isoladas`, r`Oscilações: $H$ sempre nula`], r`O espaço de fase é o espaço dos pares $(q,p)$. A Lagrangiana depende de $(q,\dot q,t)$.`),
-        asm(2, ['lagrangian'], r`Monte a frequência angular do oscilador massa-mola.`, [r`$\omega$`, r`$=$`, r`$\sqrt{k/m}$`], [r`$\sqrt{m/k}$`, r`$k/m$`], r`$\omega^2=k/m$: mola mais dura aumenta $\omega$; massa maior diminui.`),
+      return lesson('ma-intro-3', 'As letras: q, L, p e H', 'Uma letra de cada vez.', [
+        c('q: onde o sistema está', r`Chamamos de $q$ o número que diz onde o sistema está. Pode ser uma posição $x$ ou um ângulo $\theta$. O nome é **coordenada generalizada**.`, {
+          key: r`$q$ diz **onde**. $\dot q$ (um ponto) diz **quão rápido** $q$ muda.`,
+        }),
+        ch('naming', 1, ['generalized-coordinates'], r`No pêndulo, qual é a escolha natural para $q$?`, [r`O ângulo $\theta$`, r`A massa $m$`, r`O peso $mg$`, r`A tensão do fio`], r`$q$ é o que muda e localiza o sistema: o ângulo.`),
+        c('L: a Lagrangiana', r`Com $T$ e $V$ montamos uma função chamada **Lagrangiana**.`, {
+          key: r`$L=T-V$: cinética **menos** potencial.`,
+          math: [r`L=T-V`],
+        }),
+        num('mental', 1, ['lagrangian'], r`Se $T=9$ J e $V=4$ J, quanto vale $L$?`, 5, r`$L=T-V=9-4=5$ J.`),
+        asm(1, ['lagrangian'], r`Monte a Lagrangiana.`, [r`$L$`, r`$=$`, r`$T-V$`], [r`$T+V$`, r`$V-T$`], r`A Lagrangiana é a diferença, nessa ordem: $T-V$.`),
+        c('p: o momento', r`Para uma partícula, o **momento** é massa vezes velocidade. Ele se chama $p$.`, {
+          key: r`$p=m\,\dot q$ para uma partícula que se move em linha reta.`,
+        }),
+        num('mental', 1, ['generalized-momentum'], r`Massa de $2$ kg com $\dot q=3$ m/s. Quanto vale $p$?`, 6, r`$p=m\dot q=2\cdot3=6$ kg·m/s.`),
+        c('H: o Hamiltoniano', r`A terceira função é o **Hamiltoniano** $H$. Nos casos deste começo, é a energia total, escrita com $q$ e $p$.`, {
+          key: r`$H=T+V$. Compare: $L=T-V$.`,
+          math: [r`H=\frac{p^2}{2m}+V(q)`],
+        }),
+        num('mental', 2, ['hamiltonian'], r`Se $T=9$ J e $V=4$ J, quanto vale $H$?`, 13, r`$H=T+V=9+4=13$ J.`),
+        mt(2, ['lagrangian', 'hamiltonian'], 'Agora que você conhece as letras, associe.', [
+          ['Newton', r`$m\,\ddot{\vec r}=\vec F$`],
+          ['Lagrange', r`$L=T-V$`],
+          ['Hamilton', r`$H=T+V$, com $q$ e $p$`],
+        ], r`Três formas de descrever o mesmo movimento.`),
+        ch('complete', 2, ['lagrangian'], r`Complete:`, [r`T-V`, r`T+V`, r`m\dot q`, r`V-T`], r`$L$ é a diferença $T-V$; a soma é $H$.`, { math: r`L=${BLANK}` }),
+      ]);
+    })(),
+    (() => {
+      const c = card(4);
+      return lesson('ma-intro-4', 'Uma conta completa e o mapa', 'Juntando as peças.', [
+        c('A mola', r`Massa numa mola: $T=\tfrac12m\dot x^2$ e $V=\tfrac12kx^2$, onde $k$ é a rigidez da mola. A receita que transforma $L$ em equação você verá na ilha 2; o resultado é $m\ddot x=-kx$.`, {
+          key: r`A massa vai e volta com frequência $\omega=\sqrt{k/m}$.`,
+        }),
+        num('mental', 2, ['lagrangian'], r`Com $m=2$ e $k=8$, quanto vale $\omega=\sqrt{k/m}$?`, 2, r`$\omega=\sqrt{8/2}=2$ rad/s.`),
+        asm(2, ['lagrangian'], r`Monte a Lagrangiana da mola.`, [r`$L$`, r`$=$`, r`$\tfrac12m\dot x^2$`, r`$-\tfrac12kx^2$`], [r`$+\tfrac12kx^2$`, r`$\tfrac12m\ddot x^2$`], r`$L=T-V$, com um ponto só em $T$: é velocidade.`),
+        c('O mapa das ilhas', r`Primeiro os **fundamentos** (vínculos e coordenadas), depois a ideia do **melhor caminho**, então **Lagrange** e **Hamilton**. No fim, **corpos que giram** e **coisas que oscilam**.`, {
+          key: r`Tudo parte de energias ($T$ e $V$) e de boas coordenadas ($q$).`,
+        }),
+        mt(2, ['mechanics-roadmap'], 'Associe cada ilha à pergunta que ela responde.', [
+          ['Fundamentos', 'Quantos números descrevem o sistema?'],
+          ['Cálculo variacional', 'Qual caminho a natureza escolhe?'],
+          ['Corpos rígidos', 'Como um objeto gira?'],
+          ['Pequenas oscilações', 'Como ele vibra perto do repouso?'],
+        ], r`Cada ilha responde a uma pergunta sobre o movimento.`),
+        ch('error', 2, ['lagrangian'], r`“Para a mola, $L=\tfrac12m\dot x^2+\tfrac12kx^2$.” Qual é o erro?`, [r`Essa soma é $H$; em $L$ a potencial entra com sinal de menos.`, r`Falta um segundo ponto em $x$.`, r`A mola não tem energia potencial.`, r`Não há erro.`], r`$L=T-V$ e $H=T+V$.`),
       ]);
     })(),
   ],

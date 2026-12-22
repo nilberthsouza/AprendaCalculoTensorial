@@ -35,7 +35,7 @@ interface Common {
   hint?: string;
 }
 
-export function learn(id: string, title: string, body: string, opts: { math?: string[]; visual?: VisualSpec } = {}): LearnStep {
+export function learn(id: string, title: string, body: string, opts: { key?: string; math?: string[]; visual?: VisualSpec } = {}): LearnStep {
   return { kind: 'learn', id, title, body, ...opts };
 }
 
