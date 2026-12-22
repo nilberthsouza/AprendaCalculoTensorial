@@ -10,6 +10,7 @@ import type { Exercise } from '@/types/curriculum';
 import { playSound } from '@/utils/sounds';
 import { ExerciseView } from '../exercises/ExerciseView';
 import { ProgressBar } from '../progress/ProgressBar';
+import { Scratchpad } from './Scratchpad';
 
 export function ReviewSession() {
   const { state, store, hydrated } = useProgress();
@@ -117,7 +118,7 @@ export function ReviewSession() {
 
   const ex = current;
   return (
-    <div className="page">
+    <div className="page review-play">
       <ProgressBar value={1 - (rest.length + 1) / (total + retried.size)} label="Progresso da revisão" />
       <ExerciseView
         key={ex.id + ':' + attempt}
@@ -141,6 +142,7 @@ export function ReviewSession() {
           setRest(rest.slice(1));
         }}
       />
+      <Scratchpad resetKey={ex.id + ':' + attempt} />
     </div>
   );
 }

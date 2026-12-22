@@ -120,3 +120,6 @@ Marca no topo (esfera com ket), tema ciano `html[data-course='quantum']`; verde 
 ## Lição (zoom e destaque)
 - Enquanto o player está aberto, a fonte raiz é 112% (130% a partir de 900px).
 - `LearnStep.key` aparece num quadro destacado “Guarde”.
+
+### Quadro de rascunho
+Botão flutuante “✏️ Rascunho” durante um exercício (lição e revisão). Modos Desenhar (caneta, borracha, desfazer; mouse, caneta ou toque) e Digitar; Limpar; fecha com ✕ ou Esc. Fechar mantém o conteúdo; passar para outra questão apaga. Em telas ≥ 900 px é uma coluna à direita e a página cede espaço; em telas estreitas é um painel inferior e a questão rola para cima dele. Fica abaixo do painel de correção.

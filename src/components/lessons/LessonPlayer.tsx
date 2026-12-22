@@ -16,6 +16,7 @@ import type { CourseId } from '@/types/curriculum';
 import { ExerciseView } from '../exercises/ExerciseView';
 import { ProgressBar } from '../progress/ProgressBar';
 import { LearnCard } from './LearnCard';
+import { Scratchpad } from './Scratchpad';
 
 export function LessonPlayer({ lessonId }: { lessonId: string }) {
   const { state, store, hydrated } = useProgress();
@@ -121,6 +122,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
               }}
               onContinue={goNext}
             />
+            <Scratchpad resetKey={step.exercise.id + ':' + attempt} />
             {lastXp ? (
               <p className="xp-toast" aria-hidden>
                 +{lastXp} XP

@@ -228,3 +228,8 @@ Leitura de enunciados, alternativas, respostas, explicações e textos das 13 un
 - Zoom da lição (fonte raiz ampliada no player, todos os cursos); visualização `PendulumCompare`.
 - `mechanics/recall.ts`: 24 revisões (`ma-*-ex2NN`) voltam 2 e 6 lições depois da ideia.
 - `startSession` reinicia sessão salva cuja fila aponta para passos que não existem mais.
+
+## 2026-12-22 — Quadro de rascunho
+- Pedido: há questões com contas difíceis de fazer só de cabeça.
+- `components/lessons/Scratchpad.tsx` (canvas + texto), usado em `LessonPlayer` e `ReviewSession`; conteúdo só em memória.
+- Verificação: tsc limpo; 837 testes; conferido no navegador (desktop e 375 px). Não testado: toque/caneta em aparelho real.

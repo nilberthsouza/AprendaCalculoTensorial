@@ -142,3 +142,5 @@ Conteúdo em 2026-12-15/16, **ainda não publicado**; issues #64–#71 continuam
 ## Ajustes de uso (2026-12-22) — Validated
 - Lição com mais zoom; cartões curtos com quadro “Guarde”; pêndulo comparativo Newton × Lagrange.
 - Igualdade montada aceita nos dois sentidos; repetição espaçada dentro do curso de Mecânica.
+
+- **Quadro de rascunho** nos exercícios (lições e revisão): desenhar ou digitar contas, sem salvar nada — Implemented/Validated (testes + conferência no navegador em desktop e 375 px).

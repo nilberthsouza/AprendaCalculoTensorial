@@ -153,3 +153,6 @@ Critérios detalhados em cada issue do GitHub (seção “Critérios de aceitaç
 
 ## AC-MA-05 — Ajustes de uso
 - `F = ma` e `ma = F` são aceitos; cartões curtos com “Guarde”; revisões presentes; pêndulo reage aos controles (`tests/mechanics.test.tsx`).
+
+- AC-RS-01: o rascunho abre e fecha (botão, ✕, Esc) sem perder o conteúdo; muda de questão e ele é apagado.
+- AC-RS-02: um traço habilita Desfazer e Limpar; nada é gravado em `localStorage`.

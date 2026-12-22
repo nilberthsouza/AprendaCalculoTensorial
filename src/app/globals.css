@@ -437,3 +437,27 @@ html[data-course='mechanics'] .chip-on { border-color: var(--accent); background
 .compare-col { display: grid; gap: 0.35rem; align-content: start; justify-items: center; padding: 0.6rem; border-radius: 14px; border: 2px solid var(--border); background: var(--surface); font-size: 0.9rem; overflow-x: auto; }
 .compare-col h3 { margin: 0; font-size: 0.95rem; }
 .compare-same { margin: 0; font-weight: 800; text-align: center; }
+
+/* ---------- Quadro de rascunho ---------- */
+/* Acima da barra de ação e da navegação, abaixo do painel de correção. */
+.scratch-toggle { position: fixed; right: 0.75rem; bottom: 6.5rem; z-index: 35; font: inherit; font-weight: 800; font-size: 0.85rem; padding: 0.55rem 0.9rem; border-radius: 999px; border: 2px solid var(--border); background: var(--surface); color: var(--text); box-shadow: 0 3px 0 var(--border); cursor: pointer; }
+.scratch { position: fixed; right: 0.5rem; bottom: 9.8rem; z-index: 35; width: min(32rem, calc(100vw - 1rem)); height: min(22rem, 45dvh); display: flex; flex-direction: column; gap: 0.5rem; padding: 0.6rem; border-radius: 16px; border: 2px solid var(--border); background: var(--surface); box-shadow: 0 8px 24px rgb(0 0 0 / 0.22); }
+.scratch[hidden] { display: none; }
+.scratch-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.scratch-group { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.scratch-end { margin-left: auto; }
+.scratch .chip { font-size: 0.7rem; padding: 0.3rem 0.6rem; }
+.scratch .chip:disabled { opacity: 0.45; cursor: default; }
+.scratch-canvas, .scratch-text { flex: 1; min-height: 0; width: 100%; border-radius: 10px; border: 2px dashed var(--border); background: var(--bg); color: var(--text); }
+.scratch-canvas { touch-action: none; cursor: crosshair; }
+.scratch-erasing { cursor: cell; }
+.scratch-text { resize: none; padding: 0.6rem; font: 1rem/1.5 var(--font-mono, monospace); }
+/* Com o quadro aberto a questão não pode ficar escondida: em telas estreitas sobra espaço para rolá-la
+   para cima do quadro; em telas largas o quadro vira uma coluna à direita e a página cede o lugar. */
+@media (max-width: 899px) {
+  .lesson-main:has(.scratch:not([hidden])), .review-play:has(.scratch:not([hidden])) { padding-bottom: calc(min(22rem, 45dvh) + 11rem); }
+}
+@media (min-width: 900px) {
+  .scratch { top: 5rem; height: auto; width: min(21rem, 34vw); }
+  .lesson-shell:has(.scratch:not([hidden])), .shell:has(.scratch:not([hidden])) { padding-right: calc(min(21rem, 34vw) + 0.75rem); }
+}
