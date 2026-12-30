@@ -3,6 +3,8 @@ import { BLANK, lesson } from '../helpers';
 import { r, unitKit } from './kit';
 
 const { card, ch, num, mt, od, asm } = unitKit('ma-hamiltoniana');
+// Lições 5 e 6 (revisão e T = p²/2m) foram acrescentadas depois: ids 401+/501+ para não renumerar o histórico do aluno.
+const rev = unitKit('ma-hamiltoniana', 400);
 
 /** Convenção: $p_j=\partial L/\partial\dot q_j$ (momento canônico); $H=\sum_jp_j\dot q_j-L$ expresso em $(q,p,t)$. */
 export const maHamiltoniana: Unit = {
@@ -12,6 +14,40 @@ export const maHamiltoniana: Unit = {
   prerequisites: ['ma-lagrangiana'],
   objectives: ['Calcular momentos generalizados.', 'Aplicar a transformação de Legendre.', 'Construir H(q, p) a partir de L.', 'Escrever e usar as equações canônicas de Hamilton.'],
   lessons: [
+    (() => {
+      const { card: c, ch, num, mt, asm } = rev;
+      const c5 = c(5);
+      return lesson('ma-hamiltoniana-5', 'Revisão: Lagrangiana e Euler–Lagrange', 'Aquecimento antes de trocar velocidades por momentos.', [
+        c5(
+          'Antes de seguir: L e Euler–Lagrange',
+          r`O Hamiltoniano nasce da Lagrangiana. Vamos reativar o que já vimos: $L=T-V$ e a equação de Euler–Lagrange.`,
+          { key: r`$\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot q}=\dfrac{\partial L}{\partial q}$`, math: [r`L=T-V,\qquad \frac{d}{dt}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=0`] },
+        ),
+        num('mental', 2, ['lagrangian'], r`Oscilador com $m=2$ e $k=8$, em $x=1$ com $\dot x=3$. Quanto vale $L=\tfrac12m\dot x^2-\tfrac12kx^2$?`, 5, r`$L=\tfrac12\cdot2\cdot9-\tfrac12\cdot8\cdot1=9-4=5$.`),
+        ch('pattern', 2, ['euler-lagrange'], r`Para $L=\tfrac12m\dot x^2-\tfrac12kx^2$, a equação de Euler–Lagrange dá:`, [r`$m\ddot x=-kx$`, r`$m\ddot x=+kx$`, r`$m\dot x=-kx$`, r`$\ddot x=-k\,x^2$`], r`$\dfrac{d}{dt}(m\dot x)=-kx$, ou seja, $m\ddot x=-kx$: Newton de novo.`),
+        c5(
+          'Olhe para ∂L/∂ẋ',
+          r`Na equação de Euler–Lagrange aparece a derivada $\partial L/\partial\dot x$. Para $L=\tfrac12m\dot x^2-V(x)$ ela vale $m\dot x$.`,
+          { key: r`$\dfrac{\partial L}{\partial\dot x}=m\dot x$: guarde esta quantidade.` },
+        ),
+        num('mental', 2, ['lagrangian', 'euler-lagrange'], r`Para $L=\tfrac12m\dot x^2-V(x)$ com $m=2$ e $\dot x=5$, quanto vale $\partial L/\partial\dot x$?`, 10, r`$\partial L/\partial\dot x=m\dot x=10$. No próximo passo isso ganha nome: momento.`),
+        ch('error', 2, ['euler-lagrange'], r`Um aluno escreve $\dfrac{d}{dt}\dfrac{\partial L}{\partial q}=\dfrac{\partial L}{\partial\dot q}$. Qual é o erro?`, [r`Trocou $q$ e $\dot q$: o correto é $\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot q}=\dfrac{\partial L}{\partial q}$.`, r`Está correto.`, r`Falta um fator $m$.`, r`$L$ deveria ser $T+V$.`], r`O $d/dt$ age sobre a derivada em relação à **velocidade**.`),
+        mt(2, ['lagrangian', 'euler-lagrange'], 'Associe cada objeto ao que ele é.', [
+          [r`$T$`, 'energia cinética'],
+          [r`$V$`, 'energia potencial'],
+          [r`$L$`, r`$T-V$`],
+          [r`$\partial L/\partial\dot x$`, r`$m\dot x$ (no caso de uma partícula)`],
+        ], r`São as peças que vamos reutilizar a seguir.`),
+        c5(
+          'Coordenada cíclica',
+          r`Se $L$ não depende de $q$, então $\partial L/\partial q=0$ e a quantidade $\partial L/\partial\dot q$ não muda no tempo.`,
+          { key: r`Sem $q$ em $L$, $\partial L/\partial\dot q$ é **constante**.` },
+        ),
+        ch('pattern', 3, ['cyclic-coordinate', 'euler-lagrange'], r`$L=\tfrac12m(\dot x^2+\dot y^2)-mgy$. Qual coordenada é cíclica e o que se conserva?`, [r`$x$ é cíclica; $\partial L/\partial\dot x=m\dot x$ é constante`, r`$y$ é cíclica; $m\dot y$ é constante`, r`Nenhuma é cíclica`, r`$x$ é cíclica; $mgy$ é constante`], r`$L$ não contém $x$ (só $\dot x$), logo $m\dot x$ se conserva. Já $y$ aparece em $-mgy$.`),
+        num('mental', 3, ['euler-lagrange'], r`Com $L=\tfrac12m(\dot x^2+\dot y^2)-mgy$, $m=2$ e $g=10$, quanto vale $\partial L/\partial y$?`, -20, r`$\partial L/\partial y=-mg=-20$ (o peso).`),
+        asm(2, ['euler-lagrange'], r`Monte a equação de Euler–Lagrange.`, [r`$\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot q}$`, r`$=$`, r`$\dfrac{\partial L}{\partial q}$`], [r`$\dfrac{d}{dt}\dfrac{\partial L}{\partial q}$`, r`$\dfrac{\partial L}{\partial\dot q}$`], r`O $d/dt$ fica com a derivada em $\dot q$.`),
+      ]);
+    })(),
     (() => {
       const c = card(1);
       return lesson('ma-hamiltoniana-1', 'Coordenadas e momentos generalizados', 'O momento conjugado a cada coordenada.', [
@@ -64,6 +100,40 @@ export const maHamiltoniana: Unit = {
           'Aplicação à mecânica',
           r`É a mesma receita: a variável velha é $\dot q$, a inclinação é $p$, a função nova é $H$.`, { key: r`$H=p\,\dot q-L$` },
         ),
+      ]);
+    })(),
+    (() => {
+      const { card: c, ch, num, mt, asm } = rev;
+      const c6 = c(6);
+      return lesson('ma-hamiltoniana-6', 'Energia cinética em função do momento', 'T = p²/2m: a peça que faltava para o Hamiltoniano.', [
+        c6(
+          'De ẋ para p',
+          r`Como $p=m\dot x$, temos $\dot x=p/m$. Trocando na energia cinética: $T=\tfrac12m\dot x^2=\tfrac12m\left(\tfrac pm\right)^2$.`,
+          { key: r`$T=\dfrac{p^2}{2m}$`, math: [r`p=m\dot x\ \Rightarrow\ T=\tfrac12m\dot x^2=\frac{p^2}{2m}`] },
+        ),
+        num('mental', 2, ['kinetic-from-momentum'], r`Partícula com $m=2$ kg e momento $p=6$ kg·m/s. Quanto vale $T=p^2/(2m)$?`, 9, r`$T=36/4=9$ J. Conferindo: $\dot x=3$ e $\tfrac12\cdot2\cdot9=9$.`),
+        ch('complete', 2, ['kinetic-from-momentum'], r`Complete a energia cinética escrita com o momento:`, [r`2m`, r`m`, r`2`, r`m^2`], r`$T=\dfrac{p^2}{2m}$: é $\tfrac12m\dot x^2$ com $\dot x=p/m$.`, { math: r`T=\dfrac{p^2}{${BLANK}}` }),
+        num('written', 3, ['kinetic-from-momentum', 'generalized-momentum'], r`Partícula com $m=4$ kg e $\dot x=3$ m/s. Calcule $p=m\dot x$ e depois $T=p^2/(2m)$. Quanto vale $T$?`, 18, r`$p=12$ e $T=144/8=18$ J. O mesmo que $\tfrac12\cdot4\cdot9=18$.`),
+        c6(
+          'Isto é Legendre',
+          r`Lembra de $f(x)=\tfrac12ax^2\mapsto g(s)=s^2/(2a)$? Aqui $f(\dot x)=\tfrac12m\dot x^2$, a inclinação é $p$, e a transformada é $p^2/(2m)$.`,
+          { key: r`$\tfrac12m\dot x^2\ \longmapsto\ \dfrac{p^2}{2m}$ (Legendre da parte cinética).` },
+        ),
+        ch('pattern', 3, ['kinetic-from-momentum', 'legendre-transform'], r`Qual é a transformada de Legendre de $f(v)=\tfrac12mv^2$ (com $p=f'(v)$)?`, [r`$g(p)=\dfrac{p^2}{2m}$`, r`$g(p)=\dfrac{p^2}{m}$`, r`$g(p)=\tfrac12mp^2$`, r`$g(p)=mp$`], r`$p=mv\Rightarrow v=p/m$ e $g=pv-f=\dfrac{p^2}{m}-\dfrac{p^2}{2m}=\dfrac{p^2}{2m}$.`),
+        c6(
+          'Em coordenadas angulares',
+          r`No pêndulo, $p_\theta=ml^2\dot\theta$ e $T=\tfrac12ml^2\dot\theta^2$. O mesmo passo dá o resultado análogo.`,
+          { key: r`$T=\dfrac{p_\theta^2}{2ml^2}$` },
+        ),
+        num('mental', 3, ['kinetic-from-momentum'], r`Pêndulo com $m=1$ kg, $l=2$ m e $p_\theta=8$. Quanto vale $T=p_\theta^2/(2ml^2)$?`, 8, r`$T=64/(2\cdot1\cdot4)=8$ J.`),
+        ch('error', 3, ['kinetic-from-momentum'], r`Um aluno escreve $T=\dfrac{p^2}{m}$. Qual é o erro?`, [r`Falta o fator $\tfrac12$: o correto é $T=\dfrac{p^2}{2m}$.`, r`Está correto.`, r`Deveria ser $T=\tfrac12mp^2$.`, r`Deveria ser $T=p/(2m)$.`], r`Substituindo $\dot x=p/m$ em $\tfrac12m\dot x^2$ sobra $\tfrac{p^2}{2m}$.`),
+        mt(3, ['kinetic-from-momentum'], r`Associe cada energia cinética em velocidades à sua forma em momentos.`, [
+          [r`$\tfrac12m\dot x^2$`, r`$\dfrac{p^2}{2m}$`],
+          [r`$\tfrac12ml^2\dot\theta^2$`, r`$\dfrac{p_\theta^2}{2ml^2}$`],
+          [r`$\tfrac12m\dot r^2$`, r`$\dfrac{p_r^2}{2m}$`],
+          [r`$\tfrac12mr^2\dot\theta^2$`, r`$\dfrac{p_\theta^2}{2mr^2}$`],
+        ], r`Em todos: o momento ao quadrado dividido por **duas vezes** o coeficiente inercial.`),
+        asm(2, ['kinetic-from-momentum'], r`Monte a energia cinética em função do momento.`, [r`$T$`, r`$=$`, r`$\dfrac{p^2}{2m}$`], [r`$\dfrac{p^2}{m}$`, r`$\tfrac12mp^2$`], r`$T=p^2/(2m)$.`),
       ]);
     })(),
     (() => {

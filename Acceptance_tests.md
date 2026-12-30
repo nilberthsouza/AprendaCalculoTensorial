@@ -156,3 +156,26 @@ Critérios detalhados em cada issue do GitHub (seção “Critérios de aceitaç
 
 - AC-RS-01: o rascunho abre e fecha (botão, ✕, Esc) sem perder o conteúdo; muda de questão e ele é apagado.
 - AC-RS-02: um traço habilita Desfazer e Limpar; nada é gravado em `localStorage`.
+
+## AC-CAD — Cadência, retomadas e calculadora (2026-12-23)
+- Nenhuma lição abre com 2+ contas digitadas de nível ≥ 3 e nenhuma tem 3+ digitadas seguidas (`tests/pacing.test.ts`).
+- Retomadas: ids únicos, ≤ 6 por lição, origem em lição anterior do mesmo curso, mesma resposta certa, nunca na 1ª posição; cada curso tem retomadas.
+- Quantum: `qc-complexos-2` e `-3` abrem o curso; contas conferidas por `math/quantum.ts`.
+- Calculadora: `tests/calc.test.ts` (precedência, potência à direita, multiplicação implícita, √, vírgula decimal, entradas inválidas → `null`, sem `eval`) e `tests/scratchpad.test.tsx`.
+
+## AC-CM — Cálculo mental (2026-12-30)
+- Geradores: determinísticos por semente; resposta do gerador confere com o enunciado (add/sub/mul/div/sqrt/log, 5 níveis); subtração ≥ 0; divisão níveis 1–4 decimal exata não inteira (`tests/mental.test.ts`).
+- Respostas: `1,75`, `1.75`, `7/4`, `−3` aceitas; lixo e `1/0` rejeitados; tolerância respeitada.
+- KenKen 3–6: quadrado latino, gaiolas particionam e são satisfeitas, solução única, conflitos detectados.
+- Soroban: número ↔ hastes (ida e volta), valores das contas, classificação direta/5/10.
+- Memória: pares com conta e resultado corretos e distintos; soma relâmpago nunca negativa.
+- Técnicas: ids únicos, todo exemplo confere (`calculate`) e aproximações dentro da tolerância do valor exato.
+- Recordes: `migrateMental` sanitiza lixo; JSON corrompido → estado vazio; mantém o maior recorde.
+- UI (`tests/mental-ui.test.tsx`): abas; rodada completa até 60 s grava recorde; soroban montar/somar; KenKen Dica resolve e registra; memória (dígitos, relâmpago, pares).
+- Export: `calculo/index.html` em `scripts/check-export.mjs`.
+
+## Deep Learning Academy
+- Estrutura: 14 unidades na ordem pedida, pré-requisitos encadeados, ≥ 10 exercícios, ≥ 5 formatos e ≥ 3 cartões por unidade, os 10 formatos no curso, objetivos sem `$`, todo conceito com rótulo, todo TeX renderiza.
+- Rotas e tema: `/deeplearning/`, `courseFromPath`, cor de tema distinta; 1ª unidade liberada, 2ª bloqueada; export contém `deeplearning/index.html` e as lições `dl-mapa-1` e `dl-llm-1`.
+- Visualizações: `RegressionFit` (MSE 0 em w=2, b=1; 3,5 em w=1, b=1) e `ConvSlide` (saída 5 em (1,2) e 2 em (1,1)), sem NaN.
+- Matemática: cada resposta escrita conferida por `src/math/deeplearning.ts` (ids no teste), incluindo gradiente p−y por diferença central, XOR da MLP e descida do gradiente convergindo para y=2x+1.

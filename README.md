@@ -133,3 +133,4 @@ Leia o texto da licença para os termos exatos (inclusive organizações sem fin
 - **Group Theory Academy** (`/grupos/`): 10 níveis de teoria de grupos, do conceito de grupo a ações e classificação de abelianos finitos.
 - **Quantum Academy** (`/quantica/`): 12 níveis de computação quântica pela álgebra linear — de números complexos e bra-ket a portas, circuitos, Grover, QFT/Shor, teletransporte, matriz densidade e correção de erros.
 - **Mecânica Analítica Academy** (`/mecanica/`): introdução + 7 ilhas (fundamentos, cálculo variacional, Lagrange, Hamilton, transformações canônicas, corpos rígidos, pequenas oscilações).
+- **Deep Learning Academy** (`/deeplearning/`): 14 níveis da regressão linear aos transformers e LLMs — erro e métricas, redes e backpropagation, otimização, convoluções, RNN/LSTM, aprendizado sem rótulos e por reforço, atenção, transformers e modelos de linguagem.

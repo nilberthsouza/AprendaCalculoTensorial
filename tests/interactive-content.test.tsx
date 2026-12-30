@@ -99,6 +99,10 @@ const expected: Record<string, Mat> = {
   // Quantum Academy (conferência completa em tests/quantum.test.tsx): Z na base em que é diagonal; √2·H
   'qc-operadores-ex17': [[1, 0], [0, -1]],
   'qc-portas1-ex16': [[1, 1], [1, -1]],
+  // Deep Learning Academy: soma e diferença; núcleo da diagonal; linha 2 da tabela de embeddings (conferência completa em tests/deeplearning.test.tsx)
+  'dl-neuronio-ex11': [[1, 1], [1, -1]],
+  'dl-convolucoes-ex8': [[1, 0], [0, 1]],
+  'dl-sequencias-ex1': row([3, 4]),
 };
 
 describe('exercícios de montar: cobertura', () => {

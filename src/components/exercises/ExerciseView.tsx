@@ -47,7 +47,7 @@ export function ExerciseView({ exercise, onSubmit, onContinue, retryNote, isLast
   return (
     <section className="exercise" aria-labelledby={`ex-${exercise.id}-t`}>
       <p className="exercise-kind" id={`ex-${exercise.id}-t`}>
-        {kindLabel(exercise)} · nível {exercise.difficulty}
+        {exercise.recallOf ? 'Retomada · ' : ''}{kindLabel(exercise)} · nível {exercise.difficulty}
       </p>
       <h2 className="exercise-prompt">
         <RichText text={exercise.prompt} />

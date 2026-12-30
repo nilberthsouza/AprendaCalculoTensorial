@@ -37,7 +37,7 @@ describe('Quantum Academy — estrutura', () => {
       expect(exs.length, u.id).toBeGreaterThanOrEqual(10);
       expect(new Set(exs.map((e) => e.type)).size, u.id).toBeGreaterThanOrEqual(5);
       expect(u.lessons.flatMap((l) => l.steps).filter((s) => s.kind === 'learn').length, u.id).toBeGreaterThanOrEqual(3);
-      for (const e of exs) expect(e.id, e.id).toMatch(new RegExp(`^${u.id}-ex\\d+$`));
+      for (const e of exs.filter((x) => !x.recallOf)) expect(e.id, e.id).toMatch(new RegExp(`^${u.id}-ex\\d+$`));
       expect(exs.some((e) => e.difficulty >= 5), u.id).toBe(true);
     }
   });
@@ -87,9 +87,9 @@ describe('Quantum Academy — independência, rotas e tema', () => {
   it('1º nível liberado sem concluir outros cursos; 2º bloqueado; próxima lição por curso', () => {
     const s = emptyState();
     expect(unitStatus(s, units[0]!, curriculum)).toBe('available');
-    expect(lessonStatus(s, units[0]!, 'qc-complexos-1', curriculum)).toBe('available');
+    expect(lessonStatus(s, units[0]!, 'qc-complexos-2', curriculum)).toBe('available');
     expect(unitStatus(s, units[1]!, curriculum)).toBe('locked');
-    expect(nextLesson(s, curriculum, 'quantum')!.lessonId).toBe('qc-complexos-1');
+    expect(nextLesson(s, curriculum, 'quantum')!.lessonId).toBe('qc-complexos-2');
     expect(nextLesson(s, curriculum, 'group')!.lessonId).toBe('gr-definicao-1');
   });
 
@@ -192,6 +192,11 @@ describe('Quantum — conferência independente das respostas', () => {
   verify({
     // M1 — complexos e operadores
     'qc-complexos-ex2': () => Q.cAdd(c(3, 2), c(1, -1)).im,
+    // lições de entrada (qc-complexos-2 e -3)
+    'qc-complexos-ex121': () => c(7, -3).re,
+    'qc-complexos-ex122': () => Q.cMul(Q.cMul(Q.I, Q.I), Q.cMul(Q.I, Q.I)).re,
+    'qc-complexos-ex139': () => Q.cMul(c(1, 1), c(2, 1)).re,
+    'qc-complexos-ex140': () => Q.cMul(c(2, -1), c(1, 2)).im,
     'qc-complexos-ex3': () => Q.cAbs(c(3, 4)),
     'qc-complexos-ex7': () => Q.cAbs(Q.cExp(Math.PI / 3)),
     'qc-complexos-ex9': () => Q.norm(vec(1, [0, 1], [-1, 1])),
@@ -367,6 +372,38 @@ describe('Quantum — fatos citados nos cartões e explicações', () => {
     expect(Q.cEq(Q.cMul(c(1, 1), c(2, -1)), c(3, 1))).toBe(true);
     expect(near(Q.cAbs2(c(1, 1)), 2)).toBe(true);
     expect(Q.cEq(Q.cMul(c(1, 1), c(1, 1)), c(0, 2))).toBe(true);
+  });
+  it('complexos passo a passo: potências de i, soma/subtração, módulos, produtos e giro por i', () => {
+    const I = Q.I;
+    expect(Q.cEq(Q.cMul(I, I), c(-1))).toBe(true);
+    expect(Q.cEq(Q.cMul(Q.cMul(I, I), I), c(0, -1))).toBe(true);
+    expect(Q.cEq(Q.cAdd(c(2, 3), c(1, -5)), c(3, -2))).toBe(true);
+    expect(Q.cEq(Q.cSub(c(2, 3), c(1, -5)), c(1, 8))).toBe(true);
+    expect(Q.cEq(Q.cAdd(c(4, 1), c(2, 3)), c(6, 4))).toBe(true);
+    expect(Q.cEq(Q.cSub(c(5, -2), c(3, 4)), c(2, -6))).toBe(true);
+    expect(near(Q.cAbs(c(6, 8)), 10) && near(Q.cAbs(c(3, -4)), 5) && near(Q.cAbs(c(-6, 8)), 10) && near(Q.cAbs(c(0, -2)), 2) && near(Q.cAbs(c(1, 1)), Math.SQRT2)).toBe(true);
+    expect(near(Q.cAbs(c(4, -3)), Q.cAbs(c(3, 4)))).toBe(true);
+    for (const [a, b] of [[c(1, 1), c(2, 2)], [c(3, 1), c(3, 2)], [c(2, 0), c(0, 3)]] as const) expect(near(Q.cAbs(a), Q.cAbs(b))).toBe(false);
+    expect(Q.cEq(Q.cMul(c(2, 0), c(3, 1)), c(6, 2))).toBe(true);
+    expect(Q.cEq(Q.cMul(I, c(3, 4)), c(-4, 3))).toBe(true); // (3,4) -> (-4,3): giro de 90° anti-horário
+    expect(Q.cEq(Q.cMul(I, c(2, 3)), c(-3, 2))).toBe(true);
+    expect(Q.cEq(Q.cMul(c(1, 2), c(3, 1)), c(1, 7))).toBe(true);
+    expect(Q.cEq(Q.cMul(c(1, 1), c(2, 1)), c(1, 3))).toBe(true);
+    expect(Q.cEq(Q.cMul(c(2, -1), c(1, 2)), c(4, 3))).toBe(true);
+    expect(Q.cEq(Q.cMul(c(3, 4), c(3, -4)), c(25))).toBe(true);
+    expect(Q.cEq(Q.cMul(c(1, 1), c(1, -1)), c(2))).toBe(true);
+    expect(Q.cEq(Q.cMul(c(1, 1), c(1, 1)), c(0, 2)) && Q.cEq(Q.cMul(c(1, -1), c(1, -1)), c(0, -2))).toBe(true);
+    expect(Q.cEq(Q.cMul(I, c(0, -1)), c(1))).toBe(true);
+    expect(Q.cEq(Q.cMul(c(-1), c(3, 2)), c(-3, -2))).toBe(true); // × (−1) = giro de 180°
+    // fórmula geral (ac−bd) + (ad+bc)i e |zw| = |z||w|
+    for (const [a, b, cc, d] of [[1, 2, 3, 1], [2, -1, 1, 2], [-3, 5, 4, -2]] as const) {
+      expect(Q.cEq(Q.cMul(c(a, b), c(cc, d)), c(a * cc - b * d, a * d + b * cc))).toBe(true);
+      expect(near(Q.cAbs(Q.cMul(c(a, b), c(cc, d))), Q.cAbs(c(a, b)) * Q.cAbs(c(cc, d)))).toBe(true);
+    }
+    expect(near(Q.cAbs(c(1, 7)), Math.sqrt(5) * Math.sqrt(10))).toBe(true);
+    expect(Q.cMul(c(1, 1), c(1, 1)).im).not.toBe(0); // z·z nem sempre é real
+    // as duas lições de entrada vêm antes da consolidação
+    expect(units[0]!.lessons.map((l) => l.id).slice(0, 3)).toEqual(['qc-complexos-2', 'qc-complexos-3', 'qc-complexos-1']);
   });
   it('rotações: Ry(θ)|0⟩=cos(θ/2)|0⟩+sin(θ/2)|1⟩; Rz só gira φ; 60° ↔ (√3/2, 1/2)', () => {
     expect(Q.vEq(Q.matVec(Q.Ry(1.3), Q.KET.zero), vec(Math.cos(0.65), Math.sin(0.65)))).toBe(true);

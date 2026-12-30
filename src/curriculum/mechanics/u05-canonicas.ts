@@ -3,6 +3,8 @@ import { BLANK, lesson } from '../helpers';
 import { r, unitKit } from './kit';
 
 const { card, ch, num, mt, od, asm } = unitKit('ma-canonicas');
+// Lições 4 e 5 (revisão e derivadas parciais) acrescentadas depois: ids 401+/501+ para não renumerar o histórico.
+const rev = unitKit('ma-canonicas', 400);
 
 /** Convenção: $\{f,g\}=\sum_j\big(\partial_{q_j}f\,\partial_{p_j}g-\partial_{p_j}f\,\partial_{q_j}g\big)$, de modo que $\{q_j,p_k\}=\delta_{jk}$. */
 export const maCanonicas: Unit = {
@@ -12,6 +14,33 @@ export const maCanonicas: Unit = {
   prerequisites: ['ma-hamiltoniana'],
   objectives: ['Ler retratos de fase do oscilador e do pêndulo.', 'Calcular parênteses de Poisson básicos.', 'Usar {f, H} = 0 para achar constantes do movimento.', 'Reconhecer transformações canônicas simples.'],
   lessons: [
+    (() => {
+      const { card: c, ch, num, mt, asm } = rev;
+      const c4 = c(4);
+      return lesson('ma-canonicas-4', 'Revisão: Hamiltoniano e equações canônicas', 'Aquecimento antes do espaço de fase.', [
+        c4(
+          'Antes de seguir: H e as equações canônicas',
+          r`O espaço de fase é o palco de $(q,p)$. Para pisar nele, reative: $H=\dfrac{p^2}{2m}+V(q)$ e as duas equações de primeira ordem.`,
+          { key: r`$\dot q=\dfrac{\partial H}{\partial p},\quad \dot p=-\dfrac{\partial H}{\partial q}$`, math: [r`H=\frac{p^2}{2m}+V(q),\qquad \dot q=\frac{\partial H}{\partial p},\quad \dot p=-\frac{\partial H}{\partial q}`] },
+        ),
+        num('mental', 2, ['canonical-equations'], r`Para $H=\dfrac{p^2}{2m}+V(q)$ com $m=5$ e $p=10$, quanto vale $\dot q$?`, 2, r`$\dot q=\partial H/\partial p=p/m=10/5=2$.`),
+        num('mental', 2, ['canonical-equations'], r`Para $H=\dfrac{p^2}{2}+\dfrac{q^3}{3}$, quanto vale $\dot p$ em $q=3$?`, -9, r`$\dot p=-\partial H/\partial q=-q^2=-9$.`),
+        ch('pattern', 2, ['canonical-equations', 'hamiltonian'], r`Queda livre, $H=\dfrac{p^2}{2m}+mgq$. Quanto vale $\dot p$?`, [r`$-mg$ (constante)`, r`$+mg$`, r`$p/m$`, r`$0$`], r`$\dot p=-\partial H/\partial q=-mg$: o peso, com $q$ para cima.`),
+        c4(
+          'O que não aparece em H',
+          r`Sem $q$ em $H$, $\dot p=0$: o momento é constante. Sem $t$ em $H$, a própria energia $H$ é constante.`, { key: r`Ausência em $H$ $\Rightarrow$ **conservação**.` },
+        ),
+        ch('pattern', 3, ['canonical-equations', 'hamiltonian'], r`Partícula livre, $H=\dfrac{p^2}{2m}$. Qual grandeza é constante?`, [r`$p$ (não há $q$ em $H$)`, r`$q$`, r`$\dot p$ diferente de zero`, r`Nenhuma`], r`$\dot p=-\partial H/\partial q=0$.`),
+        mt(2, ['canonical-equations', 'generalized-momentum', 'hamiltonian'], 'Associe cada objeto à sua fórmula.', [
+          [r`$\dot q$`, r`$\partial H/\partial p$`],
+          [r`$\dot p$`, r`$-\partial H/\partial q$`],
+          [r`$p$`, r`$\partial L/\partial\dot q$`],
+          [r`$H$`, r`$p\dot q-L$`],
+        ], r`O caminho todo: $L\to p\to H\to$ equações canônicas.`),
+        num('mental', 3, ['hamiltonian'], r`Oscilador com $m=2$ e $k=4$, em $q=1$ e $p=4$. Quanto vale $H=\dfrac{p^2}{2m}+\tfrac12kq^2$?`, 6, r`$16/4+\tfrac12\cdot4\cdot1=4+2=6$.`),
+        asm(2, ['canonical-equations'], r`Monte a primeira equação canônica.`, [r`$\dot q$`, r`$=$`, r`$\dfrac{\partial H}{\partial p}$`], [r`$-\dfrac{\partial H}{\partial q}$`, r`$\dfrac{\partial H}{\partial q}$`], r`A velocidade vem da derivada em $p$, sem sinal de menos.`),
+      ]);
+    })(),
     (() => {
       const c = card(1);
       return lesson('ma-canonicas-1', 'Espaço de fase', 'O estado como ponto de (q, p) e o movimento como curva.', [
@@ -46,6 +75,33 @@ export const maCanonicas: Unit = {
           r`Desenhar o par de ramos $\pm$ nos $q$ onde $E\ge V(q)$.`,
           r`Fechar a curva nos pontos de retorno, onde $p=0$.`,
         ], r`Os pontos de retorno são as soluções de $V(q)=E$.`, [r`Desenhar só o ramo $p>0$ e parar.`]),
+      ]);
+    })(),
+    (() => {
+      const { card: c, ch, num, mt, asm } = rev;
+      const c5 = c(5);
+      return lesson('ma-canonicas-5', 'Derivadas parciais em (q, p)', 'Treino de ∂/∂q e ∂/∂p antes dos parênteses de Poisson.', [
+        c5(
+          'Uma variável de cada vez',
+          r`Ao derivar em $q$, trate $p$ como constante; ao derivar em $p$, trate $q$ como constante. Os parênteses de Poisson usam só isso.`,
+          { key: r`$f=q^2p\ \Rightarrow\ f_q=2qp,\ \ f_p=q^2$`, math: [r`f=q^2p:\qquad \frac{\partial f}{\partial q}=2qp,\quad \frac{\partial f}{\partial p}=q^2`] },
+        ),
+        num('mental', 2, ['partial-derivative', 'poisson-bracket'], r`Para $f=q^2p$, quanto vale $\partial f/\partial q$ em $q=2$, $p=3$?`, 12, r`$f_q=2qp=2\cdot2\cdot3=12$.`),
+        num('mental', 2, ['partial-derivative', 'poisson-bracket'], r`Para $f=q^2p$, quanto vale $\partial f/\partial p$ em $q=2$?`, 4, r`$f_p=q^2=4$.`),
+        ch('pattern', 2, ['partial-derivative', 'poisson-bracket'], r`Para $H=\dfrac{p^2}{2m}+\tfrac12kq^2$, quanto vale $\partial H/\partial p$?`, [r`$p/m$`, r`$kq$`, r`$p^2/m$`, r`$p/2m$`], r`Só o termo com $p$ sobra: $\dfrac{2p}{2m}=\dfrac pm$.`),
+        ch('error', 3, ['partial-derivative'], r`Um aluno calcula $\dfrac{\partial(qp)}{\partial q}=p+q$. Qual é o erro?`, [r`Ao derivar em $q$, $p$ é constante: o resultado é só $p$.`, r`Está correto.`, r`O resultado é $q$.`, r`O resultado é $qp$.`], r`$p$ não depende de $q$ aqui; não se deriva $p$.`),
+        c5(
+          'Preparando o parêntese',
+          r`O parêntese $\{f,g\}=f_qg_p-f_pg_q$ cruza as derivadas de $f$ e $g$. Com $f=q$: $f_q=1$ e $f_p=0$.`, { key: r`$\{q,H\}=\dfrac{\partial H}{\partial p}$, que é $\dot q$.` },
+        ),
+        mt(2, ['partial-derivative'], 'Associe cada função à sua derivada em $q$.', [
+          [r`$qp$`, r`$p$`],
+          [r`$q^2$`, r`$2q$`],
+          [r`$p^2$`, r`$0$`],
+          [r`$q^2p$`, r`$2qp$`],
+        ], r`Derivar em $q$ ignora o que só depende de $p$.`),
+        num('mental', 3, ['poisson-bracket', 'canonical-equations'], r`Com $H=\dfrac{p^2}{2m}+V(q)$, $m=2$ e $p=6$, calcule $\{q,H\}=H_p$.`, 3, r`$\{q,H\}=1\cdot H_p-0=p/m=3$, que é $\dot q$.`),
+        asm(2, ['poisson-bracket'], r`Monte a definição do parêntese de Poisson em 1D.`, [r`$\{f,g\}$`, r`$=$`, r`$f_q\,g_p$`, r`$-f_p\,g_q$`], [r`$+f_p\,g_q$`, r`$-f_q\,g_p$`], r`Derivada em $q$ de $f$ com $p$ de $g$, menos o cruzamento oposto.`),
       ]);
     })(),
     (() => {

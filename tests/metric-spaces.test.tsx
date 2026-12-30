@@ -64,7 +64,7 @@ describe('Espaços Métricos — estrutura e ordem', () => {
       expect(exs.length, u.id).toBeGreaterThanOrEqual(9);
       expect(new Set(exs.map((e) => e.type)).size, u.id).toBeGreaterThanOrEqual(5);
       expect(u.lessons.flatMap((l) => l.steps).filter((s) => s.kind === 'learn').length, u.id).toBeGreaterThanOrEqual(3);
-      for (const e of exs) expect(e.id, e.id).toMatch(new RegExp(`^${u.id}-ex\\d+$`));
+      for (const e of exs.filter((x) => !x.recallOf)) expect(e.id, e.id).toMatch(new RegExp(`^${u.id}-ex\\d+$`));
       for (const l of u.lessons) expect(l.id, l.id).toMatch(new RegExp(`^${u.id}-\\d+$`));
       expect(exs.some((e) => e.difficulty >= 5), u.id).toBe(true);
     }

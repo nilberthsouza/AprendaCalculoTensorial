@@ -76,7 +76,7 @@ describe('Milestone 2 — segunda lição por unidade da Trilha 1', () => {
       const exs = exercisesOfLesson(l2);
       expect(exs.length, l2.id).toBeGreaterThanOrEqual(8);
       expect(new Set(exs.map((e) => e.type)).size, l2.id).toBeGreaterThanOrEqual(5);
-      for (const e of exs) expect(e.id, e.id).toMatch(/^ta-[a-z]+-ex\d+$/);
+      for (const e of exs.filter((x) => !x.recallOf)) expect(e.id, e.id).toMatch(/^ta-[a-z]+-ex\d+$/);
       for (const s of l2.steps.filter((x) => x.kind === 'learn')) expect((s as { id: string }).id).toMatch(new RegExp(`^${l2.id}-l\\d+$`));
     }
   });

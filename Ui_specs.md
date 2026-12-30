@@ -123,3 +123,13 @@ Marca no topo (esfera com ket), tema ciano `html[data-course='quantum']`; verde 
 
 ### Quadro de rascunho
 Botão flutuante “✏️ Rascunho” durante um exercício (lição e revisão). Modos Desenhar (caneta, borracha, desfazer; mouse, caneta ou toque) e Digitar; Limpar; fecha com ✕ ou Esc. Fechar mantém o conteúdo; passar para outra questão apaga. Em telas ≥ 900 px é uma coluna à direita e a página cede espaço; em telas estreitas é um painel inferior e a questão rola para cima dele. Fica abaixo do painel de correção.
+
+## Retomada e calculadora (2026-12-23)
+- Exercício de retomada mostra “Retomada · ” antes do formato no cabeçalho.
+- Rascunho ganhou a aba “Calculadora”: campo de expressão, resultado ao vivo (“= 5” ou “expressão incompleta”) e teclado de 20 teclas + apagar; a expressão sobrevive a fechar/reabrir e zera ao trocar de questão.
+
+## Cálculo mental `/calculo/` (2026-12-30)
+Marca “Cálculo Mental Academy” (ícone de soroban, cor ouro) na barra superior, ao lado das demais; ao entrar, o tema do curso muda para ouro e a navegação lateral mostra Mapa (= `/calculo/`), Revisão, Progresso e Ajustes. Cinco abas (`role=tablist`): Treino veloz, Técnicas, Soroban, KenKen, Memória. Escolhas por `radiogroup` de chips. Treino: operação, nível inicial, Começar → barra de tempo, problema grande, campo de resposta (Enter confirma), Pular, feedback da última conta com técnica quando errou → resumo. Soroban e KenKen operáveis por teclado (KenKen: setas, 1–n, Backspace); células e contas têm `aria-label`. Cores usam as variáveis do tema (claro/escuro).
+
+## Deep Learning Academy (2026-12-30)
+Marca “Deep Learning Academy” (rede 3→2→1) na barra, rota `/deeplearning/`, tema rosa (claro e escuro) pelo atributo `data-course='deeplearning'`. Visualizações: `RegressionFit` (sliders de w e b, resíduos tracejados, MSE ao vivo) e `ConvSlide` (janela 2×2 deslizando numa imagem 4×4, sliders de linha/coluna, saída calculada).

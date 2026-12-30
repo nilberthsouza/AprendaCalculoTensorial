@@ -135,7 +135,7 @@ Conteúdo em 2026-12-15/16, **ainda não publicado**; issues #64–#71 continuam
 
 - **Exercícios de montar e arrastar** (montar fórmula com peças distratoras, montar matriz numa grade, associar arrastando) em todas as 75 lições dos 3 cursos — Implemented/Validated (testes + exportação estática).
 
-- **Mecânica Analítica Academy** (curso `mechanics`, `/mecanica/`): módulo introdutório + 7 ilhas (fundamentos, cálculo variacional, Lagrange, Hamilton, transformações canônicas, corpos rígidos, pequenas oscilações), 8 unidades, 28 lições, 190 exercícios, 92 cartões (múltipla escolha, lacunas, ordenação/montagem, associação, identificação de erros, cálculo), cartões de explicação intercalados com a prática, visualização `PhasePortrait` (retrato de fase), tema laranja. Revisão espaçada e adaptativa herdadas do motor global — Implemented/Validated (testes + conferência independente das respostas numéricas).
+- **Mecânica Analítica Academy** (curso `mechanics`, `/mecanica/`): módulo introdutório + 7 ilhas (fundamentos, cálculo variacional, Lagrange, Hamilton, transformações canônicas, corpos rígidos, pequenas oscilações), 8 unidades, 40 lições (inclui revisões e lições-ponte em Lagrange, Hamilton, Canônicas, Corpos Rígidos e Oscilações), 190+ exercícios, 92 cartões (múltipla escolha, lacunas, ordenação/montagem, associação, identificação de erros, cálculo), cartões de explicação intercalados com a prática, visualização `PhasePortrait` (retrato de fase), tema laranja. Revisão espaçada e adaptativa herdadas do motor global — Implemented/Validated (testes + conferência independente das respostas numéricas).
 
 - **Quantum Academy** (curso `quantum`, `/quantica/`): computação quântica em 8 módulos distribuídos em 12 níveis (complexos e ℂⁿ; bases/operadores/hermitianas/unitárias; notação de Dirac, Born e projetores; qubit e esfera de Bloch; vários qubits, Kronecker, separáveis/emaranhados; portas de 1 qubit; CNOT/CZ/SWAP/Toffoli; circuitos e simulação matricial; Deutsch-Jozsa, Bernstein-Vazirani e Grover; QFT, Shor e teletransporte; matriz densidade, estados mistos e traço parcial; decoerência, ruído e correção de erros), 12 lições, 178 exercícios, 73 cartões, visualização `BlochSphere`, tema ciano — Implemented/Validated (testes + exportação estática). Revisão matemática humana pendente.
 
@@ -144,3 +144,29 @@ Conteúdo em 2026-12-15/16, **ainda não publicado**; issues #64–#71 continuam
 - Igualdade montada aceita nos dois sentidos; repetição espaçada dentro do curso de Mecânica.
 
 - **Quadro de rascunho** nos exercícios (lições e revisão): desenhar ou digitar contas, sem salvar nada — Implemented/Validated (testes + conferência no navegador em desktop e 375 px).
+
+## Cadência, repetição e entrada gradual (2026-12-23) — Validated
+- **Cadência por lição** (`curriculum/pacing.ts`): lição que abria com contas digitadas pesadas passa a ir do leve (reconhecer, escolher, associar, montar) ao pesado; nunca 3 exercícios digitados seguidos. Todos os cursos.
+- **Revisão espaçada automática dentro do curso** (`curriculum/auto-recall.ts`): cada conceito volta a +2/+5/+10/+20 lições (cursos curtos: +1/+3/+6) em cópias de exercícios já conferidos (reconhecimento/escolha/associação/montagem, nível ≤ 5), com selo “Retomada”. Até 6 por lição. ~420 retomadas nos 5 cursos.
+- **Números complexos passo a passo** (Quantum, `qc-complexos-2` e `-3`, ~40 exercícios): $i$, partes real/imaginária, plano, soma/subtração, conjugado, módulo, multiplicação por real/$i$/distributiva/conjugado — quase tudo escolher, associar e montar; 4 contas digitadas no fim.
+- **Calculadora no rascunho** (aba “Calculadora”, expressões e teclado, sem `eval`).
+
+## Cálculo mental (2026-12-30) — Validated (testes; verificado no navegador: abas, soroban, KenKen)
+Rota `/calculo/` com **marca própria na barra superior** (“Cálculo Mental Academy”, `CourseId` `mental`, tema ouro), separada do Tensor Academy; não gera XP, SRS nem progresso de lições.
+- **Treino veloz** (`SpeedDrill`, `math/mental.ts`): rodadas de 60 s por operação (soma, subtração, multiplicação, divisão não inteira, raiz, logaritmo) ou misto; 5 níveis com subida/descida adaptativa; pontos por nível + bônus de rapidez; recordes; resumo com tempo médio e “para rever” com a técnica. Respostas aceitam `1,75`, `1.75` e `7/4`.
+- **Técnicas** (`curriculum/mental-techniques.ts`, 27 técnicas, exemplos conferidos por teste): multiplicação (distributiva, ×11, ×5/25/125, ×9/99, dobro-metade, quadrado de n5, diferença de quadrados, perto de 100, quadrado perto de 50); divisão não inteira (inverso, metade repetida, decimais decorados, divisão longa, quebrar o dividendo, critérios); raiz (quadrados e último dígito, a + k/2a, Heron, pares de dígitos, escala); logaritmos (log 2/3/5/7, característica e mantissa, 2¹⁰ ≈ 10³, mudança de base, regra do 72); conferência (noves, estimativa).
+- **Soroban** (`SorobanGame`, `math/soroban.ts`): ábaco clicável de 5 hastes (teclado também); modos Livre, Montar o número e Somar no soroban (com a técnica haste a haste: direta, complemento de 5, complemento de 10). Recomendação exibida: soroban (1+4 contas) em vez do suanpan para treinar anzan.
+- **KenKen infinito** (`KenKenGame`, `math/kenken.ts`): 3×3 a 6×6, gerador com solução única garantida por contagem, Conferir/Dica/Novo; o tamanho sobe a cada 3 resolvidos.
+- **Memória numérica** (`MemoryGames`, `math/memory.ts`): sequência de dígitos (+1/−1), pares conta ↔ resultado (4/6/8 pares, melhor tempo), soma relâmpago (anzan: 350 ms–1,4 s por número, com subtrações).
+- Recordes em `localStorage` (`tensor-academy:mental`, schema 1, sanitizado por `migrateMental`).
+- Limites: o treino não gera XP; sem som; a “técnica por haste” do soroban cobre só a soma.
+
+## Deep Learning Academy (2026-12-30) — Validated (testes; verificado no navegador: mapa, tema e player)
+Rota `/deeplearning/`, `CourseId = 'deeplearning'`, tema rosa `#e11d48`, `COURSE_RANK.deeplearning = 5`. 14 níveis, 27 lições, ~230 exercícios, todos os 10 formatos (A–J).
+- **Fundamentos:** aprender com dados (paradigmas), regressão linear + descida do gradiente, tipos de erro e métricas (MAE/MSE/RMSE, precisão, revocação, F1, viés×variância, validação), regressão logística/softmax/entropia cruzada.
+- **Redes:** neurônios e camadas (ReLU, MLP, XOR), backpropagation (regra da cadeia, soma de caminhos, gradiente como covetor, gradientes que somem), otimização e regularização (SGD, momento, Adam, L2, dropout, normalização, recorte).
+- **Arquiteturas:** convoluções e CNNs (1D/2D, passo, preenchimento, pooling, campo receptivo), sequências (embeddings, RNN, LSTM).
+- **Outros paradigmas:** sem rótulos e generativos (k-means, PCA, autoencoder, GAN, VAE, difusão, ajuste fino), aprendizado por reforço (retorno, Bellman, Q-learning, ε-greedy, gradiente de política, DQN).
+- **Transformers e LLMs:** atenção, transformers (multi-cabeça, residual, LayerNorm, FFN, famílias), LLMs (tokens, perplexidade, temperatura, top-k/p, RLHF, escala, cache KV, LoRA, quantização, alucinação).
+- Código: `src/curriculum/deeplearning/` (`kit.ts` reaproveita o do Quantum), `src/math/deeplearning.ts`, visualizações `RegressionFit` e `ConvSlide`, marca `DeepLearningMark`.
+- Testes: `tests/deeplearning.test.tsx` (estrutura, TeX, visualizações, rota/tema e as ~120 respostas escritas recalculadas por `math/deeplearning.ts`).

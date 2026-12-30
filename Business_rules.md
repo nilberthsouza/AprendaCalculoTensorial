@@ -102,3 +102,17 @@ Ver `CLAUDE.md` (seção “Regras matemáticas e de notação”). Resumo: veto
 - Em `ordering` com exatamente uma peça `$=$`, trocar os dois lados de lugar também é correto (a ordem dentro de cada lado continua valendo).
 - Mecânica Analítica: ideias-chave reaparecem 2 e 6 lições depois (ou na última lição), em formato próprio.
 - Cartão de explicação da Mecânica: corpo com menos de 260 caracteres e um `key`; nenhuma notação é cobrada antes de apresentada.
+
+## Cadência e retomadas (2026-12-23)
+- Dentro de uma lição, exercícios vão do leve ao pesado: reconhecer/escolher/associar/montar antes de resposta digitada; nunca 3 respostas digitadas (número, vetor, matriz) seguidas e nenhuma lição abre com 2+ contas digitadas de nível ≥ 3. “Montar a matriz” por arraste não conta como digitada.
+- Cada conceito é retomado em lições posteriores (+2, +5, +10, +20; cursos com < 30 lições: +1, +3, +6), no máximo 6 retomadas por lição, só com formatos sem conta digitada e nível ≤ 5. Uma retomada é cópia de exercício existente (mesma resposta certa) e nunca abre a lição.
+- Contas exatas devem caber de cabeça, no rascunho ou na calculadora do rascunho (`+ − × ÷ ^ ( ) √ π`).
+
+## Cálculo mental (2026-12-30)
+- Fora do progresso dos cursos: não dá XP, não entra na revisão espaçada; só recordes locais (`tensor-academy:mental`, schema 1).
+- Rodada = 60 s. Pontos por acerto: `10·nível`, mais `5·nível` se respondeu em até `4 + 2·nível` s; erro e “Pular” valem 0. Nível: 3 acertos seguidos sobem, 2 erros seguidos descem (1–5).
+- Divisão: níveis 1–4 só dão decimal exato **não inteiro** (divisores 2ᵃ5ᵇ); nível 5 pede 2 casas (tolerância 0,005). Raiz e log aproximados declaram o erro aceito no enunciado.
+- KenKen: toda grade gerada tem exatamente uma solução (`countSolutions = 1`); gaiola de 1 célula é dada; “−” e “÷” só com 2 células.
+- Soroban: haste = 5·céu + terra (0–9), haste mais à esquerda mais significativa.
+
+- Deep Learning Academy: `CourseId` inclui `'deeplearning'`; desbloqueio encadeado só dentro do curso. Convenções: vetores coluna; $W$ (saída × entrada); $\hat y=wx+b$, resíduo $e=\hat y-y$; MSE com média $1/n$; “convolução” = correlação cruzada; variância populacional; softmax por linha; em atenção as linhas de $Q,K,V$ são tokens; perda e perplexidade com logaritmo natural. Ids: unidades `dl-*`, lições `dl-<unidade>-<n>`, exercícios `dl-<unidade>-ex<n>` (retomadas extras de montagem: ex101+), cartões `dl-<unidade>-<n>-l<k>`. Objetivos das unidades em texto puro (sem `$`). Todo exercício numérico escrito é recalculado em `tests/deeplearning.test.tsx`.

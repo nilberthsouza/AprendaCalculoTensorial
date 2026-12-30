@@ -3,6 +3,8 @@ import { BLANK, lesson } from '../helpers';
 import { r, unitKit } from './kit';
 
 const { card, ch, num, mt, od, asm } = unitKit('ma-lagrangiana');
+// Lições 5 e 6 (revisão e T em coordenadas curvas) acrescentadas depois: ids 401+/501+ para não renumerar o histórico.
+const rev = unitKit('ma-lagrangiana', 400);
 
 /** Convenção: $\theta$ medido a partir da vertical para baixo; $x$ de plano inclinado medido para baixo; $g=10$ m/s². */
 export const maLagrangiana: Unit = {
@@ -12,6 +14,33 @@ export const maLagrangiana: Unit = {
   prerequisites: ['ma-variacional'],
   objectives: ['Montar L e obter as equações de movimento.', 'Distinguir as equações de Lagrange de 1ª e 2ª espécie.', 'Tratar dissipação com a função de Rayleigh.', 'Resolver pêndulos, massas com molas e corpos rolantes.'],
   lessons: [
+    (() => {
+      const { card: c, ch, num, mt, asm } = rev;
+      const c5 = c(5);
+      return lesson('ma-lagrangiana-5', 'Revisão: ação e Euler–Lagrange', 'Aquecimento antes de usar L nos sistemas.', [
+        c5(
+          'Antes de seguir: ação e Hamilton',
+          r`A ação é $S=\int L\,dt$. O caminho real torna $S$ estacionária, e isso dá a equação de Euler–Lagrange.`,
+          { key: r`$\delta S=0\ \Rightarrow\ \dfrac{d}{dt}\dfrac{\partial L}{\partial\dot q}=\dfrac{\partial L}{\partial q}$`, math: [r`S=\int_{t_1}^{t_2}L\,dt,\qquad \delta S=0`] },
+        ),
+        num('mental', 2, ['hamilton-principle'], r`Num trecho de $2$ s a Lagrangiana vale constantemente $L=3$ J. Quanto vale $S=\int L\,dt$, em J·s?`, 6, r`$S=3\cdot2=6$ J·s.`),
+        ch('pattern', 2, ['hamilton-principle'], r`O que significa $\delta S=0$ no caminho real?`, [r`A ação é estacionária: pequenas variações do caminho não a alteram em primeira ordem`, r`A ação é sempre nula`, r`A energia é nula`, r`A velocidade é constante`], r`É o princípio de Hamilton: o caminho real é um ponto estacionário de $S$.`),
+        num('mental', 2, ['euler-lagrange', 'lagrangian'], r`$L=\tfrac12m\dot x^2-mgx$ com $m=2$ e $g=10$. Pela equação de Euler–Lagrange, quanto vale $\ddot x$?`, -10, r`$\dfrac d{dt}(m\dot x)=-mg\Rightarrow\ddot x=-g=-10$.`),
+        c5(
+          'Cada derivada tem um nome',
+          r`$\partial L/\partial\dot q$ é o momento; $\partial L/\partial q$ faz o papel da força generalizada.`, { key: r`Euler–Lagrange: $\dot p=\partial L/\partial q$.` },
+        ),
+        mt(2, ['hamilton-principle', 'euler-lagrange', 'lagrangian'], 'Associe cada objeto ao seu significado.', [
+          [r`$S$`, r`$\int L\,dt$ (a ação)`],
+          [r`$\delta S=0$`, 'princípio de Hamilton'],
+          [r`$\partial L/\partial\dot q$`, 'momento'],
+          [r`$L$`, r`$T-V$`],
+        ], r`A ação é a integral de $L$; o caminho real a deixa estacionária.`),
+        ch('error', 3, ['hamilton-principle'], r`“A ação $S$ é a derivada de $L$ em relação ao tempo.” Qual é o erro?`, [r`$S$ é a **integral** de $L$ no tempo, não a derivada.`, r`Está correto.`, r`$S=T+V$.`, r`$S=\partial L/\partial q$.`], r`$S=\int L\,dt$.`),
+        num('mental', 3, ['euler-lagrange'], r`$L=\tfrac12m\dot x^2-\tfrac12kx^2$ com $m=2$ e $k=4$, em $x=2$. Quanto vale $\ddot x$?`, -4, r`$m\ddot x=-kx\Rightarrow\ddot x=-4\cdot2/2=-4$.`),
+        asm(2, ['hamilton-principle'], r`Monte a definição da ação.`, [r`$S$`, r`$=$`, r`$\displaystyle\int L\,dt$`], [r`$\dfrac{dL}{dt}$`, r`$T+V$`], r`A ação soma $L$ ao longo do tempo.`),
+      ]);
+    })(),
     (() => {
       const c = card(1);
       return lesson('ma-lagrangiana-1', 'A Lagrangiana: energia cinética menos potencial', 'Montar L e extrair as equações de movimento.', [
@@ -45,6 +74,33 @@ export const maLagrangiana: Unit = {
           r`Somar a $L$ uma derivada total no tempo, ou multiplicar por constante, não muda o movimento.`, { key: r`$L'=L+\tfrac{dF}{dt}$ dá **as mesmas** equações.` },
         ),
         ch('pattern', 3, ['lagrangian'], r`Qual alteração em $L$ **não** muda as equações de movimento?`, [r`Somar $\dfrac{dF(q,t)}{dt}$`, r`Trocar o sinal de $V$ apenas`, r`Dobrar só o termo $T$`, r`Somar $q^2$ (sem derivada)`], r`Somar uma derivada total de $F(q,t)$ só altera a ação por termos de fronteira. As outras alterações mudam a dinâmica.`),
+      ]);
+    })(),
+    (() => {
+      const { card: c, ch, num, mt, asm } = rev;
+      const c6 = c(6);
+      return lesson('ma-lagrangiana-6', 'Energia cinética em coordenadas curvas', 'T em polares e no pêndulo, antes das equações de segunda espécie.', [
+        c6(
+          'Velocidade em polares',
+          r`Em polares, a velocidade tem uma parte radial $\dot r$ e uma tangencial $r\dot\theta$, perpendiculares entre si.`,
+          { key: r`$T=\tfrac12m\left(\dot r^2+r^2\dot\theta^2\right)$`, math: [r`v^2=\dot r^2+r^2\dot\theta^2`] },
+        ),
+        num('mental', 2, ['kinetic-energy-gen', 'polar-coordinates'], r`Em polares, com $m=2$, $r=3$, $\dot r=0$ e $\dot\theta=2$, quanto vale $T$?`, 36, r`$T=\tfrac12\cdot2\cdot(0+9\cdot4)=36$ J.`),
+        num('mental', 2, ['kinetic-energy-gen', 'polar-coordinates'], r`Em polares, com $m=1$, $\dot r=4$, $r=2$ e $\dot\theta=1$, quanto vale $T$?`, 10, r`$T=\tfrac12(16+4)=10$ J.`),
+        ch('pattern', 2, ['kinetic-energy-gen'], r`Num círculo de raio $r$ constante, a energia cinética em polares é:`, [r`$\tfrac12mr^2\dot\theta^2$`, r`$\tfrac12m\dot r^2$`, r`$\tfrac12mr\dot\theta$`, r`$mr^2\dot\theta^2$`], r`Com $\dot r=0$ sobra a parte tangencial: $\tfrac12m(r\dot\theta)^2$.`),
+        c6(
+          'Pêndulo: r fixo',
+          r`No pêndulo $r=l$ é constante, então só $\theta$ varia e $T=\tfrac12ml^2\dot\theta^2$. O vínculo já foi usado na escolha da coordenada.`, { key: r`Uma coordenada, $\theta$, para um grau de liberdade.` },
+        ),
+        ch('error', 3, ['kinetic-energy-gen'], r`Um aluno escreve $T=\tfrac12m(\dot r+r\dot\theta)^2$. Qual é o erro?`, [r`As partes radial e tangencial são perpendiculares: somam-se os **quadrados**, $\dot r^2+r^2\dot\theta^2$, sem termo cruzado.`, r`Está correto.`, r`Falta um fator $2$.`, r`Deveria ser $T=m(\dot r+\dot\theta)$.`], r`Pitágoras: $v^2=v_r^2+v_\theta^2$.`),
+        mt(3, ['kinetic-energy-gen', 'generalized-coordinates'], 'Associe cada situação à sua energia cinética.', [
+          ['Partícula numa reta', r`$\tfrac12m\dot x^2$`],
+          ['Partícula no plano (cartesianas)', r`$\tfrac12m(\dot x^2+\dot y^2)$`],
+          ['Partícula no plano (polares)', r`$\tfrac12m(\dot r^2+r^2\dot\theta^2)$`],
+          ['Pêndulo de comprimento $l$', r`$\tfrac12ml^2\dot\theta^2$`],
+        ], r`A energia cinética muda de forma com as coordenadas, mas é sempre $\tfrac12mv^2$.`),
+        num('mental', 3, ['kinetic-energy-gen', 'generalized-coordinates'], r`Com $L=\tfrac12mr^2\dot\theta^2$, $m=2$, $r=1$ e $\dot\theta=4$, quanto vale $\partial L/\partial\dot\theta$?`, 8, r`$\partial L/\partial\dot\theta=mr^2\dot\theta=2\cdot1\cdot4=8$ (o momento angular).`),
+        asm(2, ['kinetic-energy-gen', 'polar-coordinates'], r`Monte a energia cinética em polares.`, [r`$T$`, r`$=$`, r`$\tfrac12m\left(\dot r^2+r^2\dot\theta^2\right)$`], [r`$\tfrac12m(\dot r+r\dot\theta)^2$`, r`$\tfrac12m\dot r^2$`], r`Duas parcelas quadráticas, radial e tangencial.`),
       ]);
     })(),
     (() => {

@@ -11,13 +11,13 @@ type ChoiceKind = 'complete' | 'pattern' | 'naming' | 'geometric' | 'error' | 'n
  * automática de exercícios (`qc-x-ex1…`) e de cartões (`qc-x-<lição>-l1…`). Nas alternativas a CORRETA é
  * a primeira; a posição final é rotacionada de forma determinística para a resposta não ser sempre “A”.
  */
-export function unitKit(prefix: string) {
-  let n = 0;
+export function unitKit(prefix: string, start = 0) {
+  let n = start;
   const nextId = () => `${prefix}-ex${++n}`;
 
   const card = (lessonNo: number) => {
     let k = 0;
-    return (title: string, body: string, o: { math?: string[]; visual?: VisualSpec } = {}): LearnStep => learn(`${prefix}-${lessonNo}-l${++k}`, title, body, o);
+    return (title: string, body: string, o: { key?: string; math?: string[]; visual?: VisualSpec } = {}): LearnStep => learn(`${prefix}-${lessonNo}-l${++k}`, title, body, o);
   };
 
   const ch = (type: ChoiceKind, d: Difficulty, concepts: string[], prompt: string, opts: string[], explanation: string, x: Extra = {}): ExerciseStep => {

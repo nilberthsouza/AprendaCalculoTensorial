@@ -41,7 +41,7 @@ describe('Group Theory — estrutura', () => {
       expect(exs.length, u.id).toBeGreaterThanOrEqual(10);
       expect(new Set(exs.map((e) => e.type)).size, u.id).toBeGreaterThanOrEqual(5);
       expect(u.lessons.flatMap((l) => l.steps).filter((s) => s.kind === 'learn').length, u.id).toBeGreaterThanOrEqual(3);
-      for (const e of exs) expect(e.id, e.id).toMatch(new RegExp(`^${u.id}-ex\\d+$`));
+      for (const e of exs.filter((x) => !x.recallOf)) expect(e.id, e.id).toMatch(new RegExp(`^${u.id}-ex\\d+$`));
       expect(exs.some((e) => e.difficulty >= 5), u.id).toBe(true);
     }
   });

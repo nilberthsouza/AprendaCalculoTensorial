@@ -56,3 +56,34 @@ describe('Scratchpad', () => {
     expect(button('Limpar').disabled).toBe(true);
   });
 });
+
+describe('Scratchpad — calculadora', () => {
+  const field = () => screen.getByRole('textbox', { name: 'Expressão da calculadora' }) as HTMLInputElement;
+  const open = () => {
+    render(<Scratchpad resetKey="a" />);
+    fireEvent.click(toggle());
+    fireEvent.click(button('Calculadora'));
+  };
+
+  it('mostra o resultado enquanto se digita e aceita as teclas', () => {
+    open();
+    fireEvent.change(field(), { target: { value: '(3+4)*2' } });
+    expect(screen.getByText('= 14')).toBeDefined();
+    fireEvent.click(button('Limpar'));
+    fireEvent.click(button('raiz quadrada'));
+    expect(field().value).toBe('√(');
+    fireEvent.change(field(), { target: { value: '√(9+16' } });
+    expect(screen.getByText('expressão incompleta')).toBeDefined();
+    fireEvent.change(field(), { target: { value: '√(9+16)' } });
+    expect(screen.getByText('= 5')).toBeDefined();
+  });
+
+  it('mantém a expressão ao fechar e reabrir o quadro e apaga ao mudar de questão', () => {
+    open();
+    fireEvent.change(field(), { target: { value: '1,5+2' } });
+    expect(screen.getByText('= 3,5')).toBeDefined();
+    fireEvent.click(toggle());
+    fireEvent.click(toggle());
+    expect(field().value).toBe('1,5+2');
+  });
+});

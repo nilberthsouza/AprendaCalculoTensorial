@@ -46,6 +46,30 @@ const FACTS: Fact[] = [
     { kind: 'build', prompt: 'Monte o momento generalizado.', items: [r`$p$`, r`$=$`, r`$\dfrac{\partial L}{\partial\dot q}$`], wrong: [r`$\dfrac{\partial L}{\partial q}$`, r`$\dfrac{\partial H}{\partial q}$`], why: r`$p$ é a derivada de $L$ na velocidade.` },
     { kind: 'choice', prompt: r`No pêndulo, o momento $p_\theta=ml^2\dot\theta$ é um momento…`, options: ['angular', 'linear', 'de inércia', 'de energia'], why: r`Coordenada angular dá momento angular.` },
   ] },
+  { from: 'ma-hamiltoniana-6', concept: 'kinetic-from-momentum', variants: [
+    { kind: 'build', prompt: 'Monte a energia cinética em função do momento.', items: [r`$T$`, r`$=$`, r`$\dfrac{p^2}{2m}$`], wrong: [r`$\dfrac{p^2}{m}$`, r`$\tfrac12mp^2$`], why: r`$T=\tfrac12m\dot x^2$ com $\dot x=p/m$.` },
+    { kind: 'choice', prompt: r`Com $m=2$ e $p=4$, quanto vale $T=p^2/(2m)$?`, options: ['4', '8', '2', '16'], why: r`$16/4=4$.` },
+  ] },
+  { from: 'ma-lagrangiana-5', concept: 'hamilton-principle', variants: [
+    { kind: 'choice', prompt: r`A ação é definida como…`, options: [r`$S=\int L\,dt$`, r`$S=dL/dt$`, r`$S=T+V$`, r`$S=\partial L/\partial q$`], why: r`A ação soma $L$ ao longo do tempo.` },
+    { kind: 'match', prompt: 'Associe cada objeto ao que ele é.', pairs: [[r`$S$`, 'a ação'], [r`$\delta S=0$`, 'princípio de Hamilton'], [r`$\partial L/\partial\dot q$`, 'momento']], why: r`O caminho real deixa $S$ estacionária.` },
+  ] },
+  { from: 'ma-lagrangiana-6', concept: 'kinetic-energy-gen', variants: [
+    { kind: 'build', prompt: 'Monte a energia cinética em polares.', items: [r`$T$`, r`$=$`, r`$\tfrac12m\left(\dot r^2+r^2\dot\theta^2\right)$`], wrong: [r`$\tfrac12m(\dot r+r\dot\theta)^2$`, r`$\tfrac12m\dot r^2$`], why: r`Parte radial e tangencial são perpendiculares: somam-se os quadrados.` },
+    { kind: 'choice', prompt: r`Com $m=2$, $r=1$, $\dot r=0$ e $\dot\theta=3$, quanto vale $T$ em polares?`, options: ['9', '6', '18', '3'], why: r`$T=\tfrac12\cdot2\cdot(1\cdot9)=9$.` },
+  ] },
+  { from: 'ma-canonicas-5', concept: 'partial-derivative', variants: [
+    { kind: 'choice', prompt: r`Para $f=q^2p$, quanto vale $\partial f/\partial p$?`, options: [r`$q^2$`, r`$2qp$`, r`$2q$`, r`$p$`], why: r`Ao derivar em $p$, $q$ fica constante.` },
+    { kind: 'build', prompt: 'Monte o parêntese de Poisson em 1D.', items: [r`$\{f,g\}$`, r`$=$`, r`$f_q\,g_p$`, r`$-f_p\,g_q$`], wrong: [r`$+f_p\,g_q$`, r`$-f_q\,g_p$`], why: r`Derivada em $q$ de $f$ cruzada com $p$ de $g$, menos o oposto.` },
+  ] },
+  { from: 'ma-corpos-rigidos-6', concept: 'inertia-tensor', variants: [
+    { kind: 'build', prompt: 'Monte a relação entre momento angular e velocidade angular.', items: [r`$L_i$`, r`$=$`, r`$\sum_jI_{ij}\,\omega_j$`], wrong: [r`$\sum_jI_{ij}\,\dot\omega_j$`, r`$\sum_iI_{ij}\,\omega_i^2$`], why: r`Soma sobre o segundo índice de $I$.` },
+    { kind: 'choice', prompt: r`O tensor de inércia, como matriz, é…`, options: ['simétrico', 'antissimétrico', 'sempre diagonal', 'sempre nulo'], why: r`$I_{ij}=I_{ji}$.` },
+  ] },
+  { from: 'ma-oscilacoes-5', concept: 'normal-modes', variants: [
+    { kind: 'choice', prompt: r`Para uma matriz $2\times2$, a soma dos autovalores é…`, options: ['o traço', 'o determinante', 'zero', 'o maior elemento'], why: r`Soma = traço; produto = determinante.` },
+    { kind: 'match', prompt: 'Associe cada matriz aos seus autovalores.', pairs: [[r`$\begin{pmatrix}2&0\\0&5\end{pmatrix}$`, r`$2$ e $5$`], [r`$\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$`, r`$1$ e $3$`]], why: r`Diagonal: a própria diagonal; senão, traço e determinante.` },
+  ] },
   { from: 'ma-hamiltoniana-4', concept: 'canonical-equations', variants: [
     { kind: 'match', prompt: 'Associe cada equação canônica ao seu lado direito.', pairs: [[r`$\dot q$`, r`$\partial H/\partial p$`], [r`$\dot p$`, r`$-\partial H/\partial q$`]], why: r`O sinal de menos fica em $\dot p$.` },
     { kind: 'choice', prompt: r`Qual das equações canônicas leva o **sinal de menos**?`, options: [r`A de $\dot p$`, r`A de $\dot q$`, 'As duas', 'Nenhuma'], why: r`$\dot p=-\partial H/\partial q$.` },

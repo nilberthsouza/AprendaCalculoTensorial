@@ -3,6 +3,8 @@ import { BLANK, lesson } from '../helpers';
 import { r, unitKit } from './kit';
 
 const { card, ch, num, mt, od, asm } = unitKit('ma-corpos-rigidos');
+// Lições 5 e 6 (revisão e matrizes) acrescentadas depois: ids 401+/501+ para não renumerar o histórico.
+const rev = unitKit('ma-corpos-rigidos', 400);
 
 /** Convenção: $I_{ij}=\sum m(r^2\delta_{ij}-x_ix_j)$, $\vec L=I\vec\omega$, $T_{rot}=\tfrac12\vec\omega\cdot I\vec\omega$; eixos principais fixos no corpo. */
 export const maCorposRigidos: Unit = {
@@ -12,6 +14,34 @@ export const maCorposRigidos: Unit = {
   prerequisites: ['ma-canonicas'],
   objectives: ['Usar o centro de massa e o teorema de König.', 'Relacionar torque e momento angular.', 'Calcular componentes do tensor de inércia e momentos principais.', 'Aplicar as equações de Euler.'],
   lessons: [
+    (() => {
+      const { card: c, ch, num, mt, asm } = rev;
+      const c5 = c(5);
+      return lesson('ma-corpos-rigidos-5', 'Revisão: momento, momento angular e energia de uma partícula', 'Aquecimento antes de tratar o corpo extenso.', [
+        c5(
+          'Antes de seguir: uma partícula',
+          r`Um corpo rígido é um conjunto de partículas. Comece lembrando de uma só: $\vec p=m\vec v$, $\vec L=\vec r\times\vec p$ e $T=\tfrac12mv^2$.`,
+          { key: r`No plano: $L_z=m(x\dot y-y\dot x)$, e em polares $L_z=mr^2\dot\theta$.`, math: [r`L_z=m(x\dot y-y\dot x)=mr^2\dot\theta`] },
+        ),
+        num('mental', 2, ['angular-momentum'], r`Partícula de $m=2$ kg em $(1,0)$ m com velocidade $(0,3)$ m/s. Quanto vale $L_z=m(x\dot y-y\dot x)$?`, 6, r`$L_z=2\,(1\cdot3-0)=6$ kg·m²/s.`),
+        num('mental', 2, ['angular-momentum'], r`Em polares, com $m=3$, $r=2$ e $\dot\theta=1$, quanto vale $L_z=mr^2\dot\theta$?`, 12, r`$L_z=3\cdot4\cdot1=12$. É o mesmo $p_\theta$ da Mecânica Hamiltoniana.`),
+        ch('pattern', 2, ['angular-momentum'], r`Quando não há torque externo sobre um sistema, qual grandeza se conserva?`, [r`O momento angular $\vec L$`, r`A velocidade angular $\vec\omega$ sempre`, r`A força $\vec F$`, r`O torque $\vec N$`], r`$\dot{\vec L}=\vec N^{\text{ext}}=\vec0$.`),
+        c5(
+          'Centro de massa',
+          r`É a média das posições, pesada pelas massas. Pense nele como o ponto onde cabe “toda a massa” nas translações.`, { key: r`$\vec R=\dfrac1M\sum m_i\vec r_i$` },
+        ),
+        num('mental', 2, ['center-of-mass'], r`Massa de $3$ kg em $x=0$ e massa de $1$ kg em $x=8$ m. Onde está o centro de massa, em metros?`, 2, r`$R=\dfrac{3\cdot0+1\cdot8}{4}=2$ m.`),
+        mt(2, ['angular-momentum', 'center-of-mass'], 'Associe cada grandeza à sua definição.', [
+          [r`$\vec p$`, r`$m\vec v$`],
+          [r`$\vec L$`, r`$\vec r\times\vec p$`],
+          [r`Torque $\vec N$`, r`$\vec r\times\vec F$`],
+          [r`$T$`, r`$\tfrac12mv^2$`],
+        ], r`São as quatro peças que o corpo rígido soma sobre todas as partículas.`),
+        ch('error', 3, ['angular-momentum'], r`Um aluno escreve $\vec L=\vec r\cdot\vec p$ (produto escalar). Qual é o erro?`, [r`$\vec L$ é um **vetor**: $\vec r\times\vec p$, produto vetorial; o escalar daria só um número.`, r`Está correto.`, r`Deveria ser $\vec L=\vec r+\vec p$.`, r`Deveria ser $\vec L=m\vec r$.`], r`O produto vetorial dá a direção do eixo de rotação.`),
+        num('mental', 3, ['center-of-mass'], r`Partícula de $m=2$ kg com velocidade $(3,4)$ m/s. Quanto vale $T=\tfrac12mv^2$, em joules?`, 25, r`$v^2=9+16=25$ e $T=\tfrac12\cdot2\cdot25=25$ J.`),
+        asm(2, ['angular-momentum'], r`Monte o momento angular de uma partícula.`, [r`$\vec L$`, r`$=$`, r`$\vec r\times\vec p$`], [r`$\vec r\cdot\vec p$`, r`$\vec r+\vec p$`], r`Produto vetorial de posição por momento linear.`),
+      ]);
+    })(),
     (() => {
       const c = card(1);
       return lesson('ma-corpos-rigidos-1', 'Movimento do centro de massa', 'O sistema todo se comporta como uma partícula efetiva.', [
@@ -72,6 +102,34 @@ export const maCorposRigidos: Unit = {
         ch('pattern', 3, ['angular-momentum'], r`Em qual situação o momento angular em torno da origem **se conserva**?`, ['Partícula sob força central (dirigida à origem)', 'Partícula sob força constante e uniforme', 'Partícula sob atrito de contato', 'Pêndulo com o apoio sendo agitado'], r`Em força central, $\vec r\times\vec F=\vec0$: torque nulo. Nos outros casos, o torque externo não se anula em geral.`),
         ch('error', 3, ['angular-momentum'], r`Um aluno escreve $\dot{\vec L}=\vec F^{\text{ext}}$. Qual é o erro?`, [r`O correto é $\dot{\vec L}=\vec N^{\text{ext}}$, o **torque** (força vezes braço); $\dot{\vec P}=\vec F^{\text{ext}}$ é a equação da força.`, r`Está correto.`, r`O correto é $\dot{\vec L}=\vec P$.`, r`O correto é $\vec L=\vec F$.`], r`Dimensões: $[L]=$ kg·m²/s, $[F]=$ N. Só o torque ($\vec r\times\vec F$) tem dimensão de $\dot L$.`),
         asm(3, ['angular-momentum'], r`Monte a relação entre o momento angular e o torque externo.`, [r`$\dot{\vec L}$`, r`$=$`, r`$\sum_i\vec r_i\times\vec F_i^{\text{ext}}$`], [r`$\sum_i\vec F_i^{\text{ext}}$`, r`$\vec r\cdot\vec F^{\text{ext}}$`], r`O torque é o produto vetorial $\vec r\times\vec F$, não a soma das forças nem o produto escalar.`),
+      ]);
+    })(),
+    (() => {
+      const { card: c, ch, num, mt, asm } = rev;
+      const c6 = c(6);
+      return lesson('ma-corpos-rigidos-6', 'Matrizes 3×3 agindo em vetores', 'Treino de L = Iω antes do tensor de inércia.', [
+        c6(
+          'Matriz vezes vetor',
+          r`O tensor de inércia é uma matriz. Cada componente de $\vec L$ é uma combinação das três de $\vec\omega$: $L_i=\sum_jI_{ij}\omega_j$. Numa matriz **diagonal**, cada componente só é multiplicada por um número.`,
+          { key: r`Diagonal: $L_i=I_i\,\omega_i$.`, math: [r`L_i=\sum_jI_{ij}\omega_j,\qquad I=\operatorname{diag}(I_1,I_2,I_3)\Rightarrow L_i=I_i\omega_i`] },
+        ),
+        num('mental', 2, ['inertia-tensor'], r`$I=\operatorname{diag}(1,2,3)$ e $\vec\omega=(2,1,4)$. Quanto vale $L_3=I_3\omega_3$?`, 12, r`$L_3=3\cdot4=12$.`),
+        num('mental', 2, ['inertia-tensor'], r`$I=\begin{pmatrix}2&-1&0\\-1&2&0\\0&0&3\end{pmatrix}$ e $\vec\omega=(2,1,0)$. Quanto vale $L_1=\sum_jI_{1j}\omega_j$?`, 3, r`$L_1=2\cdot2+(-1)\cdot1+0\cdot0=3$.`),
+        ch('pattern', 3, ['inertia-tensor', 'principal-axes'], r`Com a mesma $I$ do exercício anterior e $\vec\omega=(1,1,0)$, o vetor $\vec L=I\vec\omega$ vale:`, [r`$(1,1,0)$: paralelo a $\vec\omega$`, r`$(2,2,0)$`, r`$(1,-1,0)$`, r`$(0,0,3)$`], r`$L_1=2-1=1$, $L_2=-1+2=1$, $L_3=0$. Aqui $\vec L\parallel\vec\omega$: $\vec\omega$ está num eixo principal.`),
+        c6(
+          'Simetria e eixos principais',
+          r`A matriz de inércia é **simétrica**: $I_{ij}=I_{ji}$. Seus autovetores (os eixos principais) são os casos em que $\vec L$ é paralelo a $\vec\omega$.`, { key: r`Eixo principal: $I\vec\omega=I_k\,\vec\omega$.` },
+        ),
+        ch('pattern', 2, ['inertia-tensor'], r`Qual matriz pode ser um tensor de inércia?`, [r`$\begin{pmatrix}2&1\\1&3\end{pmatrix}$ (simétrica)`, r`$\begin{pmatrix}2&1\\0&3\end{pmatrix}$`, r`$\begin{pmatrix}0&1\\-1&0\end{pmatrix}$`, r`$\begin{pmatrix}1&2\\3&4\end{pmatrix}$`], r`$I_{ij}=I_{ji}$ exige uma matriz simétrica.`),
+        mt(3, ['inertia-tensor', 'principal-axes'], 'Associe cada afirmação ao seu significado.', [
+          [r`$I=\operatorname{diag}(I_1,I_2,I_3)$`, r`$L_i=I_i\omega_i$`],
+          [r`$I_{ij}=I_{ji}$`, 'matriz simétrica'],
+          [r`Autovetores de $I$`, 'eixos principais'],
+          [r`$L_i=\sum_jI_{ij}\omega_j$`, r`$\vec\omega\to\vec L$ no caso geral`],
+        ], r`Escolher os eixos principais diagonaliza $I$ e simplifica tudo.`),
+        num('mental', 3, ['inertia-tensor'], r`Massa pontual $m=2$ em $(0,1,2)$. Quanto vale $I_{xx}=m(y^2+z^2)$?`, 10, r`$I_{xx}=2(1+4)=10$.`),
+        ch('error', 3, ['inertia-tensor'], r`“Como $\vec L=I\vec\omega$, $\vec L$ sempre aponta na mesma direção de $\vec\omega$.” Qual é o erro?`, [r`Só vale nos eixos principais (ou se $I$ for múltiplo da identidade); em geral $I$ mistura as componentes de $\vec\omega$.`, r`Está correto.`, r`$\vec L$ é sempre perpendicular a $\vec\omega$.`, r`$\vec L$ é sempre nulo.`], r`Veja o exercício de $\vec\omega=(2,1,0)$: $L_1=3\neq I\omega_1$ em qualquer número único.`),
+        asm(2, ['inertia-tensor'], r`Monte a relação entre momento angular e velocidade angular.`, [r`$L_i$`, r`$=$`, r`$\sum_jI_{ij}\,\omega_j$`], [r`$\sum_jI_{ij}\,\dot\omega_j$`, r`$\sum_iI_{ij}\,\omega_i^2$`], r`Soma sobre o segundo índice de $I$.`),
       ]);
     })(),
     (() => {

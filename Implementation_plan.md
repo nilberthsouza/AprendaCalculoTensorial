@@ -81,3 +81,5 @@ M1 (MVP) → M2 (expande Trilha 1) → M3 (calc/coordenadas) → M4 (formas) →
 - Mecânica Analítica Academy: `src/curriculum/mechanics/` (`kit.ts` com numeração automática de ids e posição rotacionada da alternativa correta), `src/math/mechanics.ts`, `PhasePortrait`, rota `/mecanica/`, `COURSE_RANK.mechanics = 4`.
 
 - Quantum Academy: `src/curriculum/quantum/` (`kit.ts`, `u01…u12`), `src/math/quantum.ts`, `BlochSphere`, rota `/quantica/`, `COURSE_RANK.quantum = 3`.
+
+- Deep Learning Academy: `src/curriculum/deeplearning/` (`kit.ts` reaproveita o do Quantum, `u00…u13`), `src/math/deeplearning.ts`, `RegressionFit`, `ConvSlide`, rota `/deeplearning/`, `COURSE_RANK.deeplearning = 5`.

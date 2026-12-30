@@ -58,6 +58,8 @@ interface ExerciseBase {
   explanation: string;
   /** Dica opcional exibida sob demanda (não penaliza). */
   hint?: string;
+  /** Id do exercício de origem quando este é uma retomada espaçada de uma lição anterior (ver `curriculum/auto-recall.ts`). */
+  recallOf?: string;
 }
 
 export interface ChoiceExercise extends ExerciseBase {
@@ -139,7 +141,7 @@ export interface Unit {
 }
 
 /** Curso (marca) a que uma trilha pertence. Ausente = 'tensor' (Tensor Academy). */
-export type CourseId = 'tensor' | 'metric' | 'group' | 'quantum' | 'mechanics';
+export type CourseId = 'tensor' | 'metric' | 'group' | 'quantum' | 'mechanics' | 'deeplearning' | 'mental';
 
 export interface Track {
   id: string;

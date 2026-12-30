@@ -1,4 +1,5 @@
 'use client';
+import { calculate, formatResult } from '@/math/calc';
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 
 type Stroke = { erase: boolean; points: [number, number][] };
@@ -22,7 +23,8 @@ export function Scratchpad({ resetKey }: { resetKey: string }) {
 }
 
 function Board({ hidden, onClose }: { hidden: boolean; onClose: () => void }) {
-  const [mode, setMode] = useState<'draw' | 'type'>('draw');
+  const [mode, setMode] = useState<'draw' | 'type' | 'calc'>('draw');
+  const [expr, setExpr] = useState('');
   const [erase, setErase] = useState(false);
   const [strokes, setStrokes] = useState<Stroke[]>([]);
   const [text, setText] = useState('');
@@ -75,7 +77,7 @@ function Board({ hidden, onClose }: { hidden: boolean; onClose: () => void }) {
     current.current = null;
     setStrokes((all) => [...all, s]);
   };
-  const clear = () => (mode === 'draw' ? setStrokes([]) : setText(''));
+  const clear = () => (mode === 'draw' ? setStrokes([]) : mode === 'type' ? setText('') : setExpr(''));
 
   return (
     <section className="scratch" aria-label="Quadro de rascunho" hidden={hidden} onKeyDown={(e) => e.key === 'Escape' && onClose()}>
@@ -83,6 +85,7 @@ function Board({ hidden, onClose }: { hidden: boolean; onClose: () => void }) {
         <div role="group" aria-label="Modo do rascunho" className="scratch-group">
           <Chip on={mode === 'draw'} onClick={() => setMode('draw')}>Desenhar</Chip>
           <Chip on={mode === 'type'} onClick={() => setMode('type')}>Digitar</Chip>
+          <Chip on={mode === 'calc'} onClick={() => setMode('calc')}>Calculadora</Chip>
         </div>
         {mode === 'draw' && (
           <div role="group" aria-label="Ferramenta" className="scratch-group">
@@ -94,7 +97,7 @@ function Board({ hidden, onClose }: { hidden: boolean; onClose: () => void }) {
           </div>
         )}
         <div className="scratch-group scratch-end">
-          <button type="button" className="chip" disabled={mode === 'draw' ? !strokes.length : !text} onClick={clear}>
+          <button type="button" className="chip" disabled={mode === 'draw' ? !strokes.length : mode === 'type' ? !text : !expr} onClick={clear}>
             Limpar
           </button>
           <button type="button" className="chip" aria-label="Fechar rascunho" onClick={onClose}>
@@ -102,7 +105,9 @@ function Board({ hidden, onClose }: { hidden: boolean; onClose: () => void }) {
           </button>
         </div>
       </div>
-      {mode === 'draw' ? (
+      {mode === 'calc' ? (
+        <Calculator expr={expr} onChange={setExpr} />
+      ) : mode === 'draw' ? (
         <canvas
           ref={canvas}
           className={erase ? 'scratch-canvas scratch-erasing' : 'scratch-canvas'}
@@ -126,6 +131,40 @@ function Board({ hidden, onClose }: { hidden: boolean; onClose: () => void }) {
         <textarea className="scratch-text" aria-label="Rascunho digitado" placeholder="Escreva suas contas aqui…" spellCheck={false} value={text} onChange={(e) => setText(e.target.value)} />
       )}
     </section>
+  );
+}
+
+const KEYS = ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', ',', '(', ')', '+', '^', '√', 'π'];
+
+/** Calculadora de expressões (sem `eval`): digite ou use as teclas; o resultado aparece enquanto se escreve. */
+function Calculator({ expr, onChange }: { expr: string; onChange: (v: string) => void }) {
+  const value = expr.trim() ? calculate(expr) : null;
+  return (
+    <div className="scratch-calc">
+      <input
+        className="scratch-calc-input"
+        aria-label="Expressão da calculadora"
+        inputMode="decimal"
+        autoComplete="off"
+        spellCheck={false}
+        placeholder="Ex.: (3+4)*2 ou √(9+16)"
+        value={expr}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      <output className="scratch-calc-out" aria-live="polite">
+        {expr.trim() ? (value === null ? 'expressão incompleta' : `= ${formatResult(value)}`) : 'Use + − × ÷ ^ ( ) √ π; 2(3+4) também vale.'}
+      </output>
+      <div className="scratch-calc-keys" role="group" aria-label="Teclas">
+        {KEYS.map((k) => (
+          <button key={k} type="button" className="chip" aria-label={k === '√' ? 'raiz quadrada' : k === 'π' ? 'pi' : undefined} onClick={() => onChange(expr + (k === '√' ? '√(' : k))}>
+            {k}
+          </button>
+        ))}
+        <button type="button" className="chip" aria-label="apagar o último caractere" disabled={!expr} onClick={() => onChange(expr.slice(0, -1))}>
+          ⌫
+        </button>
+      </div>
+    </div>
   );
 }
 

@@ -3,6 +3,8 @@ import { BLANK, lesson } from '../helpers';
 import { r, unitKit } from './kit';
 
 const { card, ch, num, mt, od, asm } = unitKit('ma-oscilacoes');
+// Lições 4 e 5 (revisão e autovalores 2×2) acrescentadas depois: ids 401+/501+ para não renumerar o histórico.
+const rev = unitKit('ma-oscilacoes', 400);
 
 /** Convenção: desvios $\eta_j=q_j-q_{j}^{(0)}$ do equilíbrio; $T=\tfrac12\dot\eta^TM\dot\eta$, $V=V_0+\tfrac12\eta^TK\eta$; $\omega_k^2$ = autovalores de $M^{-1}K$. */
 export const maOscilacoes: Unit = {
@@ -12,6 +14,34 @@ export const maOscilacoes: Unit = {
   prerequisites: ['ma-corpos-rigidos'],
   objectives: ['Linearizar em torno de um equilíbrio e classificar a estabilidade.', 'Obter modos normais de um sistema acoplado.', 'Calcular frequências naturais (autovalores).', 'Reconhecer modos de translação (ω = 0).'],
   lessons: [
+    (() => {
+      const { card: c, ch, num, mt, asm } = rev;
+      const c4 = c(4);
+      return lesson('ma-oscilacoes-4', 'Revisão: força, potencial e oscilador', 'Aquecimento antes de linearizar.', [
+        c4(
+          'Antes de seguir: o oscilador',
+          r`Toda a unidade parte do oscilador: $V=\tfrac12kx^2$, força $F=-V'(x)=-kx$ e frequência $\omega^2=k/m$.`,
+          { key: r`$m\ddot x=-V'(x)$ e $\omega^2=k/m$`, math: [r`m\ddot x=-\frac{dV}{dx},\qquad V=\tfrac12kx^2\Rightarrow\omega^2=\frac km`] },
+        ),
+        num('mental', 2, ['natural-frequencies'], r`Oscilador com $m=2$ e $k=8$. Quanto vale $\omega=\sqrt{k/m}$, em rad/s?`, 2, r`$\omega^2=8/2=4$, logo $\omega=2$.`),
+        num('mental', 2, ['linearization'], r`Para $V(x)=3x^2$, quanto vale a força $F=-V'(x)$ em $x=2$?`, -12, r`$V'=6x=12$, então $F=-12$: aponta de volta à origem.`),
+        ch('pattern', 2, ['linearization'], r`Para ângulos pequenos, $\sin\theta$ é aproximadamente:`, [r`$\theta$`, r`$1$`, r`$\theta^2$`, r`$0$`], r`$\sin\theta\approx\theta$ (em radianos) para $|\theta|\ll1$.`),
+        c4(
+          'Equilíbrio',
+          r`Equilíbrio é onde a força se anula, ou seja, $V'(x_0)=0$. A segunda derivada diz se é fundo de vale ou topo de morro.`, { key: r`$V'=0$ é equilíbrio; $V''$ diz a estabilidade.` },
+        ),
+        num('mental', 2, ['stable-equilibrium'], r`Para $V(x)=x^2-4x$, em qual $x$ está o equilíbrio ($V'=0$)?`, 2, r`$V'=2x-4=0\Rightarrow x=2$.`),
+        mt(2, ['stable-equilibrium', 'linearization'], 'Associe cada afirmação ao seu significado.', [
+          [r`$V'(x_0)=0$`, 'equilíbrio'],
+          [r`$V''(x_0)>0$`, 'equilíbrio estável (mínimo)'],
+          [r`$\omega^2=k/m$`, 'oscilador harmônico'],
+          [r`$L=T-V$`, 'Lagrangiana'],
+        ], r`Estas quatro ideias formam a base da unidade.`),
+        ch('error', 3, ['stable-equilibrium'], r`“O equilíbrio ocorre onde $V=0$.” Qual é o erro?`, [r`Equilíbrio é onde $V'=0$ (força nula); o valor de $V$ pode ser qualquer, pois só diferenças de $V$ importam.`, r`Está correto.`, r`Equilíbrio é onde $V''=0$.`, r`Equilíbrio é onde $T=0$.`], r`A força é $-V'$, não $V$.`),
+        num('mental', 3, ['stable-equilibrium'], r`Para $V(x)=\tfrac{x^3}3-x$, o equilíbrio $x=1$ tem $V''(1)=2x\big|_{x=1}$. Quanto vale?`, 2, r`$V'=x^2-1$ e $V''=2x$, então $V''(1)=2>0$: estável.`),
+        asm(2, ['natural-frequencies'], r`Monte a frequência do oscilador.`, [r`$\omega^2$`, r`$=$`, r`$\dfrac km$`], [r`$\dfrac mk$`, r`$km$`], r`Mola mais dura aumenta $\omega$; massa maior diminui.`),
+      ]);
+    })(),
     (() => {
       const c = card(1);
       return lesson('ma-oscilacoes-1', 'Linearização de sistemas', 'Perto de um equilíbrio estável, tudo é um oscilador harmônico.', [
@@ -42,6 +72,34 @@ export const maOscilacoes: Unit = {
           r`Escrever a Lagrangiana quadrática e a equação $m\ddot\eta=-V''\eta$.`,
           r`Ler a frequência $\omega=\sqrt{V''/m}$.`,
         ], r`Esse roteiro é o ponto de partida para os modos normais.`, [r`Pular a checagem de estabilidade.`]),
+      ]);
+    })(),
+    (() => {
+      const { card: c, ch, num, mt, asm } = rev;
+      const c5 = c(5);
+      return lesson('ma-oscilacoes-5', 'Autovalores de matrizes 2×2', 'Treino do determinante e dos autovalores antes dos modos normais.', [
+        c5(
+          'Determinante 2×2',
+          r`Os modos normais pedem $\det(K-\lambda I)=0$. Em $2\times2$: $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$.`,
+          { key: r`$\det=ad-bc$`, math: [r`\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc`] },
+        ),
+        num('mental', 2, ['normal-modes'], r`Quanto vale $\det\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$?`, 3, r`$2\cdot2-(-1)(-1)=4-1=3$.`),
+        num('mental', 2, ['normal-modes'], r`Para $K=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$, quanto vale $\det(K-1\cdot I)$?`, 0, r`$K-I=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$ e $\det=1-1=0$: logo $\lambda=1$ é autovalor.`),
+        ch('pattern', 3, ['normal-modes'], r`Para a mesma $K$, qual vetor é autovetor com autovalor $3$?`, [r`$(1,-1)$`, r`$(1,1)$`, r`$(1,0)$`, r`$(0,1)$`], r`$K(1,-1)=(2+1,\,-1-2)=(3,-3)=3\,(1,-1)$. Já $(1,1)$ dá autovalor $1$.`),
+        c5(
+          'Traço e determinante',
+          r`Para uma matriz $2\times2$: soma dos autovalores = traço (soma da diagonal); produto = determinante.`, { key: r`$\lambda_1+\lambda_2=\operatorname{tr}K,\quad \lambda_1\lambda_2=\det K$` },
+        ),
+        num('mental', 2, ['normal-modes'], r`Para $K=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$, quanto vale a soma dos autovalores (o traço)?`, 4, r`$2+2=4$; os autovalores são $1$ e $3$.`),
+        num('mental', 3, ['normal-modes'], r`Para $K=\begin{pmatrix}3&-1\\-1&3\end{pmatrix}$, os autovalores satisfazem $(3-\lambda)^2=1$. Qual é o **maior**?`, 4, r`$3-\lambda=\pm1\Rightarrow\lambda=2$ ou $4$. Conferência: soma $6=\operatorname{tr}K$ e produto $8=\det K$.`),
+        mt(3, ['normal-modes'], 'Associe cada matriz aos seus autovalores.', [
+          [r`$\begin{pmatrix}2&0\\0&5\end{pmatrix}$`, r`$2$ e $5$`],
+          [r`$\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$`, r`$1$ e $3$`],
+          [r`$\begin{pmatrix}3&-1\\-1&3\end{pmatrix}$`, r`$2$ e $4$`],
+          [r`$\begin{pmatrix}1&0\\0&1\end{pmatrix}$`, r`$1$ e $1$`],
+        ], r`Diagonal: os autovalores são a própria diagonal. Nas outras, use soma = traço e produto = determinante.`),
+        ch('error', 3, ['normal-modes'], r`“Os autovalores de $\begin{pmatrix}2&0\\0&5\end{pmatrix}$ são $2+5=7$ e $0$.” Qual é o erro?`, [r`Numa matriz diagonal, os autovalores são os elementos da diagonal, $2$ e $5$; a soma $7$ é o traço.`, r`Está correto.`, r`Os autovalores são $10$ e $0$.`, r`Os autovalores são sempre $1$.`], r`Soma dos autovalores é o traço; os autovalores em si são $2$ e $5$.`),
+        asm(2, ['normal-modes'], r`Monte a equação dos autovalores.`, [r`$\det(K-\lambda I)$`, r`$=$`, r`$0$`], [r`$\det(K+\lambda I)$`, r`$K-\lambda$`], r`$K-\lambda I$ tem determinante nulo exatamente nos autovalores.`),
       ]);
     })(),
     (() => {

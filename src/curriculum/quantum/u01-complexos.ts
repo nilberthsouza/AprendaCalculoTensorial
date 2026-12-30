@@ -1,6 +1,7 @@
 import type { Unit } from '@/types/curriculum';
 import { lesson } from '../helpers';
 import { r, unitKit } from './kit';
+import { complexosPassos } from './u01a-complexos-passos';
 
 const { card, ch, num, vc, mt, od } = unitKit('qc-complexos');
 
@@ -11,9 +12,11 @@ export const qcComplexos: Unit = {
   summary: 'Complexos, conjugado, módulo e fase; vetores com entradas complexas, norma, normalização e produto interno.',
   prerequisites: [],
   objectives: ['Somar, multiplicar e conjugar números complexos.', 'Calcular o módulo e usar a forma polar e^{iθ} (fase).', 'Calcular a norma e normalizar vetores de ℂⁿ.', 'Calcular o produto interno conjugando o primeiro vetor.'],
+  // As duas lições de entrada vêm antes; `qc-complexos-1` (a primeira escrita) fica como consolidação.
   lessons: (() => {
     const c = card(1);
     return [
+      ...complexosPassos,
       lesson('qc-complexos-1', 'Complexos, vetores e produto interno', 'A matemática de números e vetores que descreve os estados quânticos.', [
         c('Números complexos', r`Um **número complexo** é $z=a+bi$, com $a,b$ reais e $i^2=-1$. Chamamos $a$ de parte real e $b$ de parte imaginária. Somamos parte com parte: $(3+2i)+(1-i)=4+i$. Multiplicamos distribuindo e usando $i^2=-1$: $(1+i)(2-i)=2-i+2i-i^2=2+i+1=3+i$. Todo estado quântico terá componentes desse tipo.`),
         c('Conjugado e módulo', r`O **conjugado** de $z=a+bi$ é $\bar z=a-bi$ (troca o sinal de $i$). O produto $z\bar z=a^2+b^2$ é real e não negativo; seu valor é o **módulo ao quadrado**, $|z|^2$. Assim $|3+4i|^2=9+16=25$ e $|3+4i|=5$. Cuidado: $|z|^2$ **não** é $z^2$ (por exemplo $(1+i)^2=2i$, mas $|1+i|^2=2$).`),

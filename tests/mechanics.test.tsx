@@ -45,11 +45,11 @@ describe('Mecânica Analítica — estrutura', () => {
     const titles = (id: string) => units.find((u) => u.id === id)!.lessons.map((l) => l.title);
     expect(titles('ma-fundamentos')).toEqual(['Leis de Newton', 'Vínculos e graus de liberdade', 'Coordenadas generalizadas', 'Princípio dos trabalhos virtuais']);
     expect(titles('ma-variacional')).toEqual(['Funcionais', 'Princípio de Hamilton', 'Equações de Euler–Lagrange']);
-    expect(titles('ma-lagrangiana')).toEqual(['A Lagrangiana: energia cinética menos potencial', 'Equações de Lagrange de primeira e segunda espécie', 'Sistemas conservativos e não conservativos', 'Aplicações: pêndulos, massas e corpos rígidos']);
-    expect(titles('ma-hamiltoniana')).toEqual(['Coordenadas e momentos generalizados', 'Transformação de Legendre', 'O Hamiltoniano', 'Equações canônicas de Hamilton']);
-    expect(titles('ma-canonicas')).toEqual(['Espaço de fase', 'Parênteses de Poisson', 'Invariantes e constantes do movimento']);
-    expect(titles('ma-corpos-rigidos')).toEqual(['Movimento do centro de massa', 'Momento angular', 'Tensor de inércia', 'Equações de Euler para corpos rígidos']);
-    expect(titles('ma-oscilacoes')).toEqual(['Linearização de sistemas', 'Modos normais', 'Frequências naturais']);
+    expect(titles('ma-lagrangiana')).toEqual(['Revisão: ação e Euler–Lagrange', 'A Lagrangiana: energia cinética menos potencial', 'Energia cinética em coordenadas curvas', 'Equações de Lagrange de primeira e segunda espécie', 'Sistemas conservativos e não conservativos', 'Aplicações: pêndulos, massas e corpos rígidos']);
+    expect(titles('ma-hamiltoniana')).toEqual(['Revisão: Lagrangiana e Euler–Lagrange', 'Coordenadas e momentos generalizados', 'Transformação de Legendre', 'Energia cinética em função do momento', 'O Hamiltoniano', 'Equações canônicas de Hamilton']);
+    expect(titles('ma-canonicas')).toEqual(['Revisão: Hamiltoniano e equações canônicas', 'Espaço de fase', 'Derivadas parciais em (q, p)', 'Parênteses de Poisson', 'Invariantes e constantes do movimento']);
+    expect(titles('ma-corpos-rigidos')).toEqual(['Revisão: momento, momento angular e energia de uma partícula', 'Movimento do centro de massa', 'Momento angular', 'Matrizes 3×3 agindo em vetores', 'Tensor de inércia', 'Equações de Euler para corpos rígidos']);
+    expect(titles('ma-oscilacoes')).toEqual(['Revisão: força, potencial e oscilador', 'Linearização de sistemas', 'Autovalores de matrizes 2×2', 'Modos normais', 'Frequências naturais']);
   });
 
   it('≥ 10 exercícios, ≥ 5 formatos, ≥ 3 cartões e ids com o prefixo da unidade', () => {
@@ -255,6 +255,41 @@ describe('Mecânica Analítica — respostas conferidas por cálculo independent
     'ma-hamiltoniana-ex21': () => poisson((_q, p) => p[0]!, (q, p) => p[0]! ** 2 / 2 + q[0]! ** 4 / 4, [2], [0]), // ṗ = {p, H}
     'ma-hamiltoniana-ex22': () => poisson((_q, p) => p[0]!, (q, p) => p[0]! ** 2 / (2 * 3) + 3 * 10 * q[0]!, [1], [1]),
     'ma-hamiltoniana-ex26': () => 2 * 3,
+    // lições de revisão e de ponte acrescentadas (ids 401+)
+    'ma-lagrangiana-ex401': () => 3 * 2,
+    'ma-lagrangiana-ex403': () => -10,
+    'ma-lagrangiana-ex406': () => -(4 * 2) / 2,
+    'ma-lagrangiana-ex407': () => 0.5 * 2 * (0 + 3 ** 2 * 2 ** 2),
+    'ma-lagrangiana-ex408': () => 0.5 * 1 * (4 ** 2 + 2 ** 2 * 1),
+    'ma-lagrangiana-ex412': () => 2 * 1 ** 2 * 4,
+    'ma-canonicas-ex401': () => 10 / 5,
+    'ma-canonicas-ex402': () => -(3 ** 2),
+    'ma-canonicas-ex406': () => 4 ** 2 / (2 * 2) + 0.5 * 4 * 1 ** 2,
+    'ma-canonicas-ex407': () => 2 * 2 * 3,
+    'ma-canonicas-ex408': () => 2 ** 2,
+    'ma-canonicas-ex412': () => 6 / 2,
+    'ma-corpos-rigidos-ex401': () => 2 * (1 * 3 - 0 * 0),
+    'ma-corpos-rigidos-ex402': () => 3 * 2 ** 2 * 1,
+    'ma-corpos-rigidos-ex404': () => (3 * 0 + 1 * 8) / 4,
+    'ma-corpos-rigidos-ex407': () => 0.5 * 2 * (3 ** 2 + 4 ** 2),
+    'ma-corpos-rigidos-ex408': () => 3 * 4,
+    'ma-corpos-rigidos-ex409': () => 2 * 2 + -1 * 1 + 0 * 0,
+    'ma-corpos-rigidos-ex413': () => 2 * (1 ** 2 + 2 ** 2),
+    'ma-oscilacoes-ex401': () => Math.sqrt(8 / 2),
+    'ma-oscilacoes-ex402': () => -(6 * 2),
+    'ma-oscilacoes-ex404': () => 4 / 2,
+    'ma-oscilacoes-ex407': () => 2 * 1,
+    'ma-oscilacoes-ex408': () => 2 * 2 - -1 * -1,
+    'ma-oscilacoes-ex409': () => (2 - 1) * (2 - 1) - -1 * -1,
+    'ma-oscilacoes-ex411': () => 2 + 2,
+    'ma-oscilacoes-ex412': () => 3 + 1,
+    // lições de revisão (5) e T = p²/2m (6)
+    'ma-hamiltoniana-ex401': () => 0.5 * 2 * 3 ** 2 - 0.5 * 8 * 1 ** 2,
+    'ma-hamiltoniana-ex403': () => 2 * 5,
+    'ma-hamiltoniana-ex407': () => -2 * 10,
+    'ma-hamiltoniana-ex408': () => 6 ** 2 / (2 * 2),
+    'ma-hamiltoniana-ex410': () => (4 * 3) ** 2 / (2 * 4),
+    'ma-hamiltoniana-ex412': () => 8 ** 2 / (2 * 1 * 2 ** 2),
     // Canônicas
     'ma-canonicas-ex2': () => Math.sqrt((2 * 8) / 4),
     'ma-canonicas-ex3': () => Math.sqrt(2 * 2 * 9),

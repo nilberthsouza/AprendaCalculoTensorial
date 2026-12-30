@@ -66,6 +66,37 @@ export function MechanicsMark() {
   );
 }
 
+/** Marca do curso Deep Learning: uma rede pequena (3 → 2 → 1 neurônios). */
+export function DeepLearningMark() {
+  const L = [[7, 9], [7, 16], [7, 23]];
+  const M = [[16, 12], [16, 20]];
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden focusable="false">
+      {L.flatMap(([x, y], i) => M.map(([mx, my], j) => <line key={`a${i}${j}`} x1={x} y1={y} x2={mx} y2={my} stroke="#fff" strokeWidth="1.2" opacity="0.65" />))}
+      {M.map(([mx, my], j) => <line key={`b${j}`} x1={mx} y1={my} x2="25" y2="16" stroke="#fff" strokeWidth="1.2" opacity="0.65" />)}
+      {[...L, ...M, [25, 16]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="2.6" fill="#fff" />)}
+    </svg>
+  );
+}
+
+/** Marca do curso Cálculo Mental: contas de um soroban (barra e contas do céu e da terra). */
+export function MentalMark() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden focusable="false">
+      <rect x="4" y="5" width="24" height="22" rx="3" fill="rgba(255,255,255,0.18)" stroke="#fff" strokeWidth="2" />
+      <line x1="4" y1="12" x2="28" y2="12" stroke="#fff" strokeWidth="2" />
+      {[10, 16, 22].map((x) => (
+        <g key={x}>
+          <line x1={x} y1="5" x2={x} y2="27" stroke="#fff" strokeWidth="1.2" opacity="0.7" />
+          <ellipse cx={x} cy="9" rx="2.6" ry="1.8" fill="#fff" />
+          <ellipse cx={x} cy="16" rx="2.6" ry="1.8" fill="#fff" />
+          <ellipse cx={x} cy="20" rx="2.6" ry="1.8" fill="#fff" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { state, hydrated } = useProgress();
   const path = (usePathname() ?? '/').replace(/\/?$/, '/');
@@ -115,6 +146,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </span>
             <span className="brand-name">Mecânica Analítica Academy</span>
           </Link>
+          <span className="brand-sep" aria-hidden />
+          <Link href="/deeplearning/" className={`brand brand-deeplearning ${course === 'deeplearning' ? 'brand-on' : 'brand-off'}`} aria-label="Deep Learning Academy — início" aria-current={path === '/deeplearning/' ? 'page' : undefined}>
+            <span className="brand-mark" aria-hidden>
+              <DeepLearningMark />
+            </span>
+            <span className="brand-name">Deep Learning Academy</span>
+          </Link>
+          <span className="brand-sep" aria-hidden />
+          <Link href="/calculo/" className={`brand brand-mental ${course === 'mental' ? 'brand-on' : 'brand-off'}`} aria-label="Cálculo Mental Academy — início" aria-current={path === '/calculo/' ? 'page' : undefined}>
+            <span className="brand-mark" aria-hidden>
+              <MentalMark />
+            </span>
+            <span className="brand-name">Cálculo Mental Academy</span>
+          </Link>
         </div>
         <ul className="stats-bar" aria-label="Suas estatísticas">
           <li title="Sequência de dias" className="pill pill-streak">
@@ -133,7 +178,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </header>
       <nav className="nav" aria-label="Navegação principal">
         {nav.map((n) => {
-          const active = n.href === '/' || n.href === '/metricos/' || n.href === '/quantica/' ? path === n.href : path.startsWith(n.href);
+          const active = n.href === '/' || n.href === '/metricos/' || n.href === '/quantica/' || n.href === '/calculo/' ? path === n.href : path.startsWith(n.href);
           return (
             <Link key={n.href} href={n.href} className={`nav-item ${active ? 'nav-active' : ''}`} aria-current={active ? 'page' : undefined}>
               <span aria-hidden className="nav-icon">
